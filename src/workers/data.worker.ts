@@ -1,9 +1,10 @@
 import * as Comlink from 'comlink'
 import { readWorkbook, type ReadOptions, type ReadResult } from './data-core'
-import type { PipelineSource } from '../config/types'
+import type { PipelineSource, SemanticConfig } from '../config/types'
 import { hashBytes } from '../pipeline/hash'
 import { toPreview, type PreviewResult } from '../pipeline/preview'
 import { runFile } from '../pipeline/run'
+import { runMetricTest, type TestResult, type TestTable } from '../semantic/test-run'
 import type { SqlEngine } from '../pipeline/sql'
 import { Engine, type Row } from './engine'
 
@@ -52,6 +53,10 @@ const api = {
       { fileName: req.fileName, rows, hash: await hashBytes(req.data), ...(req.sourceId === undefined ? {} : { sourceId: req.sourceId }) },
     )
     return toPreview(result)
+  },
+  /** Run test of the metric editor: the given tables go into the locked scratch engine, the metric runs through the sandbox. */
+  async metricTest(req: { semantic: SemanticConfig; metric: string; dims?: string[]; tables: Record<string, TestTable> }): Promise<TestResult> {
+    return runMetricTest(await scratchSql(), req.semantic, req)
   },
   engineExec: (sql: string): Promise<void> => need().exec(sql),
   engineQuery: (sql: string): Promise<Row[]> => need().query(sql),

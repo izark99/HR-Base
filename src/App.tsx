@@ -1,18 +1,35 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { DEFAULT_LOOKUP_IDS, DEFAULT_PIPELINE } from './config/presets/pipeline'
-import type { PipelineConfig } from './config/types'
+import { DEFAULT_SEMANTIC } from './config/presets/semantic'
+import type { PipelineConfig, SemanticConfig } from './config/types'
 import { useI18n } from './i18n/context'
+import { MetricsScreen } from './screens/metrics/MetricsScreen'
 import { PipelineScreen, type Lookups } from './screens/pipeline/PipelineScreen'
 import { createDataClient, type DataClient } from './workers/data-client'
 
 const emptyLookups = (): Lookups => Object.fromEntries(DEFAULT_LOOKUP_IDS.map((id) => [id, []]))
 
-/** Application shell. Only the pipeline screen exists so far; the other screens arrive in later phases. */
+/** Application shell. Pipeline and metrics screens exist so far; the others arrive in later phases. */
 export function App({ makeClient = createDataClient }: { makeClient?: () => DataClient } = {}) {
   const { t, lang, setLang } = useI18n()
   const [pipeline, setPipeline] = useState<PipelineConfig>(DEFAULT_PIPELINE)
   const [lookups, setLookups] = useState<Lookups>(emptyLookups)
+  const [semantic, setSemantic] = useState<SemanticConfig>(DEFAULT_SEMANTIC)
+  const [route, setRoute] = useState(() => (window.location.hash === '#metrics' ? 'metrics' : 'pipeline'))
+  useEffect(() => {
+    const on = () => setRoute(window.location.hash === '#metrics' ? 'metrics' : 'pipeline')
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
   const client = useRef<DataClient | null>(null)
+  // Clean tables arrive with the data screen (Phase 3); until then the metric test has nothing to run on.
+  const runTest = useMemo(
+    () => async (metric: string) => {
+      client.current ??= makeClient()
+      return client.current.metricTest(semantic, metric, {})
+    },
+    [semantic, makeClient],
+  )
   const preview = useMemo(
     () => async (file: File, sourceId: string) => {
       client.current ??= makeClient()
@@ -29,8 +46,11 @@ export function App({ makeClient = createDataClient }: { makeClient?: () => Data
         </div>
         <div className="nav-group">{t('nav.configure')}</div>
         <nav className="nav" aria-label={t('nav.configure')}>
-          <a href="#pipeline" className="on" aria-current="page">
+          <a href="#pipeline" className={route === 'pipeline' ? 'on' : ''} aria-current={route === 'pipeline' ? 'page' : undefined}>
             {t('nav.pipeline')}
+          </a>
+          <a href="#metrics" className={route === 'metrics' ? 'on' : ''} aria-current={route === 'metrics' ? 'page' : undefined}>
+            {t('nav.metrics')}
           </a>
         </nav>
       </aside>
@@ -40,7 +60,11 @@ export function App({ makeClient = createDataClient }: { makeClient?: () => Data
             {lang === 'vi' ? t('lang.en') : t('lang.vi')}
           </button>
         </header>
-        <PipelineScreen value={pipeline} onChange={setPipeline} lookups={lookups} onLookups={setLookups} onPreview={preview} />
+        {route === 'metrics' ? (
+          <MetricsScreen value={semantic} onChange={setSemantic} hasData={false} onRunTest={runTest} />
+        ) : (
+          <PipelineScreen value={pipeline} onChange={setPipeline} lookups={lookups} onLookups={setLookups} onPreview={preview} />
+        )}
       </main>
     </div>
   )
