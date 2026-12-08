@@ -1,6 +1,6 @@
 import * as duckdb from '@duckdb/duckdb-wasm'
 import { engineBundle } from '../engine/engine-urls'
-import { toPlainValue, validateDbPath, type PlainValue } from './engine-core'
+import { toPlainValue, validateDbPath, validateIdent, type PlainValue } from './engine-core'
 
 export type Row = Record<string, PlainValue>
 
@@ -39,6 +39,20 @@ export class Engine {
       const json = (r as { toJSON(): Record<string, unknown> }).toJSON()
       return Object.fromEntries(names.map((n) => [n, toPlainValue(json[n])]))
     })
+  }
+
+  /** Append CSV text (with a header row) to a table, creating it from the CSV on first use. Columns match by name. */
+  async loadCsv(table: string, csv: string): Promise<void> {
+    const t = validateIdent(table)
+    const file = `load_${t}_${Date.now()}.csv`
+    await this.db.registerFileText(file, csv)
+    try {
+      const src = `read_csv('${file}', header = true, sample_size = -1)`
+      const exists = (await this.query(`SELECT count(*) AS n FROM information_schema.tables WHERE table_name = '${t}'`))[0]?.['n'] === 1
+      await this.exec(exists ? `INSERT INTO ${t} BY NAME SELECT * FROM ${src}` : `CREATE TABLE ${t} AS SELECT * FROM ${src}`)
+    } finally {
+      await this.db.dropFile(file)
+    }
   }
 
   /** Flush the write-ahead log into the database file. Call after writes you must not lose. */

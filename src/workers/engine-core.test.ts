@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { toPlainValue, validateDbPath } from './engine-core'
+import { toCsv, toPlainValue, validateDbPath, validateIdent } from './engine-core'
 
 describe('toPlainValue', () => {
   it('turns safe bigints into numbers and unsafe ones into strings', () => {
@@ -23,5 +23,19 @@ describe('validateDbPath', () => {
     for (const p of ['', 'file.db', 'https://x/y.db', 'opfs://../x.db', 'opfs://a/b.db', 'opfs://']) {
       expect(() => validateDbPath(p), p).toThrow()
     }
+  })
+})
+
+describe('validateIdent', () => {
+  it('accepts lowercase snake identifiers only', () => {
+    expect(validateIdent('data_hc')).toBe('data_hc')
+    for (const x of ['', 'Data', '1a', 'a-b', 'a b', 'a;drop table x', 'a"b']) expect(() => validateIdent(x), x).toThrow()
+  })
+})
+
+describe('toCsv', () => {
+  it('quotes commas, quotes and newlines, and leaves empty cells empty', () => {
+    const csv = toCsv(['a', 'b c'], [[1, 'x,y'], ['say "hi"', null], ['l1\nl2', '']])
+    expect(csv).toBe('a,b c\n1,"x,y"\n"say ""hi""",\n"l1\nl2",')
   })
 })

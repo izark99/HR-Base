@@ -8,6 +8,7 @@ const input: Record<string, string> = { main: 'index.html' };
 if (process.env['HRBASE_PROBE'] === '1') {
   input['probe'] = 'probe.html';
   input['probeDb'] = 'probe-db.html';
+  input['spike'] = 'spike.html';
 }
 
 export default defineConfig({

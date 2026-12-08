@@ -17,3 +17,22 @@ export function validateDbPath(path: string): string {
   if (/^opfs:\/\/[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(path) && !path.includes('..')) return path
   throw new Error(`Invalid database path: ${path}`)
 }
+
+export function validateIdent(name: string): string {
+  if (/^[a-z][a-z0-9_]{0,62}$/.test(name)) return name
+  throw new Error(`Invalid identifier: ${name}`)
+}
+
+const needsQuote = /[",\n\r]/
+
+/** Small RFC 4180 writer for handing rows to DuckDB's read_csv. null and undefined become empty cells. */
+export function toCsv(header: string[], rows: unknown[][]): string {
+  const cell = (v: unknown) => {
+    if (v === null || v === undefined) return ''
+    const s = v instanceof Date ? v.toISOString().slice(0, 10) : String(v)
+    return needsQuote.test(s) ? `"${s.replaceAll('"', '""')}"` : s
+  }
+  const out: string[] = [header.map(cell).join(',')]
+  for (const r of rows) out.push(r.map(cell).join(','))
+  return out.join('\n')
+}
