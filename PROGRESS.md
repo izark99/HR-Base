@@ -25,7 +25,7 @@ STATUS: PHASE 1 IN PROGRESS
 - [x] T1.4 `columns` + `clean`: typing, dd/mm/yyyy and Excel serial dates (R19), text amounts and parentheses negatives (R7)
 - [x] T1.5 `lookup` with inline tables and CSV import; `derive` and `filter` with SQL tier 2 in the sandbox
 - [x] T1.6 `unpivot` wide pay columns except the never-pay-item list, skip zeros (R10); `pii` switch
-- [ ] T1.7 `target` with dedupe key, replace-and-notify (R12), same-hash no-op (R13)
+- [x] T1.7 `target` with dedupe key, replace-and-notify (R12), same-hash no-op (R13)
 - [ ] T1.8 Default preset pipeline for the six sample source types (generic names only, no fixture values)
 - [ ] T1.9 Pipeline builder UI: sources list, steps, step settings panel, preview with rejected rows (DESIGN.md screen #pipeline)
 - [ ] T1.10 `npm run gate:g1`: clean CSV export equals `testcase/expected/*/clean`; open PR "Phase 1: Pipeline"
@@ -121,3 +121,4 @@ None blocking. Non-blocking items from the Opus advisor review, carried to later
 - 2026-12-08 T1.5 lookup (inline table rows or CSV via parseCsv; exact trimmed key, default or reject on miss), derive and filter in DuckDB through a SqlEngine interface (Node adapter for tests and gates; json extension is built in, external access off); minimal guard via json_serialize_sql (one plain expression, no subquery, no read_/glob/getenv-type functions); finding: date_sub('year') counts 29 Feb birthdays a year early, so age uses the explicit month/day rule of the oracle; 37 new tests, 205 unit tests passed, gate G0 passed.
 - 2026-12-08 T1.6 unpivot (undeclared columns to rows, exclude list on normalised names, zero and empty skipped by default per R10, amount/number/text values, rows with issues pass through for rejection) and pii (drop listed columns; global override beats the step); checked on the real wide payroll sheet; 12 new tests, 217 unit tests passed, gate G0 passed.
 - 2026-12-08 T1.6 follow-up: commit 558f8a6 was pushed with a lint error in pii.ts (my command chain did not stop on the failed check); fixed in the next commit, `npm run check` exit 0 with 217 unit tests.
+- 2026-12-08 T1.7 target + runner: runFile runs a file through its source steps (detect, header, period, columns, clean, lookup/derive/filter/unpivot/pii, target) and returns clean rows, rejected rows with reasons and file-level errors; target gained `columns` (output order); duplicate dedupe key rejects the later row; CleanStore keeps lineage, replaces by source and period only (R12, notice with replaced file and counts), byte-identical hash is a no-op (R13), exports CSV in target column order sorted by dedupe key; 20 new tests, 237 unit tests passed, gate G0 passed.

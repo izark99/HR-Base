@@ -104,6 +104,7 @@ function sourceErrors(src: PipelineSource, lookupIds: Set<string>): string[] {
         for (const c of step.columns) need(c, 'columns')
         break
       case 'target':
+        for (const c of step.columns ?? []) need(c, 'columns')
         for (const c of step.dedupe_key ?? []) need(c, 'dedupe_key')
         for (const c of step.replace_by ?? []) need(c, 'replace_by')
         break

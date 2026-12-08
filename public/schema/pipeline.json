@@ -466,6 +466,10 @@
         },
         "replace_by": {
           "$ref": "common.json#/$defs/idList"
+        },
+        "columns": {
+          "$ref": "common.json#/$defs/idList",
+          "description": "Output columns in order. Without it every column the steps produced is kept."
         }
       }
     },

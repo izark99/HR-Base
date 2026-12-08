@@ -21,7 +21,7 @@ export interface DeriveStep { type: 'derive'; column: string; sql: string }
 export interface FilterStep { type: 'filter'; sql: string; reason?: Label }
 export interface UnpivotStep { type: 'unpivot'; name_column: string; value_column: string; exclude?: string[]; value_type?: 'amount' | 'number' | 'text'; skip_zero?: boolean; skip_empty?: boolean }
 export interface PiiStep { type: 'pii'; columns: string[]; drop?: boolean }
-export interface TargetStep { type: 'target'; table: string; dedupe_key?: string[]; replace_by?: string[] }
+export interface TargetStep { type: 'target'; table: string; columns?: string[]; dedupe_key?: string[]; replace_by?: string[] }
 export type PipelineStep =
   | DetectStep | HeaderStep | PeriodStep | ColumnsStep | CleanStep | LookupStep | DeriveStep | FilterStep | UnpivotStep | PiiStep | TargetStep
 
