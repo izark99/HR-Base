@@ -23,7 +23,7 @@ STATUS: PHASE 1 IN PROGRESS
 - [x] T1.2 `detect` (file-name regex, header aliases) and `period` (file name, title cell) per R18
 - [x] T1.3 `header` locate by ID alias, multi-row merge "last non-empty wins", merged cells (R6, R8)
 - [x] T1.4 `columns` + `clean`: typing, dd/mm/yyyy and Excel serial dates (R19), text amounts and parentheses negatives (R7)
-- [ ] T1.5 `lookup` with inline tables and CSV import; `derive` and `filter` with SQL tier 2 in the sandbox
+- [x] T1.5 `lookup` with inline tables and CSV import; `derive` and `filter` with SQL tier 2 in the sandbox
 - [ ] T1.6 `unpivot` wide pay columns except the never-pay-item list, skip zeros (R10); `pii` switch
 - [ ] T1.7 `target` with dedupe key, replace-and-notify (R12), same-hash no-op (R13)
 - [ ] T1.8 Default preset pipeline for the six sample source types (generic names only, no fixture values)
@@ -118,3 +118,4 @@ None blocking. Non-blocking items from the Opus advisor review, carried to later
 - 2026-12-08 T1.2 detect (header signatures, file-name regex, headers_all/any/none, ambiguity reported) and period (file name, title cell, column; named groups year/month, invalid months skipped); the six sample source types match exactly one signature in all 3 datasets (incl. the file without a period in its name); 15 new tests, 133 unit tests passed, gate G0 passed.
 - 2026-12-08 T1.3 header: readTable locates the header by ID alias within the scan window, merges multi-row headers (last non-empty wins; merged cells need no merge info because only the top-left cell holds a value), reports duplicates and missing headers; tested on synthetic tables and the real merged payroll, title-row and BOM csv samples; 11 new tests, 144 unit tests passed, gate G0 passed.
 - 2026-12-08 T1.4 columns + clean: typed parsers (amount R7, date R19 incl. Excel serial and Date cells read by local day, verified in 4 time zones, ISO and dd/mm/yyyy text, integer, number, boolean, text), applyColumns (first matching alias, defaults, per-row issues, raw rest for unpivot), applyClean (skip rows without ID R8 counted, trim, empty to null); 24 new tests, 168 unit tests passed also under TZ=Asia/Ho_Chi_Minh, gate G0 passed.
+- 2026-12-08 T1.5 lookup (inline table rows or CSV via parseCsv; exact trimmed key, default or reject on miss), derive and filter in DuckDB through a SqlEngine interface (Node adapter for tests and gates; json extension is built in, external access off); minimal guard via json_serialize_sql (one plain expression, no subquery, no read_/glob/getenv-type functions); finding: date_sub('year') counts 29 Feb birthdays a year early, so age uses the explicit month/day rule of the oracle; 37 new tests, 205 unit tests passed, gate G0 passed.
