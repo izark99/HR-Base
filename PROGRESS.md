@@ -1,6 +1,6 @@
 # Progress
 
-STATUS: PHASE 2 IN PROGRESS (T2.8 done)
+STATUS: PHASE 2 IN REVIEW (T2.9 done, PR open)
 
 ## Phase 0: Foundation and spike (gate G0)
 
@@ -40,7 +40,7 @@ STATUS: PHASE 2 IN PROGRESS (T2.8 done)
 - [x] T2.6 Data-quality rules as config (R14–R17, R22, R25)
 - [x] T2.7 Metric editor UI with Run test and "Copy context for AI"; `docs/AI_GUIDE.md`
 - [x] T2.8 Publish dry-runs all SQL; error list UI
-- [ ] T2.9 `npm run gate:g2`; open PR "Phase 2: Semantic layer"
+- [x] T2.9 `npm run gate:g2`; open PR "Phase 2: Semantic layer"
 
 ## Phase 3: Tool: yearly report (gate G3)
 
@@ -133,3 +133,4 @@ None blocking. Non-blocking items from the Opus advisor review, carried to later
 - 2026-12-08 T2.6 data-quality rules as config (src/semantic/quality.ts, preset DATA_QUALITY): schema severity is now `fail|warn|info` (status `pass` at count 0, `error` when a rule cannot run); runDataQuality validates each rule through the sandbox, counts offending rows, returns a sample and the bilingual message, and reports a broken rule without stopping the others; eight preset rules (unmapped pay items R9, pay without HC R14, double payroll R15, negative amounts R16, leaver and hire missing reason R17, age out of range R22, HC month gaps R25) as SQL; tbl_data_quality equals the oracle for A, B, C, the designed counts of TEST_RULES (1,1,1,1,1,1,7,0) are asserted for A and B, and a wrong threshold is caught; 6 + 3 new tests; 493 unit tests (1 skipped by design) and 9 e2e passed in `npm run check`.
 - 2026-12-08 T2.7 metric editor (src/screens/metrics/MetricsScreen.tsx, src/semantic/editor.ts, src/semantic/test-run.ts, docs/AI_GUIDE.md): `#metrics` screen with metric list, form or SQL-expression editor, settings (names vi/en, format, time behaviour, direction), typed-id removal, problems list that blocks Run test, Run test through the data worker (`metricTest`: tables into the locked scratch engine, then the same compiler and sandbox as reports; errors come back as text), and Copy context for AI (syntax rules, datasets, dimensions, metrics, the metric being edited; a blocked clipboard is reported). The app has no clean tables until Phase 3, so Run test shows the missing-data hint and the engine's error; 510 unit tests (1 skipped by design) and 10 e2e passed in `npm run check`.
 - 2026-12-08 T2.8 publish dry run (src/semantic/dryrun.ts, worker `dryRun`, Check config card on #metrics): every dataset, dimension, metric (with the dimensions it needs) and data-quality SQL runs on EMPTY tables whose columns and types come from the pipeline (columns, lookup, unpivot, derive typed by DuckDB, dates stored as text) in a fresh locked engine, so no HR data is needed; result is a flat error list (kind, id, message) with Open for a metric; the default pipeline + semantic preset dry-runs with no errors, and wrong column, bad expression, forbidden function, missing dataset table, broken data-quality rule and bad dimension are each reported. Lookups may declare `columns` (schema + preset) so an empty lookup can be checked. Server: prune DELETE runs only if this publish's own row exists (test proves a lost race prunes nothing; fails without the guard), non-race batch errors return 500, unique-conflict stays 409. 521 unit tests (1 skipped by design) and 11 e2e passed in `npm run check`.
+- 2026-12-08 T2.9 gate G2 (scripts/gate-g2.mjs, `npm run gate:g2`; `npm run check` now runs it): G1 (which re-runs G0), the sandbox refusal tests (COPY, ATTACH, read_csv, INSTALL, a second statement), the oracle table comparison for A, B, C and the alternative turnover in TZ=UTC and TZ=Asia/Ho_Chi_Minh, and the fixture-value scan all pass; `GATE G2: PASSED`.
