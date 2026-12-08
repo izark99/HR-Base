@@ -55,7 +55,7 @@ Workers via Comlink, Cloudflare Pages Functions + D1 + R2, Vitest, Playwright, a
 
 Call the advisor only: at the start of each phase (plan check), before a hard-to-undo choice (config schema shape,
 D1 schema, report data contract, worker protocol), after two failed attempts at the same task, and before opening
-the phase pull request. Not for routine tasks.
+the phase pull request (this review decides the merge, see "Phase pull request"). Not for routine tasks.
 
 ## Blocked
 
@@ -68,8 +68,12 @@ push, print the Evidence block with the blocker, and end.
 
 When the last task of a phase is ticked and its gate passes: push the session branch, open a pull request into
 `main` titled `Phase N: <name>` with the body filled from `.github/pull_request_template.md` using real command
-output only, print its URL in the Evidence block, set `STATUS: PHASE N DONE - PR <url>` in `PROGRESS.md`, and stop.
-Never merge it yourself.
+output only, and print its URL in the Evidence block. Then get an advisor review: run an Opus advisor (the Agent tool
+with model `opus`, or `/advisor` when the owner can type it) over the full pull request diff against `main`. Fix every
+blocking finding (correctness, security, broken hard rules), re-run the gate, push, and ask again until none is left.
+Record the review result in the pull request as a comment. Then merge the pull request with a merge commit (keeps one
+commit per task), set `STATUS: PHASE N DONE - merged <url>` in `PROGRESS.md`, and stop. If the advisor cannot be run
+or blocking findings remain after two rounds, do not merge: set `STATUS: BLOCKED (<reason>)`.
 
 ## Evidence block (print at the end of every turn)
 

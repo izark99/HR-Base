@@ -1,6 +1,6 @@
 # Progress
 
-STATUS: PHASE 0 DONE - PR https://github.com/izark99/HR-Base/pull/1
+STATUS: PHASE 0 DONE - PR https://github.com/izark99/HR-Base/pull/1 (advisor review pending)
 
 ## Phase 0: Foundation and spike (gate G0)
 
