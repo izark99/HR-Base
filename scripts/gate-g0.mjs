@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 
 const steps = [
-  ['npm run check', ['npm', 'run', 'check']],
+  ['npm run check:fast', ['npm', 'run', 'check:fast']],
   ['npm run build', ['npm', 'run', 'build']],
   ['npm run fixtures', ['npm', 'run', 'fixtures']],
   ['fixtures reproducible', ['node', 'scripts/check-fixtures-reproducible.mjs']],

@@ -1,6 +1,6 @@
 # Progress
 
-STATUS: PHASE 0 DONE - merged https://github.com/izark99/HR-Base/pull/1
+STATUS: PHASE 1 IN PROGRESS
 
 ## Phase 0: Foundation and spike (gate G0)
 
@@ -94,7 +94,7 @@ None blocking. Non-blocking items from the Opus advisor review, carried to later
 - Publish: guard the prune DELETE so a lost race cannot prune early; return 500, not 409, for non-race batch errors (T0.5 follow-up, do in T2.8).
 - Login: parallel guesses already in flight when the lock is written are still checked; make the count-before-compare atomic.
 - Rollback, last-admin rule and audit writes are not atomic with the change they record.
-- Functions never ran in real Cloudflare: add wrangler config, `npm run pages:dev`, and make `npm run check` include finished gates (start of Phase 1).
+- Done at the start of Phase 1: wrangler config and `npm run pages:dev`; `npm run check` = `check:fast` + finished gates (gates call `check:fast` to avoid recursion). Functions still never ran in real Cloudflare (owner deploy).
 
 ## Log
 
@@ -113,3 +113,4 @@ None blocking. Non-blocking items from the Opus advisor review, carried to later
 - 2026-12-08 T0.11 spike (scripts/spike, docs/SPIKE.md): engine 5.4 MB brotli / 14 s at 20 Mbit uncompressed; OPFS reload 0.8-0.9 s; 5 reports load 55-57 s sequential vs an estimated 24 s with 4 parser workers including unpivot (target 20 s); monthly run lower bound 22-23 s (target 15 s); heavy queries 11-884 ms; ExcelJS write 8.2-8.8 s, 12.4 MB; 94 unit tests passed.
 - 2026-12-08 T0.12 gate:g0 (scripts/gate-g0.mjs): check, build, fixtures, fixtures reproducible cell by cell, testcase protected files unchanged, 4 e2e, expected files, SPIKE.md; GATE G0: PASSED; PR opened.
 - 2026-12-08 advisor review fixes: atomic draft lock, rollback lock, 900 KB byte limit, atomic login counter, engine hasOwn, _headers detach; SPIKE.md corrected; 100 unit tests passed.
+- 2026-12-08 Phase 1 start: wrangler 4 devDependency, wrangler.toml (local D1/R2 simulators), `npm run pages:dev` (Functions answer under `wrangler pages dev`, 401 without a session), `check:fast` split so `npm run check` includes gate G0 without recursion; 100 unit tests passed.
