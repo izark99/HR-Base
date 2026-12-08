@@ -138,6 +138,7 @@ export function compareTables(name: string, got: Table | undefined, expected: { 
   const bad = (message: string) => diffs.push({ table: name, message })
   if (!got) return [{ table: name, message: 'table was not built' }]
   if (got.headers.length !== expected.headers.length) bad(`column count ${got.headers.length} vs expected ${expected.headers.length}`)
+  else if (got.headers.some((h, i) => h !== String(expected.headers[i] ?? ''))) bad(`headers [${got.headers.join(', ')}] vs expected [${expected.headers.join(', ')}]`)
   const key = (r: Cell[]) => String(r[0] ?? '')
   const mine = new Map(got.rows.map((r) => [key(r), r]))
   if (mine.size !== got.rows.length) bad('duplicate first-column keys in the built table')

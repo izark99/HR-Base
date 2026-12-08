@@ -7,7 +7,7 @@ test('metrics screen: opens from the nav, runs a test in the data worker and rep
   await page.getByRole('button', { name: 'Chạy thử' }).click()
   // No data is loaded yet, so the worker answers with an error from the real engine and sandbox.
   await expect(page.getByRole('heading', { name: 'Kết quả chạy thử' })).toBeVisible({ timeout: 60_000 })
-  await expect(page.locator('.banner, [class*=banner]').last()).toBeVisible()
+  await expect(page.getByRole('alert')).toContainText(/not available|does not exist|Catalog Error|Table/i)
 })
 
 test('check before publish: the default config dry-runs clean in the real engine, and a broken metric is listed', async ({ page }) => {

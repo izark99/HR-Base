@@ -86,6 +86,21 @@ describe('SQL sandbox: tables and functions', () => {
     await expect(validateSelect(sql, 'WITH x AS (SELECT 1 AS a) SELECT * FROM x', tables)).resolves.toBeTypeOf('string')
     await refused('SELECT * FROM x', /not available/i)
   })
+  it('refuses a CTE that shadows a table it is not allowed to read (scoping, not a global name set)', async () => {
+    const only = ['hc']
+    for (const text of [
+      'WITH pay_items AS (SELECT * FROM pay_items) SELECT * FROM pay_items',
+      'SELECT * FROM (WITH pay_items AS (SELECT 1 AS a) SELECT a FROM pay_items) x, pay_items',
+      'SELECT (WITH pay_items AS (SELECT 1) SELECT 1) AS v, (SELECT count(*) FROM pay_items) AS c',
+      'WITH a AS (SELECT * FROM b), b AS (SELECT 1 AS x) SELECT * FROM a',
+    ])
+      await expect(validateSelect(sql, text, only), text).rejects.toThrow(/not available/i)
+  })
+  it('keeps what scoping allows: later CTEs see earlier ones, the body sees all, a recursive CTE sees itself', async () => {
+    await expect(validateSelect(sql, 'WITH a AS (SELECT 1 AS x), b AS (SELECT x FROM a) SELECT * FROM b, a', ['hc'])).resolves.toBeTypeOf('string')
+    await expect(validateSelect(sql, 'WITH RECURSIVE r(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r WHERE n < 3) SELECT * FROM r', ['hc'])).resolves.toBeTypeOf('string')
+    await expect(validateSelect(sql, 'SELECT * FROM (WITH a AS (SELECT 1 AS x) SELECT x FROM a) q', ['hc'])).resolves.toBeTypeOf('string')
+  })
   it('table names compare without case', async () => {
     await expect(validateSelect(sql, 'SELECT count(*) FROM HC', tables)).resolves.toBeTypeOf('string')
   })

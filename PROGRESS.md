@@ -92,6 +92,7 @@ STATUS: PHASE 2 IN REVIEW - PR https://github.com/izark99/HR-Base/pull/3
 
 None blocking. Non-blocking items from the Opus advisor review, carried to later tasks:
 - Done in T2.8: publish prune DELETE guarded (a lost race prunes nothing); non-race batch errors return 500.
+- Review of PR 3 (Opus), not fixed, carried: dry run can hang after an interrupt (stop using the engine after the first timeout); grouped `{{headcount:prev}}` is NULL for a group missing last month (R4 fallback fires wrongly per group); `employees` dataset is timeless and pools years (decide before Phase 4); `metricProblems`, sandbox and dry-run messages are English only; settings defaults repeated in load.ts.
 - Login: parallel guesses already in flight when the lock is written are still checked; make the count-before-compare atomic.
 - Rollback, last-admin rule and audit writes are not atomic with the change they record.
 - Done at the start of Phase 1: wrangler config and `npm run pages:dev`; `npm run check` = `check:fast` + finished gates (gates call `check:fast` to avoid recursion). Functions still never ran in real Cloudflare (owner deploy).

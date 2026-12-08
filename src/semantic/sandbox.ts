@@ -41,14 +41,42 @@ export function walkAst(node: unknown, visit: (n: AstNode) => void): void {
 const q = (s: string) => `'${s.replaceAll("'", "''")}'`
 const ident = (s: string) => `"${s.replaceAll('"', '""')}"`
 
-/** Checks a parsed statement against the table allowlist and the function blocklist. Throws SandboxError. */
+interface CteEntry {
+  key?: unknown
+  value?: { query?: { node?: AstNode } }
+}
+
+/**
+ * Checks a parsed statement against the table allowlist and the function blocklist. Throws SandboxError.
+ * CTE names follow SQL scoping: a name is visible in the SELECT that defines it, and inside later CTE bodies of the
+ * same WITH; a plain CTE cannot see itself (only a recursive one can), and nothing leaks out of a subquery. A CTE named
+ * like a real table therefore never lets that table through.
+ */
 export function checkAst(node: unknown, tables: ReadonlySet<string>): void {
-  const known = new Set(tables)
-  walkAst(node, (n) => {
-    const cte = n['cte_map'] as { map?: { key?: unknown }[] } | undefined
-    for (const e of cte?.map ?? []) if (typeof e.key === 'string') known.add(e.key.toLowerCase())
-  })
-  walkAst(node, (n) => {
+  const visit = (x: unknown, scope: ReadonlySet<string>): void => {
+    if (Array.isArray(x)) {
+      for (const item of x) visit(item, scope)
+      return
+    }
+    if (!x || typeof x !== 'object') return
+    const n = x as AstNode
+    let here = scope
+    const cte = n['cte_map'] as { map?: CteEntry[] } | undefined
+    if (cte?.map && cte.map.length > 0) {
+      const grown = new Set(scope)
+      for (const e of cte.map) {
+        const key = typeof e.key === 'string' ? e.key.toLowerCase() : ''
+        const body = e.value?.query?.node
+        const recursive = body?.['type'] === 'RECURSIVE_CTE_NODE'
+        visit(e.value, recursive && key !== '' ? new Set([...grown, key]) : grown)
+        if (key !== '') grown.add(key)
+      }
+      here = grown
+    }
+    checkNode(n, here)
+    for (const [k, v] of Object.entries(n)) if (k !== 'cte_map') visit(v, here)
+  }
+  const checkNode = (n: AstNode, known: ReadonlySet<string>): void => {
     const type = n['type']
     if (type === 'BASE_TABLE') {
       const schema = String(n['schema_name'] ?? '')
@@ -64,7 +92,8 @@ export function checkAst(node: unknown, tables: ReadonlySet<string>): void {
     }
     const fn = n['function_name']
     if (typeof fn === 'string' && BLOCKED_FUNCTION.test(fn)) throw new SandboxError(`Function "${fn}" is not allowed`, 'function')
-  })
+  }
+  visit(node, new Set([...tables].map((t) => t.toLowerCase())))
 }
 
 interface Serialized {

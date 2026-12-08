@@ -123,7 +123,7 @@ registerRoutes(async ({ path, method, body, me, env }) => {
       ])
     } catch (e) {
       // A duplicate version number means another publish took it first. Any other database error is a server fault.
-      if (/UNIQUE|PRIMARY KEY|constraint/i.test(e instanceof Error ? e.message : String(e))) return json({ error: 'Another publish happened. Reload and try again.' }, 409)
+      if (/UNIQUE|PRIMARY KEY/i.test(e instanceof Error ? e.message : String(e))) return json({ error: 'Another publish happened. Reload and try again.' }, 409)
       return json({ error: 'Publish failed. Try again; if it keeps failing, contact the admin.' }, 500)
     }
     if (results[0]?.meta.changes !== 1 || results[2]?.meta.changes !== 1) return staleDraft()

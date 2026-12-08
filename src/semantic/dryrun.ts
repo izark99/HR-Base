@@ -2,7 +2,7 @@
 // produce, so a typo, a missing column or a wrong type is caught before users see the version. No HR data is needed
 // and nothing leaves the browser. The result is a flat error list the screen can show.
 import type { ColumnType, ConfigBundle, PipelineConfig, SemanticConfig } from '../config/types'
-import type { SqlEngine } from '../pipeline/sql'
+import { checkExpression, type SqlEngine } from '../pipeline/sql'
 import { checkDimension, createDatasets } from './datasets'
 import { loadLookups, loadSettings } from './load'
 import { expressionRefs, metricRefs } from './rules'
@@ -49,6 +49,7 @@ export async function createEmptyTables(sql: SqlEngine, pipeline: PipelineConfig
       // Derived columns take the type DuckDB infers from their SQL
       for (const s of source.steps) {
         if (s.type !== 'derive') continue
+        await checkExpression(sql, s.sql)
         await sql.exec(`CREATE OR REPLACE TABLE ${name} AS SELECT *, (${s.sql}) AS ${ident(s.column)} FROM ${name} LIMIT 0`)
       }
       // Stored tables hold dates and timestamps as text and decimals as doubles
