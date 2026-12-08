@@ -9,3 +9,16 @@ test('metrics screen: opens from the nav, runs a test in the data worker and rep
   await expect(page.getByRole('heading', { name: 'Kết quả chạy thử' })).toBeVisible({ timeout: 60_000 })
   await expect(page.locator('.banner, [class*=banner]').last()).toBeVisible()
 })
+
+test('check before publish: the default config dry-runs clean in the real engine, and a broken metric is listed', async ({ page }) => {
+  await page.goto('/#metrics')
+  await page.getByRole('button', { name: 'Kiểm tra cấu hình' }).click()
+  await expect(page.getByText('Không có lỗi. Cấu hình sẵn sàng để xuất bản.')).toBeVisible({ timeout: 90_000 })
+  // Break the selected metric: a tier 2 expression with a syntax error
+  await page.getByRole('combobox', { name: 'Dạng 1 · Biểu mẫu', exact: false }).first().click()
+  await page.getByRole('option', { name: '2 · Biểu thức SQL' }).click()
+  await page.getByRole('textbox', { name: 'Biểu thức SQL' }).fill('{{headcount}} +')
+  await page.getByRole('button', { name: 'Kiểm tra cấu hình' }).click()
+  await expect(page.getByRole('alert')).toContainText('lỗi', { timeout: 90_000 })
+  await expect(page.getByRole('list', { name: 'Kiểm tra trước khi xuất bản' })).toContainText('headcount')
+})

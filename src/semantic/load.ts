@@ -37,7 +37,7 @@ export async function loadTable(sql: SqlEngine, name: string, columns: string[],
 /** Lookup tables: every column is text, plus `_order` (1-based row order, for "first row wins" rules). */
 export async function loadLookups(sql: SqlEngine, lookups: NonNullable<SemanticConfig['lookups']>): Promise<void> {
   for (const lk of lookups) {
-    const columns = [...new Set(lk.rows.flatMap((r) => Object.keys(r)))]
+    const columns = [...new Set([...(lk.columns ?? []), ...lk.rows.flatMap((r) => Object.keys(r))])]
     const rows = lk.rows.map((r, i) => ({
       ...Object.fromEntries(columns.map((c) => [c, r[c] === null || r[c] === undefined ? null : String(r[c])])),
       _order: i + 1,

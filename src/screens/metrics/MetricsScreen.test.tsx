@@ -4,14 +4,15 @@ import { describe, expect, it, vi } from 'vitest'
 import { DEFAULT_SEMANTIC } from '../../config/presets/semantic'
 import type { SemanticConfig } from '../../config/types'
 import { I18nProvider } from '../../i18n/I18nProvider'
+import type { DryRunError } from '../../semantic/dryrun'
 import type { TestResult } from '../../semantic/test-run'
 import { MetricsScreen } from './MetricsScreen'
 
-function Harness({ onConfig, onRunTest = () => Promise.resolve<TestResult>({ ok: true, columns: ['period', 'm_headcount'], rows: [{ period: '2025-01', m_headcount: 5 }], truncated: false, ms: 3 }), copy, hasData = true }: { onConfig?: (c: SemanticConfig) => void; onRunTest?: (m: string) => Promise<TestResult>; copy?: (t: string) => Promise<void>; hasData?: boolean }) {
+function Harness({ onCheck = () => Promise.resolve([]), onConfig, onRunTest = () => Promise.resolve<TestResult>({ ok: true, columns: ['period', 'm_headcount'], rows: [{ period: '2025-01', m_headcount: 5 }], truncated: false, ms: 3 }), copy, hasData = true }: { onConfig?: (c: SemanticConfig) => void; onRunTest?: (m: string) => Promise<TestResult>; copy?: (t: string) => Promise<void>; hasData?: boolean; onCheck?: () => Promise<DryRunError[]> }) {
   const [cfg, setCfg] = useState<SemanticConfig>(DEFAULT_SEMANTIC)
   return (
     <I18nProvider>
-      <MetricsScreen value={cfg} onChange={(c) => { setCfg(c); onConfig?.(c) }} hasData={hasData} onRunTest={onRunTest} {...(copy ? { copy } : {})} />
+      <MetricsScreen value={cfg} onChange={(c) => { setCfg(c); onConfig?.(c) }} hasData={hasData} onRunTest={onRunTest} onCheck={onCheck} {...(copy ? { copy } : {})} />
     </I18nProvider>
   )
 }
@@ -83,5 +84,28 @@ describe('MetricsScreen', () => {
     fireEvent.change(screen.getByLabelText(/Gõ mã để xác nhận/), { target: { value: DEFAULT_SEMANTIC.metrics?.[0]?.id ?? '' } })
     fireEvent.click(screen.getAllByRole('button', { name: 'Xoá' }).at(-1) as HTMLButtonElement)
     expect(seen.at(-1)?.metrics).toHaveLength((DEFAULT_SEMANTIC.metrics?.length ?? 0) - 1)
+  })
+  it('Check config says ready when there are no errors', async () => {
+    render(<Harness />)
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra cấu hình' }))
+    await waitFor(() => expect(screen.getByText(/sẵn sàng để xuất bản/)).toBeTruthy())
+  })
+  it('Check config lists each error with its kind and id, and Open selects the metric', async () => {
+    const errs: DryRunError[] = [
+      { where: 'semantic.metrics.turnover', id: 'turnover', kind: 'metric', message: 'Binder Error: bad column\nLINE 1' },
+      { where: 'semantic.datasets.pay', id: 'pay', kind: 'dataset', message: 'Table "x" is not available here' },
+    ]
+    render(<Harness onCheck={() => Promise.resolve(errs)} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra cấu hình' }))
+    await waitFor(() => expect(screen.getByText(/2 lỗi/)).toBeTruthy())
+    expect(screen.getByText('Binder Error: bad column')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Mở' }))
+    const sel = options().find((o) => o.getAttribute('aria-selected') === 'true')
+    expect(sel?.textContent).toContain('turnover')
+  })
+  it('a failing check is reported, not swallowed', async () => {
+    render(<Harness onCheck={() => Promise.reject(new Error('worker died'))} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra cấu hình' }))
+    await waitFor(() => expect(screen.getByText('worker died')).toBeTruthy())
   })
 })

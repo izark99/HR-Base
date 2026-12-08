@@ -184,7 +184,14 @@ m AS (SELECT strftime(g.d, '%Y-%m') AS period FROM r, generate_series(CAST(r.lo 
 SELECT m.period FROM m LEFT JOIN p ON p.period = m.period WHERE p.period IS NULL`),
 ]
 
+/** Columns of the two lookup tables the views read; the admin imports the rows. */
+const LOOKUP_COLUMNS: Record<(typeof SEMANTIC_LOOKUP_IDS)[number], string[]> = {
+  pay_item_map: ['source_item', 'item_code', 'label_vi', 'label_en', 'bucket'],
+  job_map: ['dept', 'position_code', 'grade', 'job_code', 'job_title', 'market_p50_comp1'],
+}
+
 export const DEFAULT_SEMANTIC: SemanticConfig = {
+  lookups: SEMANTIC_LOOKUP_IDS.map((id) => ({ id, columns: LOOKUP_COLUMNS[id], rows: [] })),
   datasets: [
     { id: 'people', label: L('Nhân sự theo tháng', 'People by month'), sql: PEOPLE_SQL },
     { id: 'pay', label: L('Thu nhập theo khoản', 'Pay items with bucket'), sql: PAY_SQL },

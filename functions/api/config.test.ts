@@ -93,6 +93,37 @@ describe('draft and publish', () => {
     await save('two')
     expect((await publish()).data.version).toBe(2)
   })
+  it('a publish that loses a race adds no row and prunes nothing', async () => {
+    for (let i = 0; i < 51; i++) {
+      await save('v' + i)
+      expect((await publish()).status).toBe(200)
+    }
+    const before = (await call(env, 'GET', '/config/versions', undefined, admin)).data.versions as { version: number }[]
+    expect(before).toHaveLength(50)
+    const d = await draft()
+    const real = env.DB.batch.bind(env.DB)
+    let first = true
+    env.DB.batch = (async (stmts: Parameters<typeof real>[0]) => {
+      if (first) {
+        first = false
+        await env.DB.prepare('UPDATE config_draft SET revision = revision + 1 WHERE id = 1').run() // a save lands first
+      }
+      return real(stmts)
+    }) as typeof env.DB.batch
+    const r = await call(env, 'POST', '/config/publish', { base_version: d.base_version, revision: d.revision }, admin)
+    env.DB.batch = real
+    expect(r.status).toBe(409)
+    expect(((await call(env, 'GET', '/config/versions', undefined, admin)).data.versions as unknown[]).length).toBe(50)
+  })
+  it('a database error that is not a lost race is a 500, not a 409', async () => {
+    await save('x')
+    const d = await draft()
+    const real = env.DB.batch.bind(env.DB)
+    env.DB.batch = (() => Promise.reject(new Error('D1_ERROR: disk I/O error'))) as typeof env.DB.batch
+    const r = await call(env, 'POST', '/config/publish', { base_version: d.base_version, revision: d.revision }, admin)
+    env.DB.batch = real
+    expect(r.status).toBe(500)
+  })
   it('rule 3: keeps only the newest 50 versions', async () => {
     for (let i = 0; i < 52; i++) {
       expect((await save('v' + i)).status).toBe(200)

@@ -113,15 +113,18 @@ registerRoutes(async ({ path, method, body, me, env }) => {
           `INSERT INTO config_versions (version, bundle, note, published_by, published_at, schema_version)
            SELECT ?, bundle, ?, ?, ?, ? FROM config_draft WHERE id=1 AND base_version=? AND revision=?`,
         ).bind(next, note, me.username, now, b.schema_version, draft.base_version, draft.revision),
-        env.DB.prepare('DELETE FROM config_versions WHERE version <= ?').bind(next - MAX_VERSIONS),
+        // Prune only when this publish's own row exists: a lost race adds no row and must not delete anything
+        env.DB.prepare('DELETE FROM config_versions WHERE version <= ? AND EXISTS (SELECT 1 FROM config_versions WHERE version = ?)').bind(next - MAX_VERSIONS, next),
         env.DB.prepare('UPDATE config_draft SET base_version=?, revision=revision+1 WHERE id=1 AND base_version=? AND revision=?').bind(
           next,
           draft.base_version,
           draft.revision,
         ),
       ])
-    } catch {
-      return json({ error: 'Another publish happened. Reload and try again.' }, 409)
+    } catch (e) {
+      // A duplicate version number means another publish took it first. Any other database error is a server fault.
+      if (/UNIQUE|PRIMARY KEY|constraint/i.test(e instanceof Error ? e.message : String(e))) return json({ error: 'Another publish happened. Reload and try again.' }, 409)
+      return json({ error: 'Publish failed. Try again; if it keeps failing, contact the admin.' }, 500)
     }
     if (results[0]?.meta.changes !== 1 || results[2]?.meta.changes !== 1) return staleDraft()
     await audit(env, me.username, 'config.publish', `version ${next}${note ? ': ' + note : ''}`)

@@ -22,6 +22,13 @@ export function App({ makeClient = createDataClient }: { makeClient?: () => Data
     return () => window.removeEventListener('hashchange', on)
   }, [])
   const client = useRef<DataClient | null>(null)
+  const check = useMemo(
+    () => async () => {
+      client.current ??= makeClient()
+      return client.current.dryRun(pipeline, semantic)
+    },
+    [pipeline, semantic, makeClient],
+  )
   // Clean tables arrive with the data screen (Phase 3); until then the metric test has nothing to run on.
   const runTest = useMemo(
     () => async (metric: string) => {
@@ -61,7 +68,7 @@ export function App({ makeClient = createDataClient }: { makeClient?: () => Data
           </button>
         </header>
         {route === 'metrics' ? (
-          <MetricsScreen value={semantic} onChange={setSemantic} hasData={false} onRunTest={runTest} />
+          <MetricsScreen value={semantic} onChange={setSemantic} hasData={false} onRunTest={runTest} onCheck={check} />
         ) : (
           <PipelineScreen value={pipeline} onChange={setPipeline} lookups={lookups} onLookups={setLookups} onPreview={preview} />
         )}

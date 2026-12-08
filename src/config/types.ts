@@ -61,7 +61,7 @@ export interface SemanticConfig {
   dimensions?: { id: string; label: Label; dataset: string; column?: string; expression?: string; sort?: string[]; bins?: { label: Label; min?: number; max?: number }[] }[]
   metrics?: Metric[]
   data_quality?: { id: string; label: Label; sql: string; severity: 'fail' | 'warn' | 'info'; message?: Label }[]
-  lookups?: { id: string; rows: Record<string, unknown>[] }[]
+  lookups?: { id: string; /** Column names; lets an empty lookup be checked. */ columns?: string[]; rows: Record<string, unknown>[] }[]
   settings?: { min_group_size?: number; months_guaranteed?: number; pii_switch?: boolean; turnover_alert?: number; money_unit?: 'dong' | 'thousand' | 'million' | 'billion' }
 }
 

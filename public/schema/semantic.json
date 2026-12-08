@@ -334,6 +334,14 @@
           "id": {
             "$ref": "common.json#/$defs/id"
           },
+          "columns": {
+            "type": "array",
+            "description": "Column names of the table, so a lookup with no rows yet can still be checked.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
           "rows": {
             "type": "array",
             "items": {

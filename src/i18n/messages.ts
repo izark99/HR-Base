@@ -163,6 +163,18 @@ export const MESSAGES = {
   'metrics.removeBody': { vi: 'Báo cáo và thẻ đang dùng chỉ số này sẽ lỗi cho đến khi sửa.', en: 'Reports and cards that use this metric will fail until fixed.' },
   'metrics.typeName': { vi: 'Gõ mã để xác nhận', en: 'Type the id to confirm' },
   'metrics.pick': { vi: 'Chọn', en: 'Select' },
+  'check.title': { vi: 'Kiểm tra trước khi xuất bản', en: 'Check before publish' },
+  'check.hint': { vi: 'Chạy mọi câu SQL của cấu hình trên bảng rỗng. Không cần dữ liệu.', en: 'Runs every SQL of the config on empty tables. No data needed.' },
+  'check.run': { vi: 'Kiểm tra cấu hình', en: 'Check config' },
+  'check.running': { vi: 'Đang kiểm tra…', en: 'Checking…' },
+  'check.ok': { vi: 'Không có lỗi. Cấu hình sẵn sàng để xuất bản.', en: 'No errors. The config is ready to publish.' },
+  'check.errors': { vi: 'lỗi, chưa thể xuất bản', en: 'errors, cannot publish yet' },
+  'check.open': { vi: 'Mở', en: 'Open' },
+  'check.kind.pipeline': { vi: 'Pipeline', en: 'Pipeline' },
+  'check.kind.dataset': { vi: 'Bộ dữ liệu', en: 'Dataset' },
+  'check.kind.dimension': { vi: 'Chiều phân tích', en: 'Dimension' },
+  'check.kind.metric': { vi: 'Chỉ số', en: 'Metric' },
+  'check.kind.data_quality': { vi: 'Kiểm tra chất lượng', en: 'Data quality' },
   'money.unit': { vi: 'Đơn vị tiền', en: 'Money unit' },
 } as const satisfies Record<string, Label>
 

@@ -1,5 +1,6 @@
 import * as Comlink from 'comlink'
-import type { PipelineSource, SemanticConfig } from '../config/types'
+import type { PipelineConfig, PipelineSource, SemanticConfig } from '../config/types'
+import type { DryRunError } from '../semantic/dryrun'
 import type { TestResult, TestTable } from '../semantic/test-run'
 import type { PreviewResult } from '../pipeline/preview'
 import type { ReadOptions, ReadResult } from './data-core'
@@ -9,6 +10,7 @@ export interface DataClient {
   readFile: (file: File, opts?: ReadOptions) => Promise<ReadResult>
   previewFile: (file: File, sources: PipelineSource[], lookups: Record<string, Record<string, unknown>[]>, sourceId?: string) => Promise<PreviewResult>
   metricTest: (semantic: SemanticConfig, metric: string, tables: Record<string, TestTable>, dims?: string[]) => Promise<TestResult>
+  dryRun: (pipeline: PipelineConfig, semantic: SemanticConfig) => Promise<DryRunError[]>
   /** Direct access to the worker API (engine open/exec/query/checkpoint/close). */
   api: Comlink.Remote<DataWorkerApi>
   terminate: () => void
@@ -29,6 +31,7 @@ export function createDataClient(): DataClient {
       return api.pipelinePreview(Comlink.transfer({ data, fileName: file.name, sources, lookups, ...(sourceId === undefined ? {} : { sourceId }) }, [data]))
     },
     metricTest: (semantic, metric, tables, dims) => api.metricTest({ semantic, metric, tables, ...(dims === undefined ? {} : { dims }) }),
+    dryRun: (pipeline, semantic) => api.dryRun({ pipeline, semantic }),
     terminate: () => worker.terminate(),
   }
 }

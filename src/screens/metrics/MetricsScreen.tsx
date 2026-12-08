@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { Aggregation, Metric, SemanticConfig, TimeBehaviour } from '../../config/types'
 import { useI18n } from '../../i18n/context'
 import { aiContext, AGGREGATIONS, freeMetricId, metricProblems, newMetric, withAggregation, withTier } from '../../semantic/editor'
+import type { DryRunError } from '../../semantic/dryrun'
 import type { TestResult } from '../../semantic/test-run'
 import { Banner } from '../../ui/Banner'
 import { Button } from '../../ui/Button'
@@ -18,6 +19,8 @@ export interface MetricsScreenProps {
   /** True when test data is loaded; without it Run test explains what is missing. */
   hasData: boolean
   onRunTest: (metric: string) => Promise<TestResult>
+  /** Publish dry run of the whole config. */
+  onCheck: () => Promise<DryRunError[]>
   /** Writes text to the clipboard. Defaults to the browser clipboard. */
   copy?: (text: string) => Promise<void>
 }
@@ -25,7 +28,7 @@ export interface MetricsScreenProps {
 const TIMES: TimeBehaviour[] = ['flow', 'stock', 'rate', 'average']
 const FORMATS = ['number', 'percent', 'money'] as const
 
-export function MetricsScreen({ value, onChange, hasData, onRunTest, copy = (t) => navigator.clipboard.writeText(t) }: MetricsScreenProps) {
+export function MetricsScreen({ value, onChange, hasData, onRunTest, onCheck, copy = (t) => navigator.clipboard.writeText(t) }: MetricsScreenProps) {
   const { t, label } = useI18n()
   const metrics = useMemo(() => value.metrics ?? [], [value.metrics])
   const [selected, setSelected] = useState(0)
@@ -33,6 +36,8 @@ export function MetricsScreen({ value, onChange, hasData, onRunTest, copy = (t) 
   const [typed, setTyped] = useState('')
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<TestResult | null>(null)
+  const [checking, setChecking] = useState(false)
+  const [checked, setChecked] = useState<DryRunError[] | { failed: string } | null>(null)
   const [copied, setCopied] = useState<'ok' | 'fail' | null>(null)
 
   const idx = Math.min(selected, Math.max(0, metrics.length - 1))
@@ -72,6 +77,24 @@ export function MetricsScreen({ value, onChange, hasData, onRunTest, copy = (t) 
       setResult({ ok: false, error: e instanceof Error ? e.message : String(e) })
     } finally {
       setBusy(false)
+    }
+  }
+  const check = async () => {
+    setChecking(true)
+    setChecked(null)
+    try {
+      setChecked(await onCheck())
+    } catch (e) {
+      setChecked({ failed: e instanceof Error ? e.message : String(e) })
+    } finally {
+      setChecking(false)
+    }
+  }
+  const open = (e: DryRunError) => {
+    const at = metrics.findIndex((x) => x.id === e.id)
+    if (e.kind === 'metric' && at >= 0) {
+      setSelected(at)
+      setResult(null)
     }
   }
   const copyAi = async () => {
@@ -170,6 +193,39 @@ export function MetricsScreen({ value, onChange, hasData, onRunTest, copy = (t) 
         </div>
 
         <div className="stack">
+          <Card title={t('check.title')} subtitle={t('check.hint')}>
+            <div className="row">
+              <Button size="sm" disabled={checking} onClick={() => void check()}>
+                {checking ? t('check.running') : t('check.run')}
+              </Button>
+            </div>
+            {checked === null ? null : 'failed' in checked ? (
+              <Banner tone="err">{checked.failed}</Banner>
+            ) : checked.length === 0 ? (
+              <Banner tone="ok">{t('check.ok')}</Banner>
+            ) : (
+              <div className="stack">
+                <Banner tone="err">
+                  <b>
+                    {checked.length} {t('check.errors')}
+                  </b>
+                </Banner>
+                <ul className="stack" aria-label={t('check.title')}>
+                  {checked.map((e) => (
+                    <li key={e.where} className="small">
+                      <b>{t(`check.kind.${e.kind}`)}</b> <span className="mono">{e.id}</span>
+                      {e.kind === 'metric' ? (
+                        <Button size="sm" variant="ghost" onClick={() => open(e)}>
+                          {t('check.open')}
+                        </Button>
+                      ) : null}
+                      <div className="caption muted">{e.message.split('\n')[0]}</div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </Card>
           <Card title={t('metrics.list')} subtitle={`${metrics.length}`}>
             <div className="list" role="listbox" aria-label={t('metrics.list')}>
               {metrics.map((x, i) => (
