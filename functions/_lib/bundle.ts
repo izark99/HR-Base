@@ -1,4 +1,6 @@
-export const CURRENT_SCHEMA_VERSION = 1
+import { CURRENT_SCHEMA_VERSION, validateConfigBundle } from '../../src/config/validate'
+
+export { CURRENT_SCHEMA_VERSION }
 export const MAX_BUNDLE_BYTES = 2_000_000
 export const MAX_VERSIONS = 50
 export const SECTIONS = ['pipeline', 'semantic', 'report', 'dashboard', 'i18n'] as const
@@ -6,15 +8,7 @@ export const SECTIONS = ['pipeline', 'semantic', 'report', 'dashboard', 'i18n'] 
 export type Bundle = Record<string, unknown> & { schema_version: number }
 export type BundleValidator = (bundle: Bundle) => string[]
 
-/** Structural check. T0.6 replaces it with JSON Schema validation shared with the client. */
-let validator: BundleValidator = (b) => {
-  const errors: string[] = []
-  for (const s of SECTIONS) {
-    const v = b[s]
-    if (v !== undefined && (typeof v !== 'object' || v === null || Array.isArray(v))) errors.push(`${s}: must be an object`)
-  }
-  return errors
-}
+let validator: BundleValidator = (b) => validateConfigBundle(b)
 export const setBundleValidator = (v: BundleValidator) => void (validator = v)
 
 /** Rule 8: bundles carry schema_version and are migrated on load. Add one step per version bump. */

@@ -7,9 +7,9 @@ let env: Env
 let admin: string
 let user: string
 
-const bundle = (marker = 'a') => ({
+const bundle = (note = 'a') => ({
   schema_version: 1,
-  pipeline: { marker },
+  pipeline: { note },
   semantic: {},
   report: {},
   dashboard: {},
@@ -18,11 +18,11 @@ const bundle = (marker = 'a') => ({
 
 async function draft() {
   const r = await call(env, 'GET', '/config/draft', undefined, admin)
-  return r.data as { bundle: { pipeline: { marker: string } }; base_version: number; revision: number }
+  return r.data as { bundle: { pipeline: { note: string } }; base_version: number; revision: number }
 }
-async function save(marker: string) {
+async function save(note: string) {
   const d = await draft()
-  return call(env, 'PUT', '/config/draft', { bundle: bundle(marker), base_version: d.base_version, revision: d.revision }, admin)
+  return call(env, 'PUT', '/config/draft', { bundle: bundle(note), base_version: d.base_version, revision: d.revision }, admin)
 }
 async function publish(note = '') {
   const d = await draft()
@@ -69,7 +69,7 @@ describe('draft and publish', () => {
   it('rule 1: edits touch the draft only', async () => {
     expect((await save('x')).status).toBe(200)
     expect((await call(env, 'GET', '/config/published', undefined, user)).data.version).toBe(0)
-    expect((await draft()).bundle.pipeline.marker).toBe('x')
+    expect((await draft()).bundle.pipeline.note).toBe('x')
   })
   it('rule 2: publish refuses an invalid bundle with a list of errors', async () => {
     const d = await draft()
@@ -84,7 +84,7 @@ describe('draft and publish', () => {
     expect(p.data.version).toBe(1)
     const pub = await call(env, 'GET', '/config/published', undefined, user)
     expect(pub.data.version).toBe(1)
-    expect((pub.data.bundle as ReturnType<typeof bundle>).pipeline.marker).toBe('one')
+    expect((pub.data.bundle as ReturnType<typeof bundle>).pipeline.note).toBe('one')
     expect((await draft()).base_version).toBe(1)
     await save('two')
     expect((await publish()).data.version).toBe(2)
@@ -115,6 +115,19 @@ describe('draft and publish', () => {
   })
 })
 
+describe('shared schema validation', () => {
+  it('rule 2: publish refuses a dangling cross reference with the error list', async () => {
+    const d = await draft()
+    const withRef = {
+      ...bundle(),
+      dashboard: { pages: [{ id: 'p', title: { vi: 'a', en: 'a' }, cards: [{ id: 'c', type: 'kpi', grid: { x: 0, y: 0, w: 3, h: 2 }, metric: 'ghost' }] }] },
+    }
+    const r = await call(env, 'PUT', '/config/draft', { bundle: withRef, base_version: d.base_version, revision: d.revision }, admin)
+    expect(r.status).toBe(422)
+    expect((r.data.errors as string[]).join(' ')).toMatch(/ghost/)
+  })
+})
+
 describe('rollback, export, import', () => {
   it('rule 4: rollback copies a version into the draft without publishing', async () => {
     await save('one')
@@ -123,7 +136,7 @@ describe('rollback, export, import', () => {
     await publish()
     const r = await call(env, 'POST', '/config/versions/1/rollback', {}, admin)
     expect(r.status).toBe(200)
-    expect((await draft()).bundle.pipeline.marker).toBe('one')
+    expect((await draft()).bundle.pipeline.note).toBe('one')
     expect((await call(env, 'GET', '/config/published', undefined, user)).data.version).toBe(2)
     expect((await draft()).base_version).toBe(2)
     expect((await call(env, 'POST', '/config/versions/99/rollback', {}, admin)).status).toBe(404)
@@ -132,14 +145,14 @@ describe('rollback, export, import', () => {
     await save('keep')
     const ex = await call(env, 'GET', '/config/export', undefined, admin)
     expect(ex.status).toBe(200)
-    expect((ex.data as ReturnType<typeof bundle>).pipeline.marker).toBe('keep')
+    expect((ex.data as ReturnType<typeof bundle>).pipeline.note).toBe('keep')
     const d = await draft()
     const bad = await call(env, 'POST', '/config/import', { bundle: { nope: true }, base_version: d.base_version, revision: d.revision }, admin)
     expect(bad.status).toBe(422)
-    expect((await draft()).bundle.pipeline.marker).toBe('keep')
+    expect((await draft()).bundle.pipeline.note).toBe('keep')
     const ok = await call(env, 'POST', '/config/import', { bundle: bundle('imported'), base_version: d.base_version, revision: d.revision }, admin)
     expect(ok.status).toBe(200)
-    expect((await draft()).bundle.pipeline.marker).toBe('imported')
+    expect((await draft()).bundle.pipeline.note).toBe('imported')
   })
   it('rule 8: refuses a bundle from a newer schema_version and oversize bundles', async () => {
     const d = await draft()

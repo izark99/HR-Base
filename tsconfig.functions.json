@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["functions"]
+  "include": ["functions", "src/config"]
 }

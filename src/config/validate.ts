@@ -1,0 +1,72 @@
+// Shared by the browser and Cloudflare Functions: no DOM, no Node APIs, no runtime code generation.
+import * as v from './validators.gen.js'
+import type { SchemaError } from './validators.gen.js'
+import type { ConfigBundle } from './types'
+
+export const CURRENT_SCHEMA_VERSION = 1
+
+const fmt = (e: SchemaError) => `${e.instancePath || '/'}: ${e.message ?? e.keyword}${e.keyword === 'additionalProperties' ? ` (${String(e.params.additionalProperty)})` : ''}`
+
+function dupIds(list: { id: string }[] | undefined, where: string, errors: string[]) {
+  const seen = new Set<string>()
+  for (const x of list ?? []) {
+    if (seen.has(x.id)) errors.push(`${where}: duplicate id "${x.id}"`)
+    seen.add(x.id)
+  }
+}
+
+/** Rule 2 cross references (SQL dry-run comes later, with the SQL sandbox). */
+export function crossReferenceErrors(b: ConfigBundle): string[] {
+  const errors: string[] = []
+  const sem = b.semantic ?? {}
+  dupIds(b.pipeline?.sources, 'pipeline.sources', errors)
+  dupIds(sem.datasets, 'semantic.datasets', errors)
+  dupIds(sem.dimensions, 'semantic.dimensions', errors)
+  dupIds(sem.metrics, 'semantic.metrics', errors)
+  dupIds(sem.data_quality, 'semantic.data_quality', errors)
+  dupIds(sem.lookups, 'semantic.lookups', errors)
+  dupIds(b.report?.sheets, 'report.sheets', errors)
+  dupIds(b.dashboard?.pages, 'dashboard.pages', errors)
+  dupIds(b.dashboard?.filters, 'dashboard.filters', errors)
+  for (const s of b.report?.sheets ?? []) dupIds(s.blocks, `report.sheets.${s.id}.blocks`, errors)
+  for (const p of b.dashboard?.pages ?? []) dupIds(p.cards, `dashboard.pages.${p.id}.cards`, errors)
+
+  const datasets = new Set((sem.datasets ?? []).map((d) => d.id))
+  const dims = new Set((sem.dimensions ?? []).map((d) => d.id))
+  const metrics = new Set((sem.metrics ?? []).map((m) => m.id))
+  const need = (set: Set<string>, id: string | undefined, kind: string, where: string) => {
+    if (id !== undefined && !set.has(id)) errors.push(`${where}: unknown ${kind} "${id}"`)
+  }
+
+  for (const d of sem.dimensions ?? []) need(datasets, d.dataset, 'dataset', `semantic.dimensions.${d.id}`)
+  for (const m of sem.metrics ?? []) {
+    const where = `semantic.metrics.${m.id}`
+    need(datasets, m.form?.dataset, 'dataset', where)
+    need(metrics, m.form?.numerator, 'metric', where)
+    need(metrics, m.form?.denominator, 'metric', where)
+    for (const [, ref] of (m.expression ?? '').matchAll(/\{\{\s*([a-z0-9_-]+)\s*\}\}/g)) need(metrics, ref, 'metric', where)
+    for (const [, ref] of (m.expression ?? '').matchAll(/\[\[\s*([a-z0-9_-]+)\s*\]\]/g)) need(dims, ref, 'dimension', where)
+  }
+  for (const s of b.report?.sheets ?? [])
+    for (const blk of s.blocks ?? []) {
+      const where = `report.sheets.${s.id}.blocks.${blk.id}`
+      for (const m of blk.metrics ?? []) need(metrics, m, 'metric', where)
+      need(dims, blk.dimension, 'dimension', where)
+    }
+  for (const f of b.dashboard?.filters ?? []) need(dims, f.dimension, 'dimension', `dashboard.filters.${f.id}`)
+  for (const p of b.dashboard?.pages ?? [])
+    for (const c of p.cards ?? []) {
+      const where = `dashboard.pages.${p.id}.cards.${c.id}`
+      need(metrics, c.metric, 'metric', where)
+      for (const m of c.metrics ?? []) need(metrics, m, 'metric', where)
+      need(dims, c.dimension, 'dimension', where)
+      need(dims, c.series, 'dimension', where)
+    }
+  return errors
+}
+
+/** Schema check plus cross references. Returns a list of readable errors; empty means valid. */
+export function validateConfigBundle(input: unknown): string[] {
+  if (!v.bundle(input)) return (v.bundle.errors ?? []).map(fmt)
+  return crossReferenceErrors(input as ConfigBundle)
+}

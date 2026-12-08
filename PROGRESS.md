@@ -9,7 +9,7 @@ STATUS: PHASE 0 IN PROGRESS
 - [x] T0.3 Copy `design/design-system/tokens.css` into `src/styles/`, base CSS, font via @fontsource; lint rule or test that rejects raw colors outside tokens.css
 - [x] T0.4 Port auth from `reference/legacy-auth/` into `functions/` + migration 0001 (users, sessions); port its tests (login, lockout, last-admin rules)
 - [x] T0.5 Migration 0002: `config_draft`, `config_versions`, `audit_log`; API: get published, get/save draft (optimistic lock 409), publish (prune to 50), list versions, get version, rollback to draft, export/import JSON; tests for every rule in SPEC "Versioning rules"
-- [ ] T0.6 Config bundle TypeScript types + JSON Schemas in `public/schema/*.json` (pipeline, semantic, report, dashboard, i18n) + ajv validation shared by client and Functions
+- [x] T0.6 Config bundle TypeScript types + JSON Schemas in `public/schema/*.json` (pipeline, semantic, report, dashboard, i18n) + ajv validation shared by client and Functions
 - [ ] T0.7 i18n layer (vi default, en), label objects `{vi,en}`, money display unit switch (đồng/nghìn/triệu/tỷ) with formatting tests
 - [ ] T0.8 Data worker skeleton (Comlink), SheetJS pinned build reading xlsx/csv off the main thread, with a test that the UI thread stays responsive
 - [ ] T0.9 `/engine/*` Pages Function streaming DuckDB-WASM from R2 with immutable cache headers; local dev fallback serves from `node_modules`
@@ -101,3 +101,4 @@ None.
 - 2026-12-08 T0.3 tokens.css copied to src/styles (test enforces identical copy), base.css, Be Vietnam Pro via @fontsource, test rejects raw colors in src outside tokens.css; 12 unit tests passed, build ok.
 - 2026-12-08 T0.4 auth ported to functions/_lib + functions/api/[[path]].ts, migrations/0001_init.sql (users, sessions), public/_headers, scripts/make-admin-sql.mjs; 14 auth tests (login, lockout, csrf, forced change, last-admin rules); 26 unit tests passed.
 - 2026-12-08 T0.5 migration 0002 (config_draft, config_versions, audit_log); config API in functions/_lib/config-routes.ts (published, draft get/save with 409, publish with prune to 50, versions, rollback, export/import, audit); 12 config tests; 38 unit tests passed.
+- 2026-12-08 T0.6 config types (src/config/types.ts), 6 JSON Schemas + common in public/schema, ajv standalone validators shared by client and Functions, duplicate-id and cross-reference checks; publish/save use it; 52 unit tests passed, build ok.

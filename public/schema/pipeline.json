@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pipeline.json",
+  "title": "Pipeline config: raw files to clean tables",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "note": { "type": "string", "maxLength": 500 },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.json#/$defs/id" },
+          "label": { "$ref": "common.json#/$defs/label" },
+          "detect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "file_name_regex": { "type": "string", "maxLength": 300 },
+              "header_aliases": { "type": "array", "items": { "type": "string", "maxLength": 200 } }
+            }
+          },
+          "period": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "from": { "enum": ["file_name", "title_cell", "column"] },
+              "pattern": { "type": "string", "maxLength": 300 },
+              "cell": { "type": "string", "maxLength": 20 },
+              "column": { "type": "string", "maxLength": 100 }
+            }
+          },
+          "header": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id_aliases": { "type": "array", "items": { "type": "string", "maxLength": 200 } },
+              "max_scan_rows": { "type": "integer", "minimum": 1, "maximum": 200 },
+              "merge_rows": { "enum": ["last_non_empty"] }
+            }
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "from", "type"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "$ref": "common.json#/$defs/id" },
+                "from": { "type": "array", "items": { "type": "string", "maxLength": 200 }, "minItems": 1 },
+                "type": { "enum": ["text", "integer", "number", "date", "boolean"] },
+                "required": { "type": "boolean" }
+              }
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": { "enum": ["detect", "header", "columns", "clean", "lookup", "derive", "filter", "unpivot", "period", "pii", "target"] }
+              }
+            }
+          },
+          "pii": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": { "drop": { "type": "boolean" }, "columns": { "$ref": "common.json#/$defs/idList" } }
+          },
+          "target": {
+            "type": "object",
+            "required": ["table"],
+            "additionalProperties": false,
+            "properties": {
+              "table": { "$ref": "common.json#/$defs/id" },
+              "dedupe_key": { "$ref": "common.json#/$defs/idList" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

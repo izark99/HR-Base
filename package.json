@@ -12,10 +12,12 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run test",
-    "fixtures": "bash scripts/fixtures.sh"
+    "fixtures": "bash scripts/fixtures.sh",
+    "schemas": "node scripts/build-schemas.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",
+    "ajv": "^8.20.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
