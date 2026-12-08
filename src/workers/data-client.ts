@@ -1,9 +1,12 @@
 import * as Comlink from 'comlink'
+import type { PipelineSource } from '../config/types'
+import type { PreviewResult } from '../pipeline/preview'
 import type { ReadOptions, ReadResult } from './data-core'
 import type { DataWorkerApi } from './data.worker'
 
 export interface DataClient {
   readFile: (file: File, opts?: ReadOptions) => Promise<ReadResult>
+  previewFile: (file: File, sources: PipelineSource[], lookups: Record<string, Record<string, unknown>[]>, sourceId?: string) => Promise<PreviewResult>
   /** Direct access to the worker API (engine open/exec/query/checkpoint/close). */
   api: Comlink.Remote<DataWorkerApi>
   terminate: () => void
@@ -18,6 +21,10 @@ export function createDataClient(): DataClient {
     async readFile(file, opts) {
       const buf = await file.arrayBuffer()
       return api.readFile(Comlink.transfer(buf, [buf]), file.name, opts)
+    },
+    async previewFile(file, sources, lookups, sourceId) {
+      const data = await file.arrayBuffer()
+      return api.pipelinePreview(Comlink.transfer({ data, fileName: file.name, sources, lookups, ...(sourceId === undefined ? {} : { sourceId }) }, [data]))
     },
     terminate: () => worker.terminate(),
   }

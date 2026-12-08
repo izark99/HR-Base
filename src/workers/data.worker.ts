@@ -1,11 +1,23 @@
 import * as Comlink from 'comlink'
 import { readWorkbook, type ReadOptions, type ReadResult } from './data-core'
+import type { PipelineSource } from '../config/types'
+import { hashBytes } from '../pipeline/hash'
+import { toPreview, type PreviewResult } from '../pipeline/preview'
+import { runFile } from '../pipeline/run'
+import type { SqlEngine } from '../pipeline/sql'
 import { Engine, type Row } from './engine'
 
 let engine: Engine | null = null
 const need = () => {
   if (!engine) throw new Error('Engine is not open')
   return engine
+}
+
+/** In-memory DuckDB for derive and filter steps while previewing. Separate from the OPFS database. */
+let scratch: Promise<SqlEngine> | null = null
+const scratchSql = (): Promise<SqlEngine> => {
+  scratch ??= Engine.open(':memory:').then((e) => ({ exec: (sql) => e.exec(sql), query: (sql) => e.query(sql) }))
+  return scratch
 }
 
 const api = {
@@ -17,6 +29,21 @@ const api = {
     await engine?.close()
     engine = await Engine.open(path)
     return engine.version()
+  },
+  /** Runs one raw file through one source of the pipeline config and returns what the pipeline screen shows. */
+  async pipelinePreview(req: {
+    data: ArrayBuffer
+    fileName: string
+    sources: PipelineSource[]
+    lookups: Record<string, Record<string, unknown>[]>
+    sourceId?: string
+  }): Promise<PreviewResult> {
+    const rows = readWorkbook(req.data, req.fileName).sheets[0]?.rows ?? []
+    const result = await runFile(
+      { sources: req.sources, lookups: req.lookups, sql: await scratchSql() },
+      { fileName: req.fileName, rows, hash: await hashBytes(req.data), ...(req.sourceId === undefined ? {} : { sourceId: req.sourceId }) },
+    )
+    return toPreview(result)
   },
   engineExec: (sql: string): Promise<void> => need().exec(sql),
   engineQuery: (sql: string): Promise<Row[]> => need().query(sql),

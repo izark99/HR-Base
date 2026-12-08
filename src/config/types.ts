@@ -4,18 +4,31 @@ export interface Label {
   en: string
 }
 
-export type StepType = 'detect' | 'header' | 'columns' | 'clean' | 'lookup' | 'derive' | 'filter' | 'unpivot' | 'period' | 'pii' | 'target'
+export type StepType = 'detect' | 'header' | 'period' | 'columns' | 'clean' | 'lookup' | 'derive' | 'filter' | 'unpivot' | 'pii' | 'target'
+export type ColumnType = 'text' | 'integer' | 'number' | 'amount' | 'date' | 'boolean'
+export type Scalar = string | number | boolean | null
+
+export interface DetectStep { type: 'detect'; file_name_regex?: string; headers_all?: string[]; headers_any?: string[]; headers_none?: string[]; max_scan_rows?: number }
+export interface HeaderStep { type: 'header'; id_aliases: string[]; rows?: number; max_scan_rows?: number; merge?: 'last_non_empty' }
+export interface PeriodCandidate { from: 'file_name' | 'title_cell' | 'column'; pattern?: string; max_rows?: number; column?: string }
+export interface PeriodStep { type: 'period'; try: PeriodCandidate[] }
+export interface ColumnSpec { id: string; from: string[]; type: ColumnType; required?: boolean; default?: Scalar }
+export interface ColumnsStep { type: 'columns'; columns: ColumnSpec[] }
+export interface CleanStep { type: 'clean'; trim?: boolean; empty_as_null?: boolean; skip_rows_without?: string }
+export interface LookupOutput { column: string; from: string; default?: Scalar }
+export interface LookupStep { type: 'lookup'; table: string; key: string; match?: string; outputs: LookupOutput[]; on_missing: 'default' | 'reject' }
+export interface DeriveStep { type: 'derive'; column: string; sql: string }
+export interface FilterStep { type: 'filter'; sql: string; reason?: Label }
+export interface UnpivotStep { type: 'unpivot'; name_column: string; value_column: string; exclude?: string[]; value_type?: 'amount' | 'number' | 'text'; skip_zero?: boolean; skip_empty?: boolean }
+export interface PiiStep { type: 'pii'; columns: string[]; drop?: boolean }
+export interface TargetStep { type: 'target'; table: string; columns?: string[]; dedupe_key?: string[]; replace_by?: string[] }
+export type PipelineStep =
+  | DetectStep | HeaderStep | PeriodStep | ColumnsStep | CleanStep | LookupStep | DeriveStep | FilterStep | UnpivotStep | PiiStep | TargetStep
 
 export interface PipelineSource {
   id: string
   label: Label
-  detect?: { file_name_regex?: string; header_aliases?: string[] }
-  period?: { from?: 'file_name' | 'title_cell' | 'column'; pattern?: string; cell?: string; column?: string }
-  header?: { id_aliases?: string[]; max_scan_rows?: number; merge_rows?: 'last_non_empty' }
-  columns?: { id: string; from: string[]; type: 'text' | 'integer' | 'number' | 'date' | 'boolean'; required?: boolean }[]
-  steps?: ({ type: StepType } & Record<string, unknown>)[]
-  pii?: { drop?: boolean; columns?: string[] }
-  target?: { table: string; dedupe_key?: string[] }
+  steps: PipelineStep[]
 }
 export interface PipelineConfig {
   note?: string

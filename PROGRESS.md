@@ -1,6 +1,6 @@
 # Progress
 
-STATUS: PHASE 0 DONE - merged https://github.com/izark99/HR-Base/pull/1
+STATUS: PHASE 1 IN PROGRESS
 
 ## Phase 0: Foundation and spike (gate G0)
 
@@ -19,16 +19,16 @@ STATUS: PHASE 0 DONE - merged https://github.com/izark99/HR-Base/pull/1
 
 ## Phase 1: Pipeline (gate G1)
 
-- [ ] T1.1 Pipeline config model + step registry; unknown step type fails validation
-- [ ] T1.2 `detect` (file-name regex, header aliases) and `period` (file name, title cell) per R18
-- [ ] T1.3 `header` locate by ID alias, multi-row merge "last non-empty wins", merged cells (R6, R8)
-- [ ] T1.4 `columns` + `clean`: typing, dd/mm/yyyy and Excel serial dates (R19), text amounts and parentheses negatives (R7)
-- [ ] T1.5 `lookup` with inline tables and CSV import; `derive` and `filter` with SQL tier 2 in the sandbox
-- [ ] T1.6 `unpivot` wide pay columns except the never-pay-item list, skip zeros (R10); `pii` switch
-- [ ] T1.7 `target` with dedupe key, replace-and-notify (R12), same-hash no-op (R13)
-- [ ] T1.8 Default preset pipeline for the six sample source types (generic names only, no fixture values)
-- [ ] T1.9 Pipeline builder UI: sources list, steps, step settings panel, preview with rejected rows (DESIGN.md screen #pipeline)
-- [ ] T1.10 `npm run gate:g1`: clean CSV export equals `testcase/expected/*/clean`; open PR "Phase 1: Pipeline"
+- [x] T1.1 Pipeline config model + step registry; unknown step type fails validation
+- [x] T1.2 `detect` (file-name regex, header aliases) and `period` (file name, title cell) per R18
+- [x] T1.3 `header` locate by ID alias, multi-row merge "last non-empty wins", merged cells (R6, R8)
+- [x] T1.4 `columns` + `clean`: typing, dd/mm/yyyy and Excel serial dates (R19), text amounts and parentheses negatives (R7)
+- [x] T1.5 `lookup` with inline tables and CSV import; `derive` and `filter` with SQL tier 2 in the sandbox
+- [x] T1.6 `unpivot` wide pay columns except the never-pay-item list, skip zeros (R10); `pii` switch
+- [x] T1.7 `target` with dedupe key, replace-and-notify (R12), same-hash no-op (R13)
+- [x] T1.8 Default preset pipeline for the six sample source types (generic names only, no fixture values)
+- [x] T1.9 Pipeline builder UI: sources list, steps, step settings panel, preview with rejected rows (DESIGN.md screen #pipeline)
+- [x] T1.10 `npm run gate:g1`: clean CSV export equals `testcase/expected/*/clean`; open PR "Phase 1: Pipeline"
 
 ## Phase 2: Semantic layer (gate G2)
 
@@ -94,7 +94,7 @@ None blocking. Non-blocking items from the Opus advisor review, carried to later
 - Publish: guard the prune DELETE so a lost race cannot prune early; return 500, not 409, for non-race batch errors (T0.5 follow-up, do in T2.8).
 - Login: parallel guesses already in flight when the lock is written are still checked; make the count-before-compare atomic.
 - Rollback, last-admin rule and audit writes are not atomic with the change they record.
-- Functions never ran in real Cloudflare: add wrangler config, `npm run pages:dev`, and make `npm run check` include finished gates (start of Phase 1).
+- Done at the start of Phase 1: wrangler config and `npm run pages:dev`; `npm run check` = `check:fast` + finished gates (gates call `check:fast` to avoid recursion). Functions still never ran in real Cloudflare (owner deploy).
 
 ## Log
 
@@ -113,3 +113,15 @@ None blocking. Non-blocking items from the Opus advisor review, carried to later
 - 2026-12-08 T0.11 spike (scripts/spike, docs/SPIKE.md): engine 5.4 MB brotli / 14 s at 20 Mbit uncompressed; OPFS reload 0.8-0.9 s; 5 reports load 55-57 s sequential vs an estimated 24 s with 4 parser workers including unpivot (target 20 s); monthly run lower bound 22-23 s (target 15 s); heavy queries 11-884 ms; ExcelJS write 8.2-8.8 s, 12.4 MB; 94 unit tests passed.
 - 2026-12-08 T0.12 gate:g0 (scripts/gate-g0.mjs): check, build, fixtures, fixtures reproducible cell by cell, testcase protected files unchanged, 4 e2e, expected files, SPIKE.md; GATE G0: PASSED; PR opened.
 - 2026-12-08 advisor review fixes: atomic draft lock, rollback lock, 900 KB byte limit, atomic login counter, engine hasOwn, _headers detach; SPIKE.md corrected; 100 unit tests passed.
+- 2026-12-08 Phase 1 start: wrangler 4 devDependency, wrangler.toml (local D1/R2 simulators), `npm run pages:dev` (Functions answer under `wrangler pages dev`, 401 without a session), `check:fast` split so `npm run check` includes gate G0 without recursion; 100 unit tests passed.
+- 2026-12-08 T1.1 pipeline config model: a source is `{id,label,steps[]}` with 11 typed steps (per-type JSON Schema via ajv discriminator, unknown type or parameter fails), step registry in src/pipeline/registry.ts (order, once-only, required, column and lookup cross checks); 18 new tests, 118 unit tests passed, gate G0 passed.
+- 2026-12-08 T1.2 detect (header signatures, file-name regex, headers_all/any/none, ambiguity reported) and period (file name, title cell, column; named groups year/month, invalid months skipped); the six sample source types match exactly one signature in all 3 datasets (incl. the file without a period in its name); 15 new tests, 133 unit tests passed, gate G0 passed.
+- 2026-12-08 T1.3 header: readTable locates the header by ID alias within the scan window, merges multi-row headers (last non-empty wins; merged cells need no merge info because only the top-left cell holds a value), reports duplicates and missing headers; tested on synthetic tables and the real merged payroll, title-row and BOM csv samples; 11 new tests, 144 unit tests passed, gate G0 passed.
+- 2026-12-08 T1.4 columns + clean: typed parsers (amount R7, date R19 incl. Excel serial and Date cells read by local day, verified in 4 time zones, ISO and dd/mm/yyyy text, integer, number, boolean, text), applyColumns (first matching alias, defaults, per-row issues, raw rest for unpivot), applyClean (skip rows without ID R8 counted, trim, empty to null); 24 new tests, 168 unit tests passed also under TZ=Asia/Ho_Chi_Minh, gate G0 passed.
+- 2026-12-08 T1.5 lookup (inline table rows or CSV via parseCsv; exact trimmed key, default or reject on miss), derive and filter in DuckDB through a SqlEngine interface (Node adapter for tests and gates; json extension is built in, external access off); minimal guard via json_serialize_sql (one plain expression, no subquery, no read_/glob/getenv-type functions); finding: date_sub('year') counts 29 Feb birthdays a year early, so age uses the explicit month/day rule of the oracle; 37 new tests, 205 unit tests passed, gate G0 passed.
+- 2026-12-08 T1.6 unpivot (undeclared columns to rows, exclude list on normalised names, zero and empty skipped by default per R10, amount/number/text values, rows with issues pass through for rejection) and pii (drop listed columns; global override beats the step); checked on the real wide payroll sheet; 12 new tests, 217 unit tests passed, gate G0 passed.
+- 2026-12-08 T1.6 follow-up: commit 558f8a6 was pushed with a lint error in pii.ts (my command chain did not stop on the failed check); fixed in the next commit, `npm run check` exit 0 with 217 unit tests.
+- 2026-12-08 T1.7 target + runner: runFile runs a file through its source steps (detect, header, period, columns, clean, lookup/derive/filter/unpivot/pii, target) and returns clean rows, rejected rows with reasons and file-level errors; target gained `columns` (output order); duplicate dedupe key rejects the later row; CleanStore keeps lineage, replaces by source and period only (R12, notice with replaced file and counts), byte-identical hash is a no-op (R13), exports CSV in target column order sorted by dedupe key; 20 new tests, 237 unit tests passed, gate G0 passed.
+- 2026-12-08 T1.8 default preset (src/config/presets/pipeline.ts): six sources detected by header signature, no file-name prefixes, IDs or item names; lookups by id (maps imported from CSV); age and service by the explicit month/day rule; with the testcase CSVs imported, clean hc, pay_items and grade of datasets A, B and C equal testcase/expected/*/clean cell by cell (negative control: a wrong recruit-reason map fails the comparison); compareCsv added; 13 new tests, 250 unit tests passed, gate G0 passed, testcase diff against main empty, grep for NV0/LUONG_/NHANSU_ empty outside tests.
+- 2026-12-08 T1.9 pipeline builder UI: shared components in src/ui (Button 32/40, Checkbox, TextField/AreaField, Dropdown listbox with keyboard, Card, Badge, Banner, DataTable, Dialog), app shell with sidebar and top bar, PipelineScreen (sources list with status, ordered steps with add/move/remove keeping registry order, spec-driven settings panel for all 11 step types, lookup CSV import, 'Run on my file' through the data worker with 50-row preview, counts and rejected rows with reasons, remove-source dialog that needs the typed id); worker API pipelinePreview runs the real runFile with in-memory DuckDB; measured title y=89, first block y=172, no horizontal overflow at 1280 and 1440; 45 new unit tests, 4 new e2e through the real worker; 295 unit and 8 e2e passed, gate G0 passed.
+- 2026-12-08 T1.10 gate G1 (scripts/gate-g1.mjs): runs G0, then the default preset plus imported testcase CSVs over every raw file of datasets A, B and C and compares hc, pay_items and grade with testcase/expected/*/clean cell by cell, in TZ=UTC and TZ=Asia/Ho_Chi_Minh, then scans src, functions and public for NV0, LUONG_ and NHANSU_ outside test files; `npm run check` now equals `npm run gate:g1`; GATE G1: PASSED; 295 unit tests, 8 e2e.

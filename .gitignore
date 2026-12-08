@@ -13,3 +13,4 @@ testcase/data/perf/
 design/screens/png/*.tmp
 .DS_Store
 Thumbs.db
+.wrangler/

@@ -10,10 +10,13 @@ const good = () => ({
       {
         id: 'headcount',
         label: L('Headcount'),
-        detect: { file_name_regex: '^hc_', header_aliases: ['employee id'] },
-        columns: [{ id: 'employee_id', from: ['employee id'], type: 'text' }],
-        steps: [{ type: 'detect' }, { type: 'header' }],
-        target: { table: 'hc', dedupe_key: ['period', 'employee_id'] },
+        steps: [
+          { type: 'detect', headers_all: ['employee id'] },
+          { type: 'header', id_aliases: ['employee id'] },
+          { type: 'period', try: [{ from: 'file_name', pattern: '(?<year>\\d{4})(?<month>\\d{2})' }] },
+          { type: 'columns', columns: [{ id: 'employee_id', from: ['employee id'], type: 'text' }] },
+          { type: 'target', table: 'hc', dedupe_key: ['period', 'employee_id'], replace_by: ['period'] },
+        ],
       },
     ],
   },

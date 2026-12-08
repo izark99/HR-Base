@@ -1,0 +1,15 @@
+# Cloudflare Pages config. Local runs (`npm run pages:dev`) use wrangler's local D1 and R2 simulators.
+# The owner creates the real D1 database and R2 bucket before deploy and replaces database_id.
+name = "hr-base"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hr-base-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "ENGINE"
+bucket_name = "hr-base-engine"

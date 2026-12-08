@@ -11,11 +11,14 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run test",
+    "check": "npm run gate:g1",
     "fixtures": "bash scripts/fixtures.sh",
     "schemas": "node scripts/build-schemas.mjs",
     "gate:g0": "node scripts/gate-g0.mjs",
-    "check:testcase": "node scripts/check-testcase-untouched.mjs"
+    "check:testcase": "node scripts/check-testcase-untouched.mjs",
+    "check:fast": "npm run typecheck && npm run lint && npm run test",
+    "pages:dev": "npm run build && wrangler d1 migrations apply hr-base-db --local && wrangler pages dev dist",
+    "gate:g1": "node scripts/gate-g1.mjs"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",
@@ -45,6 +48,7 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.1",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.1"
   }
 }

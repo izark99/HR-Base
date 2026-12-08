@@ -2,86 +2,493 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pipeline.json",
   "title": "Pipeline config: raw files to clean tables",
+  "description": "Each source is an ordered list of typed steps: detect, header, period, columns, clean, then lookup/derive/filter/unpivot/pii in any order, then target.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "note": { "type": "string", "maxLength": 500 },
+    "note": {
+      "type": "string",
+      "maxLength": 500
+    },
     "sources": {
       "type": "array",
       "items": {
-        "type": "object",
-        "required": ["id", "label"],
-        "additionalProperties": false,
-        "properties": {
-          "id": { "$ref": "common.json#/$defs/id" },
-          "label": { "$ref": "common.json#/$defs/label" },
-          "detect": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "textList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "minItems": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.json#/$defs/label"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/detect"
+        },
+        {
+          "$ref": "#/$defs/header"
+        },
+        {
+          "$ref": "#/$defs/period"
+        },
+        {
+          "$ref": "#/$defs/columns"
+        },
+        {
+          "$ref": "#/$defs/clean"
+        },
+        {
+          "$ref": "#/$defs/lookup"
+        },
+        {
+          "$ref": "#/$defs/derive"
+        },
+        {
+          "$ref": "#/$defs/filter"
+        },
+        {
+          "$ref": "#/$defs/unpivot"
+        },
+        {
+          "$ref": "#/$defs/pii"
+        },
+        {
+          "$ref": "#/$defs/target"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "type"
+      }
+    },
+    "detect": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "Decides whether a file belongs to this source. Header texts are matched against every cell of the first rows.",
+      "properties": {
+        "type": {
+          "const": "detect"
+        },
+        "file_name_regex": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "headers_all": {
+          "$ref": "#/$defs/textList"
+        },
+        "headers_any": {
+          "$ref": "#/$defs/textList"
+        },
+        "headers_none": {
+          "$ref": "#/$defs/textList"
+        },
+        "max_scan_rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "file_name_regex"
+          ]
+        },
+        {
+          "required": [
+            "headers_all"
+          ]
+        },
+        {
+          "required": [
+            "headers_any"
+          ]
+        }
+      ]
+    },
+    "header": {
+      "type": "object",
+      "required": [
+        "type",
+        "id_aliases"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "header"
+        },
+        "id_aliases": {
+          "$ref": "#/$defs/textList"
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "max_scan_rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "merge": {
+          "enum": [
+            "last_non_empty"
+          ]
+        }
+      }
+    },
+    "period": {
+      "type": "object",
+      "required": [
+        "type",
+        "try"
+      ],
+      "additionalProperties": false,
+      "description": "Candidates are tried in order; the first that gives a month wins.",
+      "properties": {
+        "type": {
+          "const": "period"
+        },
+        "try": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
             "type": "object",
+            "required": [
+              "from"
+            ],
             "additionalProperties": false,
             "properties": {
-              "file_name_regex": { "type": "string", "maxLength": 300 },
-              "header_aliases": { "type": "array", "items": { "type": "string", "maxLength": 200 } }
-            }
-          },
-          "period": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "from": { "enum": ["file_name", "title_cell", "column"] },
-              "pattern": { "type": "string", "maxLength": 300 },
-              "cell": { "type": "string", "maxLength": 20 },
-              "column": { "type": "string", "maxLength": 100 }
-            }
-          },
-          "header": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "id_aliases": { "type": "array", "items": { "type": "string", "maxLength": 200 } },
-              "max_scan_rows": { "type": "integer", "minimum": 1, "maximum": 200 },
-              "merge_rows": { "enum": ["last_non_empty"] }
-            }
-          },
-          "columns": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": ["id", "from", "type"],
-              "additionalProperties": false,
-              "properties": {
-                "id": { "$ref": "common.json#/$defs/id" },
-                "from": { "type": "array", "items": { "type": "string", "maxLength": 200 }, "minItems": 1 },
-                "type": { "enum": ["text", "integer", "number", "date", "boolean"] },
-                "required": { "type": "boolean" }
+              "from": {
+                "enum": [
+                  "file_name",
+                  "title_cell",
+                  "column"
+                ]
+              },
+              "pattern": {
+                "type": "string",
+                "maxLength": 300,
+                "description": "Regular expression with named groups year and month"
+              },
+              "max_rows": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              },
+              "column": {
+                "$ref": "#/$defs/text"
               }
-            }
-          },
-          "steps": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": ["type"],
-              "properties": {
-                "type": { "enum": ["detect", "header", "columns", "clean", "lookup", "derive", "filter", "unpivot", "period", "pii", "target"] }
-              }
-            }
-          },
-          "pii": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": { "drop": { "type": "boolean" }, "columns": { "$ref": "common.json#/$defs/idList" } }
-          },
-          "target": {
-            "type": "object",
-            "required": ["table"],
-            "additionalProperties": false,
-            "properties": {
-              "table": { "$ref": "common.json#/$defs/id" },
-              "dedupe_key": { "$ref": "common.json#/$defs/idList" }
             }
           }
         }
       }
+    },
+    "columns": {
+      "type": "object",
+      "required": [
+        "type",
+        "columns"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "columns"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "from",
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "common.json#/$defs/id"
+              },
+              "from": {
+                "$ref": "#/$defs/textList"
+              },
+              "type": {
+                "enum": [
+                  "text",
+                  "integer",
+                  "number",
+                  "amount",
+                  "date",
+                  "boolean"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "default": {
+                "$ref": "#/$defs/scalar"
+              }
+            }
+          }
+        }
+      }
+    },
+    "clean": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "clean"
+        },
+        "trim": {
+          "type": "boolean"
+        },
+        "empty_as_null": {
+          "type": "boolean"
+        },
+        "skip_rows_without": {
+          "$ref": "common.json#/$defs/id"
+        }
+      }
+    },
+    "lookup": {
+      "type": "object",
+      "required": [
+        "type",
+        "table",
+        "key",
+        "outputs",
+        "on_missing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "lookup"
+        },
+        "table": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "key": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "match": {
+          "$ref": "#/$defs/text"
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "column",
+              "from"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "column": {
+                "$ref": "common.json#/$defs/id"
+              },
+              "from": {
+                "$ref": "#/$defs/text"
+              },
+              "default": {
+                "$ref": "#/$defs/scalar"
+              }
+            }
+          }
+        },
+        "on_missing": {
+          "enum": [
+            "default",
+            "reject"
+          ]
+        }
+      }
+    },
+    "derive": {
+      "type": "object",
+      "required": [
+        "type",
+        "column",
+        "sql"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "derive"
+        },
+        "column": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "sql": {
+          "$ref": "common.json#/$defs/sql"
+        }
+      }
+    },
+    "filter": {
+      "type": "object",
+      "required": [
+        "type",
+        "sql"
+      ],
+      "additionalProperties": false,
+      "description": "Keeps rows for which the SQL expression is true; the others are listed as rejected.",
+      "properties": {
+        "type": {
+          "const": "filter"
+        },
+        "sql": {
+          "$ref": "common.json#/$defs/sql"
+        },
+        "reason": {
+          "$ref": "common.json#/$defs/label"
+        }
+      }
+    },
+    "unpivot": {
+      "type": "object",
+      "required": [
+        "type",
+        "name_column",
+        "value_column"
+      ],
+      "additionalProperties": false,
+      "description": "Every raw column that is not declared in the columns step and not listed in exclude becomes one row per employee.",
+      "properties": {
+        "type": {
+          "const": "unpivot"
+        },
+        "name_column": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "value_column": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "value_type": {
+          "enum": [
+            "amount",
+            "number",
+            "text"
+          ]
+        },
+        "skip_zero": {
+          "type": "boolean"
+        },
+        "skip_empty": {
+          "type": "boolean"
+        }
+      }
+    },
+    "pii": {
+      "type": "object",
+      "required": [
+        "type",
+        "columns"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "pii"
+        },
+        "columns": {
+          "$ref": "common.json#/$defs/idList"
+        },
+        "drop": {
+          "type": "boolean"
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "type",
+        "table"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "target"
+        },
+        "table": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "dedupe_key": {
+          "$ref": "common.json#/$defs/idList"
+        },
+        "replace_by": {
+          "$ref": "common.json#/$defs/idList"
+        },
+        "columns": {
+          "$ref": "common.json#/$defs/idList",
+          "description": "Output columns in order. Without it every column the steps produced is kept."
+        }
+      }
+    },
+    "scalar": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   }
 }
