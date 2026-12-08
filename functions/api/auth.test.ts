@@ -85,6 +85,13 @@ describe('login', () => {
   })
 })
 
+describe('login lockout under parallel guesses', () => {
+  it('counts every failed attempt even when requests overlap', async () => {
+    await Promise.all(Array.from({ length: 6 }, () => login('user1', 'wrong-password-1')))
+    expect((await login('user1', PW)).res.status).toBe(429)
+  })
+})
+
 describe('session and csrf', () => {
   it('/me needs a session, and logout ends it', async () => {
     expect((await call('GET', '/me')).res.status).toBe(401)

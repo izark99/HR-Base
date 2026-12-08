@@ -28,10 +28,11 @@ the database uses 64-65 MB in OPFS. After a page reload, open plus first count q
 
 **Measured:** 5 synthetic yearly reports of 14.0-14.1 MB each (5,000 people x 12 months, shaped like R27).
 Sequential load: 55.0 s and 57.0 s in the two runs, of which SheetJS parsing is 45 s, CSV building 0.8 s,
-DuckDB insert 7.2 s, unpivot and checkpoint 3.1 s. Peak memory 2.07 GB. Parsing in a pool of workers:
-2 workers 30.6 s (peak 3.6 GB), 4 workers 21.0 s (peak 4.3 GB).
+DuckDB insert 7.2 s, unpivot and checkpoint 3.1 s. Peak memory 2.07 GB. Parsing in a pool of workers
+(parse and insert only, the 3.1 s unpivot step is not included in these two figures):
+2 workers 30.6 s (peak 3.6 GB), 4 workers 21.0 s (peak 4.3 GB). With the unpivot added, 4 workers is about 24 s.
 **Target:** under 20 s first time.
-**Verdict:** Miss by 2.8x sequentially (more than 2x). With 4 parsing workers it is 1.05x, at about twice the memory.
+**Verdict:** Miss by 2.8x sequentially (more than 2x). With 4 parsing workers it is about 1.2x (24 s), at about twice the memory.
 Peak memory is the sum of RSS over all Chromium processes, sampled every 250 ms; shared pages are counted once per
 process, so it overstates real use.
 
@@ -40,9 +41,10 @@ process, so it overstates real use.
 **Measured:** a lower bound of 22.3 s and 23.1 s: read the previous yearly report 11.6 s (parse, CSV, insert),
 parse one month of raw files 0.8 s (6 files, 25,809 rows), extract rows from DuckDB 1.0-1.2 s, build the
 workbook 0.7 s, write it 8.2-8.8 s. The pipeline (clean, lookup, derive) does not exist yet and is not included.
-Peak memory 2.4-2.5 GB.
+Peak memory 2.4-2.5 GB, measured over the raw parse and the write only; reading the previous report was measured earlier,
+in the load phase, and is not in this figure.
 **Target:** under 15 s including report write, UI responsive.
-**Verdict:** Miss by 1.5x before the pipeline is counted. The UI stayed responsive because everything runs in workers.
+**Verdict:** Miss by 1.5x before the pipeline is counted. Responsiveness during this run was not measured; parsing in a worker keeps the UI thread free (max gap 17-23 ms, T0.8).
 The two big costs are reading the previous report (SheetJS) and the ExcelJS write.
 
 ## 5. Query time of the heaviest metrics

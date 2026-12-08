@@ -41,8 +41,10 @@ function lockError(d: DraftRow, body: Record<string, unknown>) {
   return null
 }
 
+const staleDraft = () => json({ error: 'The draft changed. Reload it and try again.' }, 409)
+
 function checkBundle(input: unknown) {
-  if (JSON.stringify(input ?? null).length > MAX_BUNDLE_BYTES) return json({ error: 'Bundle too large' }, 413)
+  if (new TextEncoder().encode(JSON.stringify(input ?? null)).length > MAX_BUNDLE_BYTES) return json({ error: 'Bundle too large' }, 413)
   const v = validateBundle(input)
   if ('errors' in v) return json({ error: 'Invalid bundle', errors: v.errors }, 422)
   return v.bundle
@@ -77,9 +79,13 @@ registerRoutes(async ({ path, method, body, me, env }) => {
     if (conflict) return conflict
     const b = checkBundle(body.bundle)
     if (b instanceof Response) return b
-    await env.DB.prepare('UPDATE config_draft SET bundle=?, revision=revision+1, updated_by=?, updated_at=? WHERE id=1')
-      .bind(JSON.stringify(b), me.username, Date.now())
+    // The lock is part of the UPDATE itself, so two requests that both passed lockError cannot both win.
+    const saved = await env.DB.prepare(
+      'UPDATE config_draft SET bundle=?, revision=revision+1, updated_by=?, updated_at=? WHERE id=1 AND base_version=? AND revision=?',
+    )
+      .bind(JSON.stringify(b), me.username, Date.now(), draft.base_version, draft.revision)
       .run()
+    if (saved.meta.changes !== 1) return staleDraft()
     await audit(env, me.username, path === '/config/import' ? 'config.import' : 'config.save', `revision ${draft.revision + 1}`)
     return json({ ok: true, revision: draft.revision + 1 })
   }
@@ -98,16 +104,26 @@ registerRoutes(async ({ path, method, body, me, env }) => {
     const next = (await latestVersion(env)) + 1
     const note = typeof body.note === 'string' ? body.note.slice(0, 500) : ''
     const now = Date.now()
+    let results
     try {
-      await env.DB.batch([
-        env.DB.prepare('INSERT INTO config_versions (version, bundle, note, published_by, published_at, schema_version) VALUES (?,?,?,?,?,?)')
-          .bind(next, draft.bundle, note, me.username, now, b.schema_version),
+      // Everything is guarded by the locked base_version and revision: a save that lands first makes the insert add
+      // no row, so only the exact draft that was validated can be published. The bundle is copied inside the database.
+      results = await env.DB.batch([
+        env.DB.prepare(
+          `INSERT INTO config_versions (version, bundle, note, published_by, published_at, schema_version)
+           SELECT ?, bundle, ?, ?, ?, ? FROM config_draft WHERE id=1 AND base_version=? AND revision=?`,
+        ).bind(next, note, me.username, now, b.schema_version, draft.base_version, draft.revision),
         env.DB.prepare('DELETE FROM config_versions WHERE version <= ?').bind(next - MAX_VERSIONS),
-        env.DB.prepare('UPDATE config_draft SET base_version=?, revision=revision+1 WHERE id=1').bind(next),
+        env.DB.prepare('UPDATE config_draft SET base_version=?, revision=revision+1 WHERE id=1 AND base_version=? AND revision=?').bind(
+          next,
+          draft.base_version,
+          draft.revision,
+        ),
       ])
     } catch {
       return json({ error: 'Another publish happened. Reload and try again.' }, 409)
     }
+    if (results[0]?.meta.changes !== 1 || results[2]?.meta.changes !== 1) return staleDraft()
     await audit(env, me.username, 'config.publish', `version ${next}${note ? ': ' + note : ''}`)
     return json({ ok: true, version: next })
   }
@@ -120,14 +136,21 @@ registerRoutes(async ({ path, method, body, me, env }) => {
   const m = /^\/config\/versions\/(\d+)(\/rollback)?$/.exec(path)
   if (m) {
     const version = Number(m[1])
+    if (m[2] && method === 'POST') {
+      const conflict = lockError(draft, body)
+      if (conflict) return conflict
+    }
     const v = await env.DB.prepare('SELECT * FROM config_versions WHERE version = ?').bind(version).first<VersionRow>()
     if (!v) return json({ error: 'Not found' }, 404)
     if (!m[2] && method === 'GET') return json({ ...v, bundle: JSON.parse(v.bundle) })
     if (m[2] && method === 'POST') {
       const base = await latestVersion(env)
-      await env.DB.prepare('UPDATE config_draft SET bundle=?, base_version=?, revision=revision+1, updated_by=?, updated_at=? WHERE id=1')
-        .bind(v.bundle, base, me.username, Date.now())
+      const done = await env.DB.prepare(
+        'UPDATE config_draft SET bundle=?, base_version=?, revision=revision+1, updated_by=?, updated_at=? WHERE id=1 AND base_version=? AND revision=?',
+      )
+        .bind(v.bundle, base, me.username, Date.now(), draft.base_version, draft.revision)
         .run()
+      if (done.meta.changes !== 1) return staleDraft()
       await audit(env, me.username, 'config.rollback', `to version ${version}`)
       return json({ ok: true, base_version: base, revision: draft.revision + 1 })
     }

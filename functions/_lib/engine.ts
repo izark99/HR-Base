@@ -19,7 +19,7 @@ export async function handleEngine(request: Request, env: Env, path: string): Pr
   if (request.method !== 'GET' && request.method !== 'HEAD') return text(405, 'Method not allowed', { allow: 'GET, HEAD' })
   const parts = path.split('/').filter((p, i) => !(i === 0 && p === ''))
   const [version, file, ...rest] = parts
-  const contentType = file === undefined ? undefined : FILES[file]
+  const contentType = file !== undefined && Object.hasOwn(FILES, file) ? FILES[file] : undefined
   if (!version || !file || rest.length > 0 || !VERSION.test(version) || !contentType) return text(404, 'Not found')
   if (!env.ENGINE) return text(503, 'Engine storage (R2 binding ENGINE) is not configured')
 

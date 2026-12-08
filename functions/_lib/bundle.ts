@@ -1,7 +1,8 @@
 import { CURRENT_SCHEMA_VERSION, validateConfigBundle } from '../../src/config/validate'
 
 export { CURRENT_SCHEMA_VERSION }
-export const MAX_BUNDLE_BYTES = 2_000_000
+/** SPEC: config bundle under 900 KB. Measured in UTF-8 bytes, which is what D1 stores. */
+export const MAX_BUNDLE_BYTES = 900_000
 export const MAX_VERSIONS = 50
 export const SECTIONS = ['pipeline', 'semantic', 'report', 'dashboard', 'i18n'] as const
 

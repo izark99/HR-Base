@@ -24,6 +24,10 @@ async function save(note: string) {
   const d = await draft()
   return call(env, 'PUT', '/config/draft', { bundle: bundle(note), base_version: d.base_version, revision: d.revision }, admin)
 }
+async function rollback(version: number, lock?: { base_version: number; revision: number }) {
+  const d = lock ?? (await draft())
+  return call(env, 'POST', `/config/versions/${version}/rollback`, { base_version: d.base_version, revision: d.revision }, admin)
+}
 async function publish(note = '') {
   const d = await draft()
   return call(env, 'POST', '/config/publish', { base_version: d.base_version, revision: d.revision, note }, admin)
@@ -128,18 +132,57 @@ describe('shared schema validation', () => {
   })
 })
 
+describe('concurrency (rule 6 must hold when requests interleave)', () => {
+  it('two saves with the same revision: exactly one wins, the other gets 409', async () => {
+    const d = await draft()
+    const put = (note: string) => call(env, 'PUT', '/config/draft', { bundle: bundle(note), base_version: d.base_version, revision: d.revision }, admin)
+    const r = await Promise.all([put('a'), put('b')])
+    expect(r.map((x) => x.status).sort()).toEqual([200, 409])
+    expect((await draft()).revision).toBe(d.revision + 1)
+  })
+  it('two publishes of the same draft: one new version only', async () => {
+    await save('x')
+    const d = await draft()
+    const pub = () => call(env, 'POST', '/config/publish', { base_version: d.base_version, revision: d.revision }, admin)
+    const r = await Promise.all([pub(), pub()])
+    expect(r.map((x) => x.status).sort()).toEqual([200, 409])
+    expect(((await call(env, 'GET', '/config/versions', undefined, admin)).data.versions as unknown[]).length).toBe(1)
+  })
+  it('a save racing a publish never publishes a bundle that was not the locked draft', async () => {
+    await save('before')
+    const d = await draft()
+    const lock = { base_version: d.base_version, revision: d.revision }
+    const r = await Promise.all([
+      call(env, 'POST', '/config/publish', lock, admin),
+      call(env, 'PUT', '/config/draft', { bundle: bundle('after'), ...lock }, admin),
+    ])
+    expect(r.map((x) => x.status).sort()).toEqual([200, 409])
+    const pub = (await call(env, 'GET', '/config/published', undefined, user)).data
+    if (r[0].status === 200) expect((pub.bundle as ReturnType<typeof bundle>).pipeline.note).toBe('before')
+    else expect(pub.version).toBe(0)
+  })
+  it('rollback needs the same lock fields as a save', async () => {
+    await save('one')
+    await publish()
+    const stale = { base_version: 0, revision: 0 }
+    expect((await rollback(1, stale)).status).toBe(409)
+    expect((await call(env, 'POST', '/config/versions/1/rollback', {}, admin)).status).toBe(409)
+    expect((await rollback(1)).status).toBe(200)
+  })
+})
+
 describe('rollback, export, import', () => {
   it('rule 4: rollback copies a version into the draft without publishing', async () => {
     await save('one')
     await publish()
     await save('two')
     await publish()
-    const r = await call(env, 'POST', '/config/versions/1/rollback', {}, admin)
+    const r = await rollback(1)
     expect(r.status).toBe(200)
     expect((await draft()).bundle.pipeline.note).toBe('one')
     expect((await call(env, 'GET', '/config/published', undefined, user)).data.version).toBe(2)
     expect((await draft()).base_version).toBe(2)
-    expect((await call(env, 'POST', '/config/versions/99/rollback', {}, admin)).status).toBe(404)
+    expect((await rollback(99)).status).toBe(404)
   })
   it('exports the draft as JSON and rule 7: import replaces the draft after validation', async () => {
     await save('keep')
@@ -160,6 +203,9 @@ describe('rollback, export, import', () => {
     expect(newer.status).toBe(422)
     const big = await call(env, 'PUT', '/config/draft', { bundle: { ...bundle(), pipeline: { blob: 'x'.repeat(3_000_000) } }, base_version: d.base_version, revision: d.revision }, admin)
     expect(big.status).toBe(413)
+    // the limit is 900 KB of UTF-8 bytes, not characters: 400k Vietnamese characters of 3 bytes each is over it
+    const vi = await call(env, 'PUT', '/config/draft', { bundle: { ...bundle(), pipeline: { note: 'ế'.repeat(400_000) } }, base_version: d.base_version, revision: d.revision }, admin)
+    expect(vi.status).toBe(413)
   })
 })
 
@@ -167,7 +213,7 @@ describe('audit log', () => {
   it('records save, publish, rollback and import, and prunes old entries', async () => {
     await save('a')
     await publish('note')
-    await call(env, 'POST', '/config/versions/1/rollback', {}, admin)
+    await rollback(1)
     await env.DB.prepare("INSERT INTO audit_log (at, actor, action, detail) VALUES (?, 'old', 'x', '')")
       .bind(Date.now() - 400 * 24 * 3600 * 1000)
       .run()

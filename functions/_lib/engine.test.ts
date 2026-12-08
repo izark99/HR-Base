@@ -57,7 +57,7 @@ describe('/engine/*', () => {
   })
   it('only serves allowlisted files under a version folder and never reads R2 for anything else', async () => {
     const { env, reads } = fakeR2({ 'secret.txt': bytes, [`${V}/other.bin`]: bytes })
-    for (const p of ['/secret.txt', `/${V}/other.bin`, `/../${V}/duckdb-eh.wasm`, `/${V}/../duckdb-eh.wasm`, '/%2e%2e/duckdb-eh.wasm', `/${V}/duckdb-eh.wasm/x`, '/', '']) {
+    for (const p of ['/secret.txt', `/${V}/other.bin`, `/../${V}/duckdb-eh.wasm`, `/${V}/../duckdb-eh.wasm`, '/%2e%2e/duckdb-eh.wasm', `/${V}/duckdb-eh.wasm/x`, '/', '', `/${V}/constructor`, `/${V}/__proto__`, `/${V}/toString`]) {
       expect((await handleEngine(req(p), env, p)).status, p).toBe(404)
     }
     expect(reads).toEqual([])

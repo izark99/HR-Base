@@ -100,10 +100,12 @@ async function login(body: Body, env: Env) {
   if (u.locked_until > Date.now()) return json({ error: 'Too many attempts. Try again later.' }, 429)
   const { hash } = await hashPassword(password, u.pw_salt)
   if (!safeEqual(hash, u.pw_hash)) {
-    const fails = u.failed_attempts + 1
-    await env.DB.prepare('UPDATE users SET failed_attempts = ?, locked_until = ? WHERE id = ?')
-      .bind(fails >= MAX_FAILS ? 0 : fails, fails >= MAX_FAILS ? Date.now() + LOCK_MS : 0, u.id)
-      .run()
+    // Increment inside the database: parallel guesses each count, instead of all writing the same stale value.
+    const row = await env.DB.prepare('UPDATE users SET failed_attempts = failed_attempts + 1 WHERE id = ? RETURNING failed_attempts')
+      .bind(u.id)
+      .first<{ failed_attempts: number }>()
+    if ((row?.failed_attempts ?? 0) >= MAX_FAILS)
+      await env.DB.prepare('UPDATE users SET failed_attempts = 0, locked_until = ? WHERE id = ?').bind(Date.now() + LOCK_MS, u.id).run()
     return json({ error: 'Invalid credentials' }, 401)
   }
   const token = hex(crypto.getRandomValues(new Uint8Array(32)))

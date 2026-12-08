@@ -5,6 +5,9 @@ import { join } from 'node:path'
 
 type Param = string | number | null
 
+/** D1 is a network call: every statement yields to the event loop, so concurrent requests really interleave. */
+const tick = () => new Promise<void>((r) => setTimeout(r, 0))
+
 class Stmt {
   params: Param[] = []
   constructor(
@@ -16,12 +19,18 @@ class Stmt {
     return this
   }
   async first<T>(): Promise<T | null> {
+    await tick()
     return (this.db.prepare(this.sql).get(...this.params) as T | undefined) ?? null
   }
   async all<T>() {
+    await tick()
     return { results: this.db.prepare(this.sql).all(...this.params) as T[] }
   }
   async run() {
+    await tick()
+    return this.runNow()
+  }
+  runNow() {
     const r = this.db.prepare(this.sql).run(...this.params)
     return { success: true, meta: { changes: Number(r.changes) } }
   }
@@ -36,16 +45,18 @@ export function createTestDb(): D1Database {
   }
   return {
     prepare: (sql: string) => new Stmt(db, sql),
+    // A D1 batch is one atomic unit: nothing else runs between its statements.
     batch: async (stmts: Stmt[]) => {
+      await tick()
       db.exec('BEGIN')
       try {
-        for (const s of stmts) await s.run()
+        const out = stmts.map((st) => st.runNow())
         db.exec('COMMIT')
+        return out
       } catch (e) {
         db.exec('ROLLBACK')
         throw e
       }
-      return []
     },
   } as unknown as D1Database
 }
