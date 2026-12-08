@@ -71,6 +71,12 @@ describe('runFile', () => {
     s.steps = s.steps.map((x) => (x.type === 'columns' ? { ...x, columns: [...x.columns, { id: 'must', from: ['Must'], type: 'text' as const, required: true }] } : x))
     expect(await runFile(ctx([s]), file([HEAD, [1, 'E1', '', '']]))).toMatchObject({ ok: false, errors: ['Missing required column: must (Must)'] })
   })
+  it('fails the file when two columns share a name, instead of dropping the second one', async () => {
+    const dup = ['No', 'Employee ID', 'Joined', 'Sex', 'Sex']
+    const r = await runFile(ctx([people()]), file([dup, [1, 'E1', '', 'M', 'F']]))
+    expect(r).toMatchObject({ ok: false })
+    expect(JSON.stringify(r)).toContain('Duplicate column names')
+  })
   it('names two sources that both match', async () => {
     const a = people()
     const b = { ...people(), id: 'people_b' }

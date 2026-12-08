@@ -74,6 +74,10 @@ describe('parseDate (R19)', () => {
         expect(first?.[4]).toBeInstanceOf(Date)
         expect(parseDate(first?.[4])).toEqual(ok('1988-04-12'))
         expect(parseDate(new Date(2025, 0, 31))).toEqual(ok('2025-01-31')) // local midnight
+        expect(parseDate(new Date(2025, 0, 31, 13, 30))).toEqual(ok('2025-01-31')) // afternoon stays on its day
+        expect(parseDate(new Date(2025, 0, 31, 23, 0))).toEqual(ok('2025-01-31'))
+        expect(parseDate(new Date(2025, 0, 30, 23, 56))).toEqual(ok('2025-01-31')) // drift just before midnight
+        expect(parseDate(new Date(2025, 0, 31, 0, 4))).toEqual(ok('2025-01-31'))
       })
     }
   })

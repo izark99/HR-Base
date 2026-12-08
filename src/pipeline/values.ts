@@ -48,14 +48,17 @@ function realDate(y: number, m: number, d: number): string | null {
 
 /**
  * R19: Excel date cells (Date objects or serial numbers) and dd/mm/yyyy text; ISO text is accepted too.
- * A Date cell holds the calendar day in local time (SheetJS), so the day is read with local getters after rounding to
- * the nearest local midnight. Never use toISOString(): it shifts the day by one east of UTC (Vietnam is UTC+7).
+ * A Date cell holds the calendar day in local time (SheetJS), so the day is read with local getters after a 10 minute drift tolerance. Never use toISOString(): it shifts the day by one east of UTC (Vietnam is UTC+7).
  */
+const DRIFT_MS = 10 * 60 * 1000
+
 export function parseDate(v: unknown): Parsed<string | null> {
   if (isEmpty(v)) return good(null)
   if (v instanceof Date) {
     if (Number.isNaN(v.getTime())) return bad('not a date: invalid date')
-    const d = new Date(v.getFullYear(), v.getMonth(), v.getDate() + (v.getHours() >= 12 ? 1 : 0))
+    // SheetJS can land a few minutes off local midnight (historic zone offsets), so shift by a small tolerance and
+    // keep the local calendar day. A real afternoon time must stay on its own day.
+    const d = new Date(v.getTime() + DRIFT_MS)
     return good(iso(d.getFullYear(), d.getMonth() + 1, d.getDate()))
   }
   if (typeof v === 'number') {
