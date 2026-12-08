@@ -7,7 +7,7 @@ STATUS: PHASE 0 IN PROGRESS
 - [x] T0.1 Scaffold Vite + React + TS strict, ESLint, Vitest, Playwright; `npm run check` runs typecheck + lint + tests
 - [x] T0.2 `npm run fixtures`: install openpyxl, run `make_fixtures.py` for A, B, C and `reference_oracle.py` for A, B, C; commit `testcase/data/{A,B,C}` and `testcase/expected/*` (PERF stays git-ignored). If any script fails: BLOCKED
 - [x] T0.3 Copy `design/design-system/tokens.css` into `src/styles/`, base CSS, font via @fontsource; lint rule or test that rejects raw colors outside tokens.css
-- [ ] T0.4 Port auth from `reference/legacy-auth/` into `functions/` + migration 0001 (users, sessions); port its tests (login, lockout, last-admin rules)
+- [x] T0.4 Port auth from `reference/legacy-auth/` into `functions/` + migration 0001 (users, sessions); port its tests (login, lockout, last-admin rules)
 - [ ] T0.5 Migration 0002: `config_draft`, `config_versions`, `audit_log`; API: get published, get/save draft (optimistic lock 409), publish (prune to 50), list versions, get version, rollback to draft, export/import JSON; tests for every rule in SPEC "Versioning rules"
 - [ ] T0.6 Config bundle TypeScript types + JSON Schemas in `public/schema/*.json` (pipeline, semantic, report, dashboard, i18n) + ajv validation shared by client and Functions
 - [ ] T0.7 i18n layer (vi default, en), label objects `{vi,en}`, money display unit switch (đồng/nghìn/triệu/tỷ) with formatting tests
@@ -99,3 +99,4 @@ None.
 - 2026-12-08 T0.1 scaffold Vite 8 + React 18 + TS strict, ESLint (typescript-eslint strict), Vitest (jsdom), Playwright 1.63.0 pinned to the preinstalled Chromium; `npm run check` = typecheck + lint + unit; 1 unit + 1 e2e passed.
 - 2026-12-08 T0.2 `npm run fixtures` (scripts/fixtures.sh): openpyxl 3.1.5, make_fixtures + reference_oracle for A, B, C all ORACLE OK; data and expected committed; 8 unit tests passed.
 - 2026-12-08 T0.3 tokens.css copied to src/styles (test enforces identical copy), base.css, Be Vietnam Pro via @fontsource, test rejects raw colors in src outside tokens.css; 12 unit tests passed, build ok.
+- 2026-12-08 T0.4 auth ported to functions/_lib + functions/api/[[path]].ts, migrations/0001_init.sql (users, sessions), public/_headers, scripts/make-admin-sql.mjs; 14 auth tests (login, lockout, csrf, forced change, last-admin rules); 26 unit tests passed.
