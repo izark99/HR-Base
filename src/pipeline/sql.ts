@@ -1,6 +1,7 @@
-// SQL tier 2 inside the pipeline (derive and filter). This is the minimal guard of T1.5; the full SQL sandbox
-// (single statement for views, blocked statements, timeout, row cap) is built in T2.1.
+// SQL tier 2 inside the pipeline (derive and filter): one plain expression per step. It shares the function
+// blocklist and the AST walker with the full SQL sandbox in src/semantic/sandbox.ts.
 import type { ColumnType, DeriveStep, FilterStep, Scalar } from '../config/types'
+import { BLOCKED_FUNCTION, walkAst, type AstNode } from '../semantic/sandbox'
 import { toPlainValue } from '../workers/engine-core'
 import type { PipelineRow } from './columns'
 
@@ -8,6 +9,8 @@ import type { PipelineRow } from './columns'
 export interface SqlEngine {
   exec(sql: string): Promise<void>
   query(sql: string): Promise<Record<string, unknown>[]>
+  /** Stops the running query as hard as the engine allows (the browser engine ends its worker). Optional. */
+  interrupt?(): void | Promise<void>
 }
 
 export class SqlStepError extends Error {
@@ -19,18 +22,6 @@ export class SqlStepError extends Error {
 
 const q = (s: string) => `'${s.replaceAll("'", "''")}'`
 const ident = (s: string) => `"${s.replaceAll('"', '""')}"`
-const BLOCKED = /^(read_|write_|glob$|getenv$|copy|pragma|duckdb_|sniff_|parquet_|json_serialize|query$|query_table|load_|install_|current_setting|which_secret|enable_|setenv|getvariable)/i
-
-interface AstNode {
-  [k: string]: unknown
-}
-function walk(node: unknown, visit: (n: AstNode) => void) {
-  if (Array.isArray(node)) node.forEach((x) => walk(x, visit))
-  else if (node && typeof node === 'object') {
-    visit(node as AstNode)
-    Object.values(node).forEach((x) => walk(x, visit))
-  }
-}
 
 /** Throws when the text is not one plain SQL expression: no statement list, no subquery, no file or system function. */
 export async function checkExpression(sql: SqlEngine, expr: string): Promise<void> {
@@ -45,10 +36,10 @@ export async function checkExpression(sql: SqlEngine, expr: string): Promise<voi
     ast.statements?.length === 1 && node?.['type'] === 'SELECT_NODE' && select.length === 1 && from?.['type'] === 'EMPTY' &&
     node['where_clause'] === null && node['having'] === null && (node['modifiers'] as unknown[]).length === 0
   if (!plain) throw new SqlStepError('SQL must be a single expression, not a statement')
-  walk(node, (n) => {
+  walkAst(node, (n) => {
     if (n['class'] === 'SUBQUERY') throw new SqlStepError('Subqueries are not allowed in an expression')
     const fn = n['function_name']
-    if (typeof fn === 'string' && BLOCKED.test(fn)) throw new SqlStepError(`Function "${fn}" is not allowed`)
+    if (typeof fn === 'string' && BLOCKED_FUNCTION.test(fn)) throw new SqlStepError(`Function "${fn}" is not allowed`)
   })
 }
 

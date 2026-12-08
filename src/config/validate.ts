@@ -3,6 +3,7 @@ import * as v from './validators.gen.js'
 import type { SchemaError } from './validators.gen.js'
 import type { ConfigBundle } from './types'
 import { pipelineErrors } from '../pipeline/registry'
+import { expressionRefs, metricRuleErrors } from '../semantic/rules'
 
 export const CURRENT_SCHEMA_VERSION = 1
 
@@ -46,9 +47,11 @@ export function crossReferenceErrors(b: ConfigBundle): string[] {
     need(datasets, m.form?.dataset, 'dataset', where)
     need(metrics, m.form?.numerator, 'metric', where)
     need(metrics, m.form?.denominator, 'metric', where)
-    for (const [, ref] of (m.expression ?? '').matchAll(/\{\{\s*([a-z0-9_-]+)\s*\}\}/g)) need(metrics, ref, 'metric', where)
-    for (const [, ref] of (m.expression ?? '').matchAll(/\[\[\s*([a-z0-9_-]+)\s*\]\]/g)) need(dims, ref, 'dimension', where)
+    const refs = expressionRefs(m.expression ?? '')
+    for (const r of refs.metrics) need(metrics, r.metric, 'metric', where)
+    for (const ref of refs.dims) need(dims, ref, 'dimension', where)
   }
+  errors.push(...metricRuleErrors(sem.metrics))
   for (const s of b.report?.sheets ?? [])
     for (const blk of s.blocks ?? []) {
       const where = `report.sheets.${s.id}.blocks.${blk.id}`

@@ -36,6 +36,13 @@ export interface PipelineConfig {
 }
 
 export type TimeBehaviour = 'flow' | 'stock' | 'rate' | 'average'
+export type FilterOp = '=' | '!=' | '<' | '<=' | '>' | '>=' | 'in' | 'not_in' | 'is_null' | 'not_null'
+export interface MetricFilter {
+  column: string
+  op: FilterOp
+  value?: Scalar | Scalar[]
+}
+export type Aggregation = 'count' | 'count_distinct' | 'sum' | 'avg' | 'min' | 'max' | 'median' | 'ratio'
 export interface Metric {
   id: string
   label: Label
@@ -43,17 +50,18 @@ export interface Metric {
   time_behaviour: TimeBehaviour
   higher_is_better: boolean
   format: { kind: 'number' | 'percent' | 'money'; decimals?: number }
-  form?: { dataset: string; aggregation: string; column?: string; filters?: Record<string, unknown>[]; numerator?: string; denominator?: string }
+  /** Tier 1. `ratio` divides two other metrics (numerator and denominator) and needs no dataset. */
+  form?: { dataset?: string; aggregation: Aggregation; column?: string; filters?: MetricFilter[]; numerator?: string; denominator?: string }
   expression?: string
   thresholds?: { warn?: number; alert?: number }
 }
 export interface SemanticConfig {
   note?: string
-  datasets?: ({ id: string; label: Label } & ({ table: string; sql?: never } | { sql: string; table?: never }))[]
+  datasets?: ({ id: string; label: Label; /** Column holding YYYY-MM; default 'period'; null = timeless (windows ignore it). */ period_column?: string | null } & ({ table: string; sql?: never } | { sql: string; table?: never }))[]
   dimensions?: { id: string; label: Label; dataset: string; column?: string; expression?: string; sort?: string[]; bins?: { label: Label; min?: number; max?: number }[] }[]
   metrics?: Metric[]
-  data_quality?: { id: string; label: Label; sql: string; severity: 'error' | 'warning' | 'info'; message?: Label }[]
-  lookups?: { id: string; rows: Record<string, unknown>[] }[]
+  data_quality?: { id: string; label: Label; sql: string; severity: 'fail' | 'warn' | 'info'; message?: Label }[]
+  lookups?: { id: string; /** Column names; lets an empty lookup be checked. */ columns?: string[]; rows: Record<string, unknown>[] }[]
   settings?: { min_group_size?: number; months_guaranteed?: number; pii_switch?: boolean; turnover_alert?: number; money_unit?: 'dong' | 'thousand' | 'million' | 'billion' }
 }
 

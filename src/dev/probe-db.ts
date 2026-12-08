@@ -54,3 +54,51 @@ document.getElementById('read')?.addEventListener('click', () => {
     }
   })()
 })
+
+const message = async (run: () => Promise<unknown>) => run().then(() => 'no error', (e: unknown) => (e instanceof Error ? e.message : String(e)))
+
+// A load session (unlocked) loads CSV; a query session (locked) refuses file access, COPY and a config change.
+document.getElementById('lock')?.addEventListener('click', () => {
+  const c = createDataClient()
+  void (async () => {
+    try {
+      await c.api.engineOpen(':memory:')
+      await c.api.engineLoadCsv('t', 'a,b\n1,2\n3,4')
+      const loaded = await c.api.engineQuery('SELECT count(*) AS n FROM t')
+      await c.api.engineOpen(':memory:', true)
+      const select = await c.api.engineQuery('SELECT 1 AS one')
+      const readFile = await message(() => c.api.engineQuery("SELECT * FROM read_csv('/etc/hostname')"))
+      const copy = await message(() => c.api.engineExec("COPY (SELECT 1) TO 'out.csv'"))
+      const reopen = await message(() => c.api.engineExec('SET enable_external_access = true'))
+      const load = await message(() => c.api.engineLoadCsv('u', 'a\n1'))
+      await c.api.engineClose()
+      out({ loaded, select, readFile, copy, reopen, load }, 'locked')
+    } catch (e) {
+      fail(e)
+    } finally {
+      c.terminate()
+    }
+  })()
+})
+
+// A query that would run for minutes is stopped by interrupt; the data worker stays usable.
+document.getElementById('interrupt')?.addEventListener('click', () => {
+  const c = createDataClient()
+  void (async () => {
+    try {
+      await c.api.engineOpen(':memory:')
+      let settled = false
+      void c.api.engineQuery('SELECT count(*) FROM range(100000000000) a, range(1000) b').then(() => (settled = true), () => (settled = true))
+      await new Promise((r) => setTimeout(r, 500))
+      const t0 = performance.now()
+      await c.api.engineInterrupt()
+      const ms = Math.round(performance.now() - t0)
+      const reopened = await c.api.engineOpen(':memory:').then(() => c.api.engineQuery('SELECT 42 AS answer'))
+      out({ ms, settledBeforeInterrupt: settled, reopened }, 'interrupted')
+    } catch (e) {
+      fail(e)
+    } finally {
+      c.terminate()
+    }
+  })()
+})

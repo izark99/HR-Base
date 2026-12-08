@@ -26,7 +26,8 @@ const good = () => ({
     metrics: [
       { id: 'headcount', label: L('Headcount'), tier: 1, time_behaviour: 'stock', higher_is_better: true, format: { kind: 'number', decimals: 0 }, form: { dataset: 'hc', aggregation: 'count' } },
       { id: 'leavers', label: L('Leavers'), tier: 1, time_behaviour: 'flow', higher_is_better: false, format: { kind: 'number', decimals: 0 }, form: { dataset: 'hc', aggregation: 'count' } },
-      { id: 'turnover', label: L('Turnover'), tier: 2, time_behaviour: 'rate', higher_is_better: false, format: { kind: 'percent', decimals: 1 }, expression: '{{leavers}} / NULLIF({{headcount}}, 0)' },
+      { id: 'turnover', label: L('Turnover'), tier: 1, time_behaviour: 'rate', higher_is_better: false, format: { kind: 'percent', decimals: 1 }, form: { aggregation: 'ratio', numerator: 'leavers', denominator: 'headcount' } },
+      { id: 'hc_begin', label: L('Begin headcount'), tier: 2, time_behaviour: 'stock', higher_is_better: true, format: { kind: 'number', decimals: 0 }, expression: '{{headcount:prev}}' },
     ],
   },
   report: { sheets: [{ id: 'summary', title: L('Summary'), blocks: [{ id: 'kpis', type: 'kpi', metrics: ['headcount'] }] }] },
@@ -96,10 +97,22 @@ describe('config bundle validation', () => {
   })
   it('reports expression references to unknown metrics and dimensions', () => {
     const b = good()
-    set(b, 'semantic.metrics.2.expression', '{{nope}} / [[nodim]]')
+    set(b, 'semantic.metrics.3.expression', '{{nope}} / {{ghost:prev}} / [[nodim]]')
     const msg = validateConfigBundle(b).join('\n')
     expect(msg).toMatch(/nope/)
+    expect(msg).toMatch(/ghost/)
     expect(msg).toMatch(/nodim/)
+  })
+  it('accepts previous-month references and ratio forms without a dataset', () => {
+    expect(validateConfigBundle(good())).toEqual([])
+  })
+  it('reports metric cycles and shape errors at publish', () => {
+    const b = good()
+    set(b, 'semantic.metrics.3.expression', '{{hc_begin}}')
+    expect(validateConfigBundle(b).join('\n')).toMatch(/cycle: hc_begin -> hc_begin/)
+    const c = good()
+    set(c, 'semantic.metrics.0.time_behaviour', 'average')
+    expect(validateConfigBundle(c).join('\n')).toMatch(/headcount.*average.*ratio/)
   })
   it('requires schema_version', () => {
     const { schema_version: _drop, ...rest } = good()

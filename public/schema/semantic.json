@@ -5,45 +5,110 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "note": { "type": "string", "maxLength": 500 },
+    "note": {
+      "type": "string",
+      "maxLength": 500
+    },
     "datasets": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "label"],
+        "required": [
+          "id",
+          "label"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "$ref": "common.json#/$defs/id" },
-          "label": { "$ref": "common.json#/$defs/label" },
-          "table": { "$ref": "common.json#/$defs/id" },
-          "sql": { "$ref": "common.json#/$defs/sql" }
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "label": {
+            "$ref": "common.json#/$defs/label"
+          },
+          "table": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "sql": {
+            "$ref": "common.json#/$defs/sql"
+          },
+          "period_column": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
         },
-        "oneOf": [{ "required": ["table"] }, { "required": ["sql"] }]
+        "oneOf": [
+          {
+            "required": [
+              "table"
+            ]
+          },
+          {
+            "required": [
+              "sql"
+            ]
+          }
+        ]
       }
     },
     "dimensions": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "label", "dataset"],
+        "required": [
+          "id",
+          "label",
+          "dataset"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "$ref": "common.json#/$defs/id" },
-          "label": { "$ref": "common.json#/$defs/label" },
-          "dataset": { "$ref": "common.json#/$defs/id" },
-          "column": { "type": "string", "maxLength": 100 },
-          "expression": { "$ref": "common.json#/$defs/sql" },
-          "sort": { "type": "array", "items": { "type": "string", "maxLength": 200 } },
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "label": {
+            "$ref": "common.json#/$defs/label"
+          },
+          "dataset": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "column": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "expression": {
+            "$ref": "common.json#/$defs/sql"
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
           "bins": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["label"],
+              "required": [
+                "label"
+              ],
               "additionalProperties": false,
               "properties": {
-                "label": { "$ref": "common.json#/$defs/label" },
-                "min": { "type": "number" },
-                "max": { "type": "number" }
+                "label": {
+                  "$ref": "common.json#/$defs/label"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                }
               }
             }
           }
@@ -54,41 +119,170 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "label", "tier", "time_behaviour", "higher_is_better", "format"],
+        "required": [
+          "id",
+          "label",
+          "tier",
+          "time_behaviour",
+          "higher_is_better",
+          "format"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "$ref": "common.json#/$defs/id" },
-          "label": { "$ref": "common.json#/$defs/label" },
-          "tier": { "enum": [1, 2] },
-          "time_behaviour": { "enum": ["flow", "stock", "rate", "average"] },
-          "higher_is_better": { "type": "boolean" },
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "label": {
+            "$ref": "common.json#/$defs/label"
+          },
+          "tier": {
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "time_behaviour": {
+            "enum": [
+              "flow",
+              "stock",
+              "rate",
+              "average"
+            ]
+          },
+          "higher_is_better": {
+            "type": "boolean"
+          },
           "format": {
             "type": "object",
-            "required": ["kind"],
+            "required": [
+              "kind"
+            ],
             "additionalProperties": false,
             "properties": {
-              "kind": { "enum": ["number", "percent", "money"] },
-              "decimals": { "type": "integer", "minimum": 0, "maximum": 6 }
+              "kind": {
+                "enum": [
+                  "number",
+                  "percent",
+                  "money"
+                ]
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              }
             }
           },
           "form": {
             "type": "object",
-            "required": ["dataset", "aggregation"],
+            "required": [
+              "aggregation"
+            ],
             "additionalProperties": false,
             "properties": {
-              "dataset": { "$ref": "common.json#/$defs/id" },
-              "aggregation": { "enum": ["count", "count_distinct", "sum", "avg", "min", "max", "ratio"] },
-              "column": { "type": "string", "maxLength": 100 },
-              "filters": { "type": "array", "items": { "type": "object" } },
-              "numerator": { "$ref": "common.json#/$defs/id" },
-              "denominator": { "$ref": "common.json#/$defs/id" }
+              "dataset": {
+                "$ref": "common.json#/$defs/id"
+              },
+              "aggregation": {
+                "enum": [
+                  "count",
+                  "count_distinct",
+                  "sum",
+                  "avg",
+                  "min",
+                  "max",
+                  "median",
+                  "ratio"
+                ]
+              },
+              "column": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "filters": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "column",
+                    "op"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "column": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "op": {
+                      "enum": [
+                        "=",
+                        "!=",
+                        "<",
+                        "<=",
+                        ">",
+                        ">=",
+                        "in",
+                        "not_in",
+                        "is_null",
+                        "not_null"
+                      ]
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "array",
+                          "maxItems": 200,
+                          "items": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "boolean"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "numerator": {
+                "$ref": "common.json#/$defs/id"
+              },
+              "denominator": {
+                "$ref": "common.json#/$defs/id"
+              }
             }
           },
-          "expression": { "$ref": "common.json#/$defs/sql" },
+          "expression": {
+            "$ref": "common.json#/$defs/sql"
+          },
           "thresholds": {
             "type": "object",
             "additionalProperties": false,
-            "properties": { "warn": { "type": "number" }, "alert": { "type": "number" } }
+            "properties": {
+              "warn": {
+                "type": "number"
+              },
+              "alert": {
+                "type": "number"
+              }
+            }
           }
         }
       }
@@ -97,14 +291,33 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "label", "sql", "severity"],
+        "required": [
+          "id",
+          "label",
+          "sql",
+          "severity"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "$ref": "common.json#/$defs/id" },
-          "label": { "$ref": "common.json#/$defs/label" },
-          "sql": { "$ref": "common.json#/$defs/sql" },
-          "severity": { "enum": ["error", "warning", "info"] },
-          "message": { "$ref": "common.json#/$defs/label" }
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "label": {
+            "$ref": "common.json#/$defs/label"
+          },
+          "sql": {
+            "$ref": "common.json#/$defs/sql"
+          },
+          "severity": {
+            "enum": [
+              "fail",
+              "warn",
+              "info"
+            ]
+          },
+          "message": {
+            "$ref": "common.json#/$defs/label"
+          }
         }
       }
     },
@@ -112,11 +325,29 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "rows"],
+        "required": [
+          "id",
+          "rows"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "$ref": "common.json#/$defs/id" },
-          "rows": { "type": "array", "items": { "type": "object" } }
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "columns": {
+            "type": "array",
+            "description": "Column names of the table, so a lookup with no rows yet can still be checked.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
         }
       }
     },
@@ -124,11 +355,30 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "min_group_size": { "type": "integer", "minimum": 1 },
-        "months_guaranteed": { "type": "integer", "minimum": 1, "maximum": 12 },
-        "pii_switch": { "type": "boolean" },
-        "turnover_alert": { "type": "number", "minimum": 0 },
-        "money_unit": { "enum": ["dong", "thousand", "million", "billion"] }
+        "min_group_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "months_guaranteed": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "pii_switch": {
+          "type": "boolean"
+        },
+        "turnover_alert": {
+          "type": "number",
+          "minimum": 0
+        },
+        "money_unit": {
+          "enum": [
+            "dong",
+            "thousand",
+            "million",
+            "billion"
+          ]
+        }
       }
     }
   }

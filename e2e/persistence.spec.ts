@@ -25,3 +25,24 @@ test('DuckDB data in OPFS survives a page reload', async ({ page }) => {
     { id: 3, name: 'Lê Văn Cường', amount: 0 },
   ])
 })
+
+test('engine: a locked session refuses file access and config changes, a load session still loads, interrupt ends a runaway query', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.goto('/probe-db.html')
+  await page.click('#lock')
+  await expect(page.locator('#status')).toHaveText('locked', { timeout: 90_000 })
+  const r = (await result(page)) as unknown as Record<string, unknown>
+  expect(r['loaded']).toEqual([{ n: 2 }])
+  expect(r['select']).toEqual([{ one: 1 }])
+  for (const key of ['readFile', 'copy']) expect(String(r[key])).toMatch(/disabled|permission|not allowed/i)
+  expect(String(r['reopen'])).toMatch(/cannot change|locked|while database is running/i)
+  expect(String(r['load'])).toMatch(/locked/i)
+
+  await page.reload()
+  await page.click('#interrupt')
+  await expect(page.locator('#status')).toHaveText('interrupted', { timeout: 90_000 })
+  const stopped = (await result(page)) as unknown as { ms: number; settledBeforeInterrupt: boolean; reopened: unknown[] }
+  expect(stopped.settledBeforeInterrupt).toBe(false)
+  expect(stopped.ms).toBeLessThan(2000)
+  expect(stopped.reopened).toEqual([{ answer: 42 }])
+})
