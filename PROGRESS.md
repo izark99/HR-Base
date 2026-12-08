@@ -1,6 +1,6 @@
 # Progress
 
-STATUS: PHASE 2 IN REVIEW - PR https://github.com/izark99/HR-Base/pull/3
+STATUS: PHASE 2 DONE - merged https://github.com/izark99/HR-Base/pull/3
 
 ## Phase 0: Foundation and spike (gate G0)
 
