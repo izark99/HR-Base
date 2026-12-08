@@ -151,6 +151,21 @@ describe('dimensions', () => {
       ['2025-01', 'IT', null], ['2025-01', 'Sales', null], ['2025-02', 'IT', 1], ['2025-02', 'Sales', 1], ['2025-04', 'IT', null],
     ])
   })
+  it(':prev of a count is 0 for a group missing from a month that IS loaded, and still null when the month is not loaded', async () => {
+    await sql.exec(`CREATE TABLE hc_g AS SELECT * FROM (VALUES ('2025-01', 'IT'), ('2025-02', 'IT'), ('2025-02', 'Ops'), ('2025-04', 'Ops')) t(period, dept)`)
+    const sem: SemanticConfig = {
+      datasets: [{ id: 'g', label: L('G'), table: 'hc_g' }],
+      dimensions: [{ id: 'dept', label: L('Dept'), dataset: 'g', column: 'dept' }],
+      metrics: [leaf('n', 'count', { dataset: 'g' }), expr('n_begin', '{{n:prev}}')],
+    }
+    expect((await createDatasets(sql, sem.datasets ?? [], ['hc_g'])).errors).toEqual([])
+    const grouped = await runMonthly(sql, sem, { metrics: ['n_begin'], dims: ['dept'] })
+    expect(grouped.rows.map((r) => [r['period'], r['d_dept'], r['m_n_begin']])).toEqual([
+      ['2025-01', 'IT', null], ['2025-02', 'IT', 1], ['2025-02', 'Ops', 0], ['2025-04', 'Ops', null],
+    ])
+    const total = await runMonthly(sql, sem, { metrics: ['n_begin'] })
+    expect(total.rows.map((r) => [r['period'], r['m_n_begin']])).toEqual([['2025-01', null], ['2025-02', 1], ['2025-04', null]])
+  })
   it('a timeless dataset has one row without a period, sorted last', async () => {
     const rows = await run(['headcount', 'roster_size'])
     expect(rows.map((r) => [r['period'], r['m_headcount'], r['m_roster_size']])).toEqual([

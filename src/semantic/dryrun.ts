@@ -20,6 +20,23 @@ export interface DryRunError {
 
 // The pipeline evaluates derive SQL on these types (see sql.ts); stored tables then hold dates as text
 const SQL_TYPE: Record<ColumnType, string> = { text: 'VARCHAR', integer: 'BIGINT', number: 'DOUBLE', amount: 'BIGINT', date: 'DATE', boolean: 'BOOLEAN' }
+/** Wraps an engine so that after interrupt() every call fails at once (the browser engine's worker is gone then). */
+export function stoppable(e: SqlEngine & { interrupt: () => Promise<void> | void }): { engine: SqlEngine; stopped: () => boolean } {
+  let stopped = false
+  const dead = () => Promise.reject(new Error('The check stopped: a query ran too long'))
+  return {
+    stopped: () => stopped,
+    engine: {
+      exec: (sql) => (stopped ? dead() : e.exec(sql)),
+      query: (sql) => (stopped ? dead() : e.query(sql)),
+      interrupt: () => {
+        stopped = true
+        return e.interrupt()
+      },
+    },
+  }
+}
+
 const ident = (s: string) => `"${s.replaceAll('"', '""')}"`
 const msg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 

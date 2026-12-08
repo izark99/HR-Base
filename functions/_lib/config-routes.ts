@@ -20,12 +20,13 @@ interface VersionRow {
   schema_version: number
 }
 
-async function audit(env: Env, actor: string, action: string, detail = '') {
+/** Audit rows written in the same batch as the change they record, and only if that change (the previous statement) took effect. */
+function auditStatements(env: Env, actor: string, action: string, detail = '') {
   const now = Date.now()
-  await env.DB.batch([
-    env.DB.prepare('INSERT INTO audit_log (at, actor, action, detail) VALUES (?,?,?,?)').bind(now, actor, action, detail),
+  return [
+    env.DB.prepare('INSERT INTO audit_log (at, actor, action, detail) SELECT ?,?,?,? WHERE changes() = 1').bind(now, actor, action, detail),
     env.DB.prepare('DELETE FROM audit_log WHERE at < ?').bind(now - AUDIT_DAYS * 24 * 3600 * 1000),
-  ])
+  ]
 }
 
 const getDraft = (env: Env) => env.DB.prepare('SELECT * FROM config_draft WHERE id = 1').first<DraftRow>()
@@ -80,13 +81,17 @@ registerRoutes(async ({ path, method, body, me, env }) => {
     const b = checkBundle(body.bundle)
     if (b instanceof Response) return b
     // The lock is part of the UPDATE itself, so two requests that both passed lockError cannot both win.
-    const saved = await env.DB.prepare(
-      'UPDATE config_draft SET bundle=?, revision=revision+1, updated_by=?, updated_at=? WHERE id=1 AND base_version=? AND revision=?',
-    )
-      .bind(JSON.stringify(b), me.username, Date.now(), draft.base_version, draft.revision)
-      .run()
-    if (saved.meta.changes !== 1) return staleDraft()
-    await audit(env, me.username, path === '/config/import' ? 'config.import' : 'config.save', `revision ${draft.revision + 1}`)
+    const [saved] = await env.DB.batch([
+      env.DB.prepare('UPDATE config_draft SET bundle=?, revision=revision+1, updated_by=?, updated_at=? WHERE id=1 AND base_version=? AND revision=?').bind(
+        JSON.stringify(b),
+        me.username,
+        Date.now(),
+        draft.base_version,
+        draft.revision,
+      ),
+      ...auditStatements(env, me.username, path === '/config/import' ? 'config.import' : 'config.save', `revision ${draft.revision + 1}`),
+    ])
+    if (saved?.meta.changes !== 1) return staleDraft()
     return json({ ok: true, revision: draft.revision + 1 })
   }
 
@@ -120,6 +125,7 @@ registerRoutes(async ({ path, method, body, me, env }) => {
           draft.base_version,
           draft.revision,
         ),
+        ...auditStatements(env, me.username, 'config.publish', `version ${next}${note ? ': ' + note : ''}`),
       ])
     } catch (e) {
       // A duplicate version number means another publish took it first. Any other database error is a server fault.
@@ -127,7 +133,6 @@ registerRoutes(async ({ path, method, body, me, env }) => {
       return json({ error: 'Publish failed. Try again; if it keeps failing, contact the admin.' }, 500)
     }
     if (results[0]?.meta.changes !== 1 || results[2]?.meta.changes !== 1) return staleDraft()
-    await audit(env, me.username, 'config.publish', `version ${next}${note ? ': ' + note : ''}`)
     return json({ ok: true, version: next })
   }
 
@@ -148,13 +153,18 @@ registerRoutes(async ({ path, method, body, me, env }) => {
     if (!m[2] && method === 'GET') return json({ ...v, bundle: JSON.parse(v.bundle) })
     if (m[2] && method === 'POST') {
       const base = await latestVersion(env)
-      const done = await env.DB.prepare(
-        'UPDATE config_draft SET bundle=?, base_version=?, revision=revision+1, updated_by=?, updated_at=? WHERE id=1 AND base_version=? AND revision=?',
-      )
-        .bind(v.bundle, base, me.username, Date.now(), draft.base_version, draft.revision)
-        .run()
-      if (done.meta.changes !== 1) return staleDraft()
-      await audit(env, me.username, 'config.rollback', `to version ${version}`)
+      const [done] = await env.DB.batch([
+        env.DB.prepare('UPDATE config_draft SET bundle=?, base_version=?, revision=revision+1, updated_by=?, updated_at=? WHERE id=1 AND base_version=? AND revision=?').bind(
+          v.bundle,
+          base,
+          me.username,
+          Date.now(),
+          draft.base_version,
+          draft.revision,
+        ),
+        ...auditStatements(env, me.username, 'config.rollback', `to version ${version}`),
+      ])
+      if (done?.meta.changes !== 1) return staleDraft()
       return json({ ok: true, base_version: base, revision: draft.revision + 1 })
     }
   }

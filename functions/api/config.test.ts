@@ -101,6 +101,8 @@ describe('draft and publish', () => {
     const before = (await call(env, 'GET', '/config/versions', undefined, admin)).data.versions as { version: number }[]
     expect(before).toHaveLength(50)
     const d = await draft()
+    const audits = async () => (await env.DB.prepare("SELECT COUNT(*) c FROM audit_log WHERE action='config.publish'").first<{ c: number }>())?.c
+    const auditsBefore = await audits()
     const real = env.DB.batch.bind(env.DB)
     let first = true
     env.DB.batch = (async (stmts: Parameters<typeof real>[0]) => {
@@ -114,6 +116,7 @@ describe('draft and publish', () => {
     env.DB.batch = real
     expect(r.status).toBe(409)
     expect(((await call(env, 'GET', '/config/versions', undefined, admin)).data.versions as unknown[]).length).toBe(50)
+    expect(await audits()).toBe(auditsBefore) // a change that did not happen leaves no audit row
   })
   it('a database error that is not a lost race is a 500, not a 409', async () => {
     await save('x')

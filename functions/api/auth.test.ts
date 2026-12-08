@@ -86,6 +86,12 @@ describe('login', () => {
 })
 
 describe('login lockout under parallel guesses', () => {
+  it('only the first five guesses of a flood are checked: a correct password after the flood is refused, then the lock holds', async () => {
+    await Promise.all(Array.from({ length: 12 }, () => login('user1', 'wrong-password-1')))
+    const u = await env.DB.prepare('SELECT locked_until FROM users WHERE username=?').bind('user1').first<{ locked_until: number }>()
+    expect(u?.locked_until ?? 0).toBeGreaterThan(Date.now())
+    expect((await login('user1', PW)).res.status).toBe(429)
+  })
   it('counts every failed attempt even when requests overlap', async () => {
     await Promise.all(Array.from({ length: 6 }, () => login('user1', 'wrong-password-1')))
     expect((await login('user1', PW)).res.status).toBe(429)
@@ -154,6 +160,20 @@ describe('admin users', () => {
     const id2 = await idOf('admin2')
     expect((await call('DELETE', `/admin/users/${id1}`, undefined, cookie)).res.status).toBe(400)
     expect((await call('PATCH', `/admin/users/${id2}`, { role: 'user' }, cookie)).res.status).toBe(200)
+  })
+  it('two admins removing each other in parallel cannot leave the system without an active admin', async () => {
+    await addUser('admin2', PW, 'admin')
+    const a = await login('admin1', PW)
+    const b = await login('admin2', PW)
+    const id1 = await idOf('admin1')
+    const id2 = await idOf('admin2')
+    const [x, y] = await Promise.all([
+      call('PATCH', `/admin/users/${id2}`, { status: 'locked' }, a.cookie),
+      call('PATCH', `/admin/users/${id1}`, { status: 'locked' }, b.cookie),
+    ])
+    expect([x.res.status, y.res.status].sort()).toEqual([200, 400])
+    const left = await env.DB.prepare("SELECT COUNT(*) c FROM users WHERE role='admin' AND status='active'").first<{ c: number }>()
+    expect(left?.c).toBe(1)
   })
   it('locking a user or resetting their password ends their sessions', async () => {
     const admin = await login('admin1', PW)

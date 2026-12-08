@@ -4,7 +4,7 @@ import type { PipelineConfig, PipelineSource, SemanticConfig } from '../config/t
 import { hashBytes } from '../pipeline/hash'
 import { toPreview, type PreviewResult } from '../pipeline/preview'
 import { runFile } from '../pipeline/run'
-import { dryRunBundle, type DryRunError } from '../semantic/dryrun'
+import { dryRunBundle, stoppable, type DryRunError } from '../semantic/dryrun'
 import { runMetricTest, type TestResult, type TestTable } from '../semantic/test-run'
 import type { SqlEngine } from '../pipeline/sql'
 import { Engine, type Row } from './engine'
@@ -62,10 +62,12 @@ const api = {
   /** Publish dry run: every SQL of the bundle runs on empty tables in a fresh locked engine that is closed afterwards. */
   async dryRun(req: { pipeline?: PipelineConfig; semantic?: SemanticConfig }): Promise<DryRunError[]> {
     const e = await Engine.open(':memory:', { lock: true })
+    // After a timeout the engine's worker is gone: every later call fails at once instead of waiting forever
+    const guard = stoppable({ exec: (sql) => e.exec(sql), query: (sql) => e.query(sql), interrupt: () => e.interrupt() })
     try {
-      return await dryRunBundle({ exec: (sql) => e.exec(sql), query: (sql) => e.query(sql), interrupt: () => e.interrupt() }, req)
+      return await dryRunBundle(guard.engine, req)
     } finally {
-      await e.close().catch(() => undefined)
+      if (!guard.stopped()) await e.close().catch(() => undefined)
     }
   },
   engineExec: (sql: string): Promise<void> => need().exec(sql),

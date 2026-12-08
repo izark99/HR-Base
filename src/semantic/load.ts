@@ -1,4 +1,5 @@
 // Loads rows into DuckDB tables for the semantic layer: clean tables, lookup tables and the settings table.
+import { DEFAULT_SEMANTIC } from '../config/presets/semantic'
 import type { Scalar, SemanticConfig } from '../config/types'
 import type { SqlEngine } from '../pipeline/sql'
 
@@ -48,7 +49,10 @@ export async function loadLookups(sql: SqlEngine, lookups: NonNullable<SemanticC
 
 /** The one-row `settings` table that views read (months_guaranteed and so on). */
 export async function loadSettings(sql: SqlEngine, settings: SemanticConfig['settings']): Promise<void> {
+  // Defaults come from the default preset, the one place that names them
+  const d = DEFAULT_SEMANTIC.settings ?? {}
+  const pick = (k: 'months_guaranteed' | 'min_group_size' | 'turnover_alert'): number => settings?.[k] ?? d[k] ?? 0
   await loadTable(sql, 'settings', ['months_guaranteed', 'min_group_size', 'turnover_alert'], [
-    { months_guaranteed: settings?.months_guaranteed ?? 12, min_group_size: settings?.min_group_size ?? 1, turnover_alert: settings?.turnover_alert ?? 0.2 },
+    { months_guaranteed: pick('months_guaranteed'), min_group_size: pick('min_group_size'), turnover_alert: pick('turnover_alert') },
   ])
 }
