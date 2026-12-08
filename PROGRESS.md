@@ -1,6 +1,6 @@
 # Progress
 
-STATUS: PHASE 0 DONE - PR https://github.com/izark99/HR-Base/pull/1 (advisor review pending)
+STATUS: BLOCKED (advisor review round 2 not run: Opus 5-hour rate limit, resets 05:30 UTC; PR https://github.com/izark99/HR-Base/pull/1 open, not merged)
 
 ## Phase 0: Foundation and spike (gate G0)
 
@@ -90,7 +90,7 @@ STATUS: PHASE 0 DONE - PR https://github.com/izark99/HR-Base/pull/1 (advisor rev
 
 ## Blockers
 
-None.
+- Phase 0 merge waits for advisor round 2 (Opus rate limit until 05:30 UTC). Round 1 returned DO NOT MERGE with 2 blocking findings, both fixed in 611fdd1.
 
 ## Log
 
