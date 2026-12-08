@@ -7,7 +7,7 @@ import { join } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
 const dir = join(root, 'public', 'schema')
-const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, unicode: false, code: { source: true, esm: true } })
+const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, unicode: false, discriminator: true, code: { source: true, esm: true } })
 const names = readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
 for (const f of names) ajv.addSchema(JSON.parse(readFileSync(join(dir, f), 'utf8')))
 const map = Object.fromEntries(names.filter((n) => n !== 'common.json').map((n) => [n.replace('.json', ''), n]))

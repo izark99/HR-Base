@@ -19,7 +19,7 @@ STATUS: PHASE 1 IN PROGRESS
 
 ## Phase 1: Pipeline (gate G1)
 
-- [ ] T1.1 Pipeline config model + step registry; unknown step type fails validation
+- [x] T1.1 Pipeline config model + step registry; unknown step type fails validation
 - [ ] T1.2 `detect` (file-name regex, header aliases) and `period` (file name, title cell) per R18
 - [ ] T1.3 `header` locate by ID alias, multi-row merge "last non-empty wins", merged cells (R6, R8)
 - [ ] T1.4 `columns` + `clean`: typing, dd/mm/yyyy and Excel serial dates (R19), text amounts and parentheses negatives (R7)
@@ -114,3 +114,4 @@ None blocking. Non-blocking items from the Opus advisor review, carried to later
 - 2026-12-08 T0.12 gate:g0 (scripts/gate-g0.mjs): check, build, fixtures, fixtures reproducible cell by cell, testcase protected files unchanged, 4 e2e, expected files, SPIKE.md; GATE G0: PASSED; PR opened.
 - 2026-12-08 advisor review fixes: atomic draft lock, rollback lock, 900 KB byte limit, atomic login counter, engine hasOwn, _headers detach; SPIKE.md corrected; 100 unit tests passed.
 - 2026-12-08 Phase 1 start: wrangler 4 devDependency, wrangler.toml (local D1/R2 simulators), `npm run pages:dev` (Functions answer under `wrangler pages dev`, 401 without a session), `check:fast` split so `npm run check` includes gate G0 without recursion; 100 unit tests passed.
+- 2026-12-08 T1.1 pipeline config model: a source is `{id,label,steps[]}` with 11 typed steps (per-type JSON Schema via ajv discriminator, unknown type or parameter fails), step registry in src/pipeline/registry.ts (order, once-only, required, column and lookup cross checks); 18 new tests, 118 unit tests passed, gate G0 passed.

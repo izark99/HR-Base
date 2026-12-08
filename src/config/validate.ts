@@ -2,6 +2,7 @@
 import * as v from './validators.gen.js'
 import type { SchemaError } from './validators.gen.js'
 import type { ConfigBundle } from './types'
+import { pipelineErrors } from '../pipeline/registry'
 
 export const CURRENT_SCHEMA_VERSION = 1
 
@@ -20,6 +21,7 @@ export function crossReferenceErrors(b: ConfigBundle): string[] {
   const errors: string[] = []
   const sem = b.semantic ?? {}
   dupIds(b.pipeline?.sources, 'pipeline.sources', errors)
+  errors.push(...pipelineErrors(b.pipeline?.sources, new Set((sem.lookups ?? []).map((l) => l.id))))
   dupIds(sem.datasets, 'semantic.datasets', errors)
   dupIds(sem.dimensions, 'semantic.dimensions', errors)
   dupIds(sem.metrics, 'semantic.metrics', errors)
