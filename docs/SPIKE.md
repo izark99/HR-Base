@@ -30,7 +30,7 @@ the database uses 64-65 MB in OPFS. After a page reload, open plus first count q
 Sequential load: 55.0 s and 57.0 s in the two runs, of which SheetJS parsing is 45 s, CSV building 0.8 s,
 DuckDB insert 7.2 s, unpivot and checkpoint 3.1 s. Peak memory 2.07 GB. Parsing in a pool of workers
 (parse and insert only, the 3.1 s unpivot step is not included in these two figures):
-2 workers 30.6 s (peak 3.6 GB), 4 workers 21.0 s (peak 4.3 GB). With the unpivot added, 4 workers is about 24 s.
+2 workers 30.6 s (peak 3.6 GB), 4 workers 21.0 s (peak 4.3 GB). Adding the 3.1 s unpivot step gives an estimated 24 s for 4 workers (a sum of two measurements, not a measured run).
 **Target:** under 20 s first time.
 **Verdict:** Miss by 2.8x sequentially (more than 2x). With 4 parsing workers it is about 1.2x (24 s), at about twice the memory.
 Peak memory is the sum of RSS over all Chromium processes, sampled every 250 ms; shared pages are counted once per
