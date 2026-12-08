@@ -1,22 +1,17 @@
 // @vitest-environment node
 // Gate G1 core: the default preset plus the imported lookup CSVs turns the raw sample files into the expected clean tables.
-import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { DEFAULT_LOOKUP_IDS, DEFAULT_PIPELINE } from '../config/presets/pipeline'
 import { validateConfigBundle } from '../config/validate'
-import { readWorkbook } from '../workers/data-core'
 import { compareCsv } from './compare'
-import { parseCsv } from './csv'
 import { createNodeSql } from './duckdb-node'
-import { hashBytes } from './hash'
-import { runFile, type RunContext } from './run'
 import type { SqlEngine } from './sql'
-import { CleanStore } from './store'
+import type { CleanStore } from './store'
+import { TESTCASE_ROOT, csvRows, loadDataset, readText } from './testkit'
 
-const root = join(import.meta.dirname, '../../testcase')
-const read = (p: string) => readFileSync(p, 'utf8')
-const csvRows = (name: string) => parseCsv(read(join(root, 'config', name)))
+const root = TESTCASE_ROOT
+const read = readText
 
 describe('compareCsv', () => {
   it('equal texts, numbers that differ only in format', () => {
@@ -47,28 +42,6 @@ beforeAll(async () => {
   sql = await createNodeSql()
 }, 60_000)
 
-async function loadDataset(ds: string, payMap: string): Promise<CleanStore> {
-  const lookups: RunContext['lookups'] = {
-    status_map: csvRows('status_map.csv'),
-    gender_map: csvRows('gender_map.csv'),
-    recruit_reason_map: csvRows('recruit_reason_map.csv'),
-    resign_reason_map: csvRows('resign_reason_map.csv'),
-    pay_item_map: csvRows(payMap),
-  }
-  const ctx: RunContext = { sources: DEFAULT_PIPELINE.sources ?? [], lookups, sql }
-  const store = new CleanStore()
-  const dir = join(root, 'data', ds, 'raw')
-  for (const f of readdirSync(dir).sort()) {
-    const buf = readFileSync(join(dir, f))
-    const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer
-    const rows = readWorkbook(ab, f).sheets[0]?.rows ?? []
-    const r = await runFile(ctx, { fileName: f, rows, hash: await hashBytes(ab) })
-    if (!r.ok) throw new Error(`${f}: ${r.errors.join('; ')}`)
-    store.apply(r)
-  }
-  return store
-}
-
 describe.each([
   ['A', 'pay_item_map.csv'],
   ['B', 'pay_item_map_B.csv'],
@@ -76,7 +49,7 @@ describe.each([
 ])('dataset %s through the default preset', (ds, payMap) => {
   let store: CleanStore
   beforeAll(async () => {
-    store = await loadDataset(ds, payMap)
+    store = await loadDataset(sql, ds, payMap)
   }, 240_000)
   it.each(['hc', 'pay_items', 'grade'])('clean table %s equals the expected file', (table) => {
     const expected = read(join(root, 'expected', ds, 'clean', `${table}.csv`))
