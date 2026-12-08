@@ -16,7 +16,15 @@ const need = () => {
 /** In-memory DuckDB for derive and filter steps while previewing. Separate from the OPFS database. */
 let scratch: Promise<SqlEngine> | null = null
 const scratchSql = (): Promise<SqlEngine> => {
-  scratch ??= Engine.open(':memory:').then((e) => ({ exec: (sql) => e.exec(sql), query: (sql) => e.query(sql) }))
+  // Locked: it only evaluates validated SQL. A timeout ends its worker, so the next call opens a fresh one.
+  scratch ??= Engine.open(':memory:', { lock: true }).then((e) => ({
+    exec: (sql) => e.exec(sql),
+    query: (sql) => e.query(sql),
+    interrupt: () => {
+      scratch = null
+      return e.interrupt()
+    },
+  }))
   return scratch
 }
 
@@ -25,9 +33,9 @@ const api = {
   readFile(data: ArrayBuffer, fileName: string, opts?: ReadOptions): ReadResult {
     return readWorkbook(data, fileName, opts)
   },
-  async engineOpen(path: string): Promise<string> {
+  async engineOpen(path: string, lock = false): Promise<string> {
     await engine?.close()
-    engine = await Engine.open(path)
+    engine = await Engine.open(path, { lock })
     return engine.version()
   },
   /** Runs one raw file through one source of the pipeline config and returns what the pipeline screen shows. */
@@ -47,7 +55,13 @@ const api = {
   },
   engineExec: (sql: string): Promise<void> => need().exec(sql),
   engineQuery: (sql: string): Promise<Row[]> => need().query(sql),
+  engineLoadCsv: (table: string, csv: string): Promise<void> => need().loadCsv(table, csv),
   engineCheckpoint: (): Promise<void> => need().checkpoint(),
+  /** Hard stop for a running query: ends the DuckDB worker. Open the engine again afterwards. */
+  async engineInterrupt(): Promise<void> {
+    await need().interrupt()
+    engine = null
+  },
   async engineClose(): Promise<void> {
     await engine?.close()
     engine = null
