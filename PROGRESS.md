@@ -22,7 +22,7 @@ STATUS: PHASE 1 IN PROGRESS
 - [x] T1.1 Pipeline config model + step registry; unknown step type fails validation
 - [x] T1.2 `detect` (file-name regex, header aliases) and `period` (file name, title cell) per R18
 - [x] T1.3 `header` locate by ID alias, multi-row merge "last non-empty wins", merged cells (R6, R8)
-- [ ] T1.4 `columns` + `clean`: typing, dd/mm/yyyy and Excel serial dates (R19), text amounts and parentheses negatives (R7)
+- [x] T1.4 `columns` + `clean`: typing, dd/mm/yyyy and Excel serial dates (R19), text amounts and parentheses negatives (R7)
 - [ ] T1.5 `lookup` with inline tables and CSV import; `derive` and `filter` with SQL tier 2 in the sandbox
 - [ ] T1.6 `unpivot` wide pay columns except the never-pay-item list, skip zeros (R10); `pii` switch
 - [ ] T1.7 `target` with dedupe key, replace-and-notify (R12), same-hash no-op (R13)
@@ -117,3 +117,4 @@ None blocking. Non-blocking items from the Opus advisor review, carried to later
 - 2026-12-08 T1.1 pipeline config model: a source is `{id,label,steps[]}` with 11 typed steps (per-type JSON Schema via ajv discriminator, unknown type or parameter fails), step registry in src/pipeline/registry.ts (order, once-only, required, column and lookup cross checks); 18 new tests, 118 unit tests passed, gate G0 passed.
 - 2026-12-08 T1.2 detect (header signatures, file-name regex, headers_all/any/none, ambiguity reported) and period (file name, title cell, column; named groups year/month, invalid months skipped); the six sample source types match exactly one signature in all 3 datasets (incl. the file without a period in its name); 15 new tests, 133 unit tests passed, gate G0 passed.
 - 2026-12-08 T1.3 header: readTable locates the header by ID alias within the scan window, merges multi-row headers (last non-empty wins; merged cells need no merge info because only the top-left cell holds a value), reports duplicates and missing headers; tested on synthetic tables and the real merged payroll, title-row and BOM csv samples; 11 new tests, 144 unit tests passed, gate G0 passed.
+- 2026-12-08 T1.4 columns + clean: typed parsers (amount R7, date R19 incl. Excel serial and Date cells read by local day, verified in 4 time zones, ISO and dd/mm/yyyy text, integer, number, boolean, text), applyColumns (first matching alias, defaults, per-row issues, raw rest for unpivot), applyClean (skip rows without ID R8 counted, trim, empty to null); 24 new tests, 168 unit tests passed also under TZ=Asia/Ho_Chi_Minh, gate G0 passed.
