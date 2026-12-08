@@ -4,6 +4,7 @@
 import type { Metric, SemanticConfig } from '../config/types'
 import type { SqlEngine } from '../pipeline/sql'
 import { dimColumn, metricColumn, runMonthly } from './metrics'
+import { runDataQuality } from './quality'
 import { compareValues, compareWindow, groupSeries, monthsOfWindow, trendWindows, windowValue, type ByPeriod } from './windows'
 
 export type Cell = string | number | null
@@ -23,7 +24,7 @@ const MONTHLY_IDS = [
 const asCell = (v: unknown): Cell => (typeof v === 'number' || typeof v === 'string' ? v : null)
 
 /** The tables of a dashboard export that depend only on metrics, in the oracle's names. */
-export async function buildTables(sql: SqlEngine, semantic: SemanticConfig, opts: { asOf?: string } = {}): Promise<Record<string, Table>> {
+export async function buildTables(sql: SqlEngine, semantic: SemanticConfig, opts: { asOf?: string; tables?: readonly string[] } = {}): Promise<Record<string, Table>> {
   const all = new Map((semantic.metrics ?? []).map((m) => [m.id, m]))
   const metric = (id: string): Metric => {
     const m = all.get(id)
@@ -118,6 +119,10 @@ export async function buildTables(sql: SqlEngine, semantic: SemanticConfig, opts
       if (hc.months === 0) return []
       return [[year, hc.months, hc.months === w.length ? 'complete' : 'partial', hc.value, win('hires', w).value, win('leavers', w).value, win('turnover', w).value, win('comp5_cost', w).value]]
     }),
+  }
+  if (opts.tables) {
+    const dq = await runDataQuality(sql, semantic, opts.tables, { sampleRows: 0 })
+    t['tbl_data_quality'] = { headers: ['Check', 'Status', 'Count'], rows: dq.map((r) => [r.id, r.status, r.count]) }
   }
   return t
 }

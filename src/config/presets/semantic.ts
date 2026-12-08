@@ -148,6 +148,42 @@ const metrics: Metric[] = [
   ratio('compa_ratio', L('Compa-ratio', 'Compa-ratio'), 'flow', true, percent, 'annual_comp1_p50', 'market_p50'),
 ]
 
+type Rule = NonNullable<SemanticConfig['data_quality']>[number]
+const rule = (id: string, severity: Rule['severity'], vi: string, en: string, mvi: string, men: string, sql: string): Rule => ({
+  id, label: L(vi, en), severity, sql, message: L(mvi, men),
+})
+
+/** Data-quality checks (R9, R14-R17, R22, R25). Each query returns the offending rows; the count is the number of rows. */
+const DATA_QUALITY: Rule[] = [
+  rule('unmapped_pay_items', 'fail', 'Khoản thu nhập chưa phân loại', 'Unmapped pay items',
+    'Có khoản thu nhập chưa có trong bảng phân loại; chúng bị loại khỏi mọi COMP.', 'Some pay items are not in the pay item map; they are excluded from every COMP.',
+    `SELECT DISTINCT raw_item FROM pay WHERE bucket = ''`),
+  rule('pay_without_hc', 'warn', 'Có lương nhưng không có hồ sơ nhân sự', 'Pay without an HC record',
+    'Nhân viên có dòng lương trong tháng nhưng không có trong danh sách nhân sự cùng tháng.', 'Employees with pay rows in a month but no HC row in the same month.',
+    `SELECT DISTINCT p.period, p.employee_id FROM pay p WHERE NOT EXISTS (SELECT 1 FROM hc h WHERE h.period = p.period AND h.employee_id = p.employee_id)`),
+  rule('double_payroll', 'warn', 'Có trong hai bảng lương', 'In both payrolls',
+    'Nhân viên có trong cả bảng lương văn phòng và kinh doanh cùng tháng; cả hai khoản đều được tính.', 'Employees in both payrolls in one month; both amounts are counted.',
+    `SELECT period, employee_id FROM pay GROUP BY period, employee_id HAVING count(DISTINCT source) FILTER (WHERE source IN ('PAY_OFFICE', 'PAY_SALES')) = 2`),
+  rule('negative_amounts', 'info', 'Có khoản âm', 'Negative amounts',
+    'Nhân viên có khoản thu nhập âm trong tháng (truy thu, điều chỉnh); số âm được giữ nguyên.', 'Employees with a negative amount in a month (back pay, corrections); negatives are kept.',
+    `SELECT DISTINCT period, employee_id FROM pay WHERE amount < 0`),
+  rule('leaver_missing_reason', 'warn', 'Nghỉ việc thiếu lý do hoặc ngày', 'Leaver without reason or date',
+    'Dòng nghỉ việc thiếu lý do hoặc ngày nghỉ; lý do trống được tính là "Lý do khác".', 'Leaver rows with no reason or no date; a blank reason counts as "Other reasons".',
+    `SELECT period, employee_id FROM hc WHERE status = 'Inactive' AND (coalesce(resign_reason, '') IN ('', 'Unspecified') OR coalesce(CAST(resign_date AS VARCHAR), '') = '')`),
+  rule('hire_missing_reason', 'warn', 'Tuyển mới thiếu lý do tuyển', 'Hire without a recruit reason',
+    'Nhân viên tuyển trong kỳ nhưng không có lý do tuyển.', 'Hires in the month with no recruit reason.',
+    `SELECT period, employee_id FROM people WHERE is_hire AND coalesce(recruit_reason, '') IN ('', 'Unspecified')`),
+  rule('age_out_of_range', 'warn', 'Tuổi ngoài khoảng 16-70', 'Age out of range',
+    'Nhân viên đang làm việc có tuổi dưới 16 hoặc trên 70.', 'Active employees younger than 16 or older than 70.',
+    `SELECT period, employee_id, age FROM hc WHERE status = 'Active' AND (age < 16 OR age > 70)`),
+  rule('hc_month_gaps', 'warn', 'Thiếu tháng nhân sự', 'Missing HC months',
+    'Có tháng nằm giữa tháng đầu và tháng cuối nhưng không có dữ liệu nhân sự.', 'Months between the first and last HC month that have no HC data.',
+    `WITH p AS (SELECT DISTINCT period FROM hc),
+r AS (SELECT min(period) AS lo, max(period) AS hi FROM p),
+m AS (SELECT strftime(g.d, '%Y-%m') AS period FROM r, generate_series(CAST(r.lo || '-01' AS DATE), CAST(r.hi || '-01' AS DATE), INTERVAL 1 MONTH) AS g(d))
+SELECT m.period FROM m LEFT JOIN p ON p.period = m.period WHERE p.period IS NULL`),
+]
+
 export const DEFAULT_SEMANTIC: SemanticConfig = {
   datasets: [
     { id: 'people', label: L('Nhân sự theo tháng', 'People by month'), sql: PEOPLE_SQL },
@@ -180,5 +216,6 @@ export const DEFAULT_SEMANTIC: SemanticConfig = {
     { id: 'job_title', label: L('Tên vị trí', 'Job title'), dataset: 'employees', column: 'job_title' },
   ],
   metrics,
+  data_quality: DATA_QUALITY,
   settings: { months_guaranteed: 12, min_group_size: 1, turnover_alert: 0.2 },
 }

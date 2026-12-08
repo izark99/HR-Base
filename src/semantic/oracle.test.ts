@@ -35,7 +35,7 @@ describe('default semantic preset', () => {
   })
 })
 
-async function prepare(ds: string): Promise<{ sql: SqlEngine; semantic: SemanticConfig }> {
+async function prepare(ds: string): Promise<{ sql: SqlEngine; semantic: SemanticConfig; tables: string[] }> {
   const sql = await createNodeSql()
   const store = await loadDataset(sql, ds, PAY_MAP[ds] ?? '')
   for (const t of ['hc', 'pay_items', 'grade']) {
@@ -53,21 +53,28 @@ async function prepare(ds: string): Promise<{ sql: SqlEngine; semantic: Semantic
   const made = await createDatasets(sql, semantic.datasets ?? [], SEMANTIC_BASE_TABLES)
   if (made.errors.length > 0) throw new Error(JSON.stringify(made.errors))
   for (const d of semantic.dimensions ?? []) await checkDimension(sql, d, made.tables)
-  return { sql, semantic }
+  return { sql, semantic, tables: made.tables }
 }
 
-/** Tables the metric layer owns; data quality is added in T2.6. */
+/** Every table of the dashboard export except the data sheets. */
 const TABLES = [
   'tbl_overview', 'tbl_headcount_monthly', 'tbl_headcount_sector', 'tbl_headcount_age', 'tbl_headcount_service', 'tbl_movement_monthly',
-  'tbl_comp_monthly', 'tbl_comp_sector', 'tbl_benchmark', 'tbl_ytd_compare', 'tbl_ytd_trend',
+  'tbl_comp_monthly', 'tbl_comp_sector', 'tbl_benchmark', 'tbl_data_quality', 'tbl_ytd_compare', 'tbl_ytd_trend',
 ]
 
 describe.each(['A', 'B', 'C'])('dataset %s: preset metrics and time windows equal the oracle tables', (ds) => {
   let built: Awaited<ReturnType<typeof buildTables>>
   beforeAll(async () => {
-    const { sql, semantic } = await prepare(ds)
-    built = await buildTables(sql, semantic)
+    const { sql, semantic, tables } = await prepare(ds)
+    built = await buildTables(sql, semantic, { tables })
   }, 300_000)
+  it.runIf(ds !== 'C')('data quality equals the counts hand-computed in TEST_RULES (designed cases)', () => {
+    const got = Object.fromEntries((built['tbl_data_quality']?.rows ?? []).map((r) => [String(r[0]), [r[1], r[2]]]))
+    expect(got).toEqual({
+      unmapped_pay_items: ['fail', 1], pay_without_hc: ['warn', 1], double_payroll: ['warn', 1], negative_amounts: ['info', 1],
+      leaver_missing_reason: ['warn', 1], hire_missing_reason: ['warn', 1], age_out_of_range: ['warn', 7], hc_month_gaps: ['pass', 0],
+    })
+  })
   it.each(TABLES)('%s', (name) => {
     const expected = dump(ds)[name]
     expect(expected, `${name} missing in the oracle file`).toBeDefined()
@@ -77,24 +84,24 @@ describe.each(['A', 'B', 'C'])('dataset %s: preset metrics and time windows equa
 
 describe('dataset A with the turnover denominator changed to end-of-month headcount (acceptance step 9)', () => {
   it.each(['tbl_overview', 'tbl_movement_monthly', 'tbl_ytd_compare', 'tbl_ytd_trend'])('%s equals the alt-turnover oracle file', async (name) => {
-    const { sql, semantic } = await prepare('A')
+    const { sql, semantic, tables } = await prepare('A')
     const alt: SemanticConfig = {
       ...semantic,
       metrics: (semantic.metrics ?? []).map((m) => (m.id === 'turnover_denominator' ? { ...m, expression: '{{headcount}}' } : m)),
     }
-    const built = await buildTables(sql, alt)
+    const built = await buildTables(sql, alt, { tables })
     const expected = dump('A', 'dashboard_expected_alt_turnover')[name]
     expect(compareTables(name, built[name], expected ?? { headers: [], rows: [] })).toEqual([])
   }, 300_000)
 })
 
 describe('negative controls: a wrong rule must be caught by the oracle comparison', () => {
-  let ctx: { sql: SqlEngine; semantic: SemanticConfig }
+  let ctx: { sql: SqlEngine; semantic: SemanticConfig; tables: string[] }
   beforeAll(async () => {
     ctx = await prepare('A')
   }, 300_000)
   const diffsFor = async (semantic: SemanticConfig, name: string) => {
-    const built = await buildTables(ctx.sql, semantic)
+    const built = await buildTables(ctx.sql, semantic, { tables: ctx.tables })
     const expected = dump('A')[name]
     return compareTables(name, built[name], expected ?? { headers: [], rows: [] })
   }
@@ -125,6 +132,10 @@ describe('negative controls: a wrong rule must be caught by the oracle compariso
     } finally {
       await loadLookups(ctx.sql, [{ id: 'pay_item_map', rows: csvRows(PAY_MAP['A'] ?? '') }])
     }
+  })
+  it('a data-quality rule with the wrong threshold is caught', async () => {
+    const wrong = { ...ctx.semantic, data_quality: (ctx.semantic.data_quality ?? []).map((r) => (r.id === 'age_out_of_range' ? { ...r, sql: r.sql.replace('age > 70', 'age > 71') } : r)) }
+    expect((await diffsFor(wrong, 'tbl_data_quality')).length).toBeGreaterThan(0)
   })
   it('a different time window is caught: month instead of the oracle YTD values', async () => {
     const wrong = { ...ctx.semantic, metrics: (ctx.semantic.metrics ?? []).map((m) => (m.id === 'hires' ? { ...m, time_behaviour: 'stock' as const } : m)) }

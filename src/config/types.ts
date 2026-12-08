@@ -60,7 +60,7 @@ export interface SemanticConfig {
   datasets?: ({ id: string; label: Label; /** Column holding YYYY-MM; default 'period'; null = timeless (windows ignore it). */ period_column?: string | null } & ({ table: string; sql?: never } | { sql: string; table?: never }))[]
   dimensions?: { id: string; label: Label; dataset: string; column?: string; expression?: string; sort?: string[]; bins?: { label: Label; min?: number; max?: number }[] }[]
   metrics?: Metric[]
-  data_quality?: { id: string; label: Label; sql: string; severity: 'error' | 'warning' | 'info'; message?: Label }[]
+  data_quality?: { id: string; label: Label; sql: string; severity: 'fail' | 'warn' | 'info'; message?: Label }[]
   lookups?: { id: string; rows: Record<string, unknown>[] }[]
   settings?: { min_group_size?: number; months_guaranteed?: number; pii_switch?: boolean; turnover_alert?: number; money_unit?: 'dong' | 'thousand' | 'million' | 'billion' }
 }

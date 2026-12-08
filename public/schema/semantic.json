@@ -310,8 +310,8 @@
           },
           "severity": {
             "enum": [
-              "error",
-              "warning",
+              "fail",
+              "warn",
               "info"
             ]
           },
