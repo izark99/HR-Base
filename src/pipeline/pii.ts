@@ -5,9 +5,6 @@ import type { PipelineRow } from './columns'
 export function applyPii(step: PiiStep, rows: PipelineRow[], override?: boolean): PipelineRow[] {
   const drop = override ?? step.drop === true
   if (!drop) return rows
-  return rows.map((r) => {
-    const values = { ...r.values }
-    for (const c of step.columns) delete values[c]
-    return { ...r, values }
-  })
+  const dropped = new Set(step.columns)
+  return rows.map((r) => ({ ...r, values: Object.fromEntries(Object.entries(r.values).filter(([k]) => !dropped.has(k))) }))
 }
