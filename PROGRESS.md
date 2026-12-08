@@ -32,7 +32,7 @@ STATUS: PHASE 2 IN REVIEW - PR https://github.com/izark99/HR-Base/pull/3
 
 ## Phase 2: Semantic layer (gate G2)
 
-- [ ] T2.1 SQL sandbox: single SELECT/WITH via `json_serialize_sql`, blocked functions, external access off, timeout, row cap
+- [x] T2.1 SQL sandbox: single SELECT/WITH via `json_serialize_sql`, blocked functions, external access off, timeout, row cap
 - [x] T2.2 Datasets (table or tier-3 view), dimensions with bins and sort order
 - [x] T2.3 Metrics tier 1 form → SQL generator; tier 2 expressions with `{{metric}}` and `[[dim]]` references; cycle detection
 - [x] T2.4 Time behaviour (flow, stock, rate, average) and time windows: As of, Month/QTD/YTD/12M/Year, compare SPLY/previous/none (R29, R30)
