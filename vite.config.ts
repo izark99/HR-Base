@@ -5,7 +5,10 @@ import { engineDevPlugin, engineVersion } from './scripts/engine-dev.ts';
 
 // probe.html is a test-only page (worker responsiveness e2e); it is built only when HRBASE_PROBE=1.
 const input: Record<string, string> = { main: 'index.html' };
-if (process.env['HRBASE_PROBE'] === '1') input['probe'] = 'probe.html';
+if (process.env['HRBASE_PROBE'] === '1') {
+  input['probe'] = 'probe.html';
+  input['probeDb'] = 'probe-db.html';
+}
 
 export default defineConfig({
   plugins: [react(), engineDevPlugin()],

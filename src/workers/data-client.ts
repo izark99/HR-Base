@@ -4,14 +4,17 @@ import type { DataWorkerApi } from './data.worker'
 
 export interface DataClient {
   readFile: (file: File, opts?: ReadOptions) => Promise<ReadResult>
+  /** Direct access to the worker API (engine open/exec/query/checkpoint/close). */
+  api: Comlink.Remote<DataWorkerApi>
   terminate: () => void
 }
 
-/** Starts the data worker. All parsing and (later) queries go through it, never the UI thread. */
+/** Starts the data worker. All parsing and queries go through it, never the UI thread. */
 export function createDataClient(): DataClient {
   const worker = new Worker(new URL('./data.worker.ts', import.meta.url), { type: 'module' })
   const api = Comlink.wrap<DataWorkerApi>(worker)
   return {
+    api,
     async readFile(file, opts) {
       const buf = await file.arrayBuffer()
       return api.readFile(Comlink.transfer(buf, [buf]), file.name, opts)
