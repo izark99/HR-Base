@@ -8,12 +8,15 @@ import '@fontsource/be-vietnam-pro/800.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import { App } from './App';
+import { I18nProvider } from './i18n/I18nProvider';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root not found');
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <I18nProvider>
+      <App />
+    </I18nProvider>
   </StrictMode>,
 );
