@@ -98,7 +98,7 @@ async function run(ctx: RunContext, input: RunFileInput): Promise<FileRunOk> {
         const t = readTable(step, input.rows)
         if (!t.ok) throw new FileError(t.reason)
         if (t.duplicates.length) {
-          throw new FileError(`Duplicate column names would drop data: ${t.duplicates.join(', ')}. Rename them or use a merge rule in the header step`)
+          throw new FileError(`Duplicate column names would drop data: ${t.duplicates.join(', ')}. Rename them in the source file`)
         }
         table = t
         break
