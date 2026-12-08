@@ -1,0 +1,42 @@
+/* HR-Base tokens. Source: the owner's design system tokens, copied 2026-12-08.
+   This file is the ONLY place raw colors, sizes and fonts may appear. Everything else uses var(--...). */
+:root, [data-theme="light"] {
+  --ux-page:#f4f2ee; --ux-surface:#ffffff; --ux-surface-2:#f5f3ef; --ux-surface-3:#eae7e1;
+  --ux-ink:#16151b; --ux-ink-2:#57535f; --ux-ink-3:#6e6a78;
+  --ux-line:rgba(22,21,27,.09); --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#0b6a84; --ux-accent-2:#4f46e5; --ux-accent-soft:rgba(11,106,132,.12); --ux-accent-ink:#ffffff;
+  --ux-mint:#157a3b; --ux-warn:#a9560f; --ux-danger:#c42744;
+  --ux-shadow:rgba(16,42,52,.14); --ux-shadow-strong:rgba(16,42,52,.3);
+  --chart-1:#0b6a84; --chart-2:#b87a0c; --chart-3:#4f46e5; --chart-4:#be185d; --chart-5:#b8b3aa;
+  --shadow-sm:0 0 0 1px rgba(22,21,27,.09),0 1px 2px rgba(16,42,52,.14),0 20px 40px -26px rgba(16,42,52,.3);
+  --shadow-lg:0 0 0 1px rgba(22,21,27,.09),0 24px 60px -20px rgba(16,42,52,.3);
+}
+[data-theme="dark"] {
+  --ux-page:#07080d; --ux-surface:#13141c; --ux-surface-2:#1a1b25; --ux-surface-3:#252632;
+  --ux-ink:#f4f0e8; --ux-ink-2:rgba(244,240,232,.68); --ux-ink-3:rgba(244,240,232,.55);
+  --ux-line:rgba(255,255,255,.08); --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#67e8f9; --ux-accent-2:#a5b4fc; --ux-accent-soft:rgba(103,232,249,.15); --ux-accent-ink:#0b0c12;
+  --ux-mint:#86efac; --ux-warn:#ffb26b; --ux-danger:#ff7d8c;
+  --ux-shadow:rgba(0,0,0,.45); --ux-shadow-strong:rgba(0,0,0,.72);
+  --chart-1:#67e8f9; --chart-2:#ffc56b; --chart-3:#a5b4fc; --chart-4:#f9a8d4; --chart-5:#5a5b68;
+  --shadow-sm:0 0 0 1px rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.45),0 20px 40px -26px rgba(0,0,0,.72);
+  --shadow-lg:0 0 0 1px rgba(255,255,255,.08),0 24px 60px -20px rgba(0,0,0,.72);
+}
+:root {
+  --font-sans:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --text-kpi:800 32px/40px var(--font-sans);
+  --text-h1:700 28px/38px var(--font-sans);
+  --text-h2:650 20px/30px var(--font-sans);
+  --text-h3:650 16px/24px var(--font-sans);
+  --text-body:400 15px/23px var(--font-sans);
+  --text-label:600 14px/20px var(--font-sans);
+  --text-small:400 13px/19px var(--font-sans);
+  --text-caption:500 12px/16px var(--font-sans);
+  --text-mono:400 13px/20px var(--font-mono);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:22px; --space-6:32px; --space-7:48px;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:22px; --radius-full:999px;
+  --control-sm:32px; --control-md:40px;
+  /* app layout numbers (DESIGN.md) */
+  --sidebar-w:232px; --topbar-h:56px; --row-h:40px; --row-h-dense:32px; --panel-w:360px;
+}

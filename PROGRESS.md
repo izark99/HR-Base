@@ -1,0 +1,97 @@
+# Progress
+
+STATUS: PHASE 0 IN PROGRESS
+
+## Phase 0: Foundation and spike (gate G0)
+
+- [ ] T0.1 Scaffold Vite + React + TS strict, ESLint, Vitest, Playwright; `npm run check` runs typecheck + lint + tests
+- [ ] T0.2 `npm run fixtures`: install openpyxl, run `make_fixtures.py` for A, B, C and `reference_oracle.py` for A, B, C; commit `testcase/data/{A,B,C}` and `testcase/expected/*` (PERF stays git-ignored). If any script fails: BLOCKED
+- [ ] T0.3 Copy `design/design-system/tokens.css` into `src/styles/`, base CSS, font via @fontsource; lint rule or test that rejects raw colors outside tokens.css
+- [ ] T0.4 Port auth from `reference/legacy-auth/` into `functions/` + migration 0001 (users, sessions); port its tests (login, lockout, last-admin rules)
+- [ ] T0.5 Migration 0002: `config_draft`, `config_versions`, `audit_log`; API: get published, get/save draft (optimistic lock 409), publish (prune to 50), list versions, get version, rollback to draft, export/import JSON; tests for every rule in SPEC "Versioning rules"
+- [ ] T0.6 Config bundle TypeScript types + JSON Schemas in `public/schema/*.json` (pipeline, semantic, report, dashboard, i18n) + ajv validation shared by client and Functions
+- [ ] T0.7 i18n layer (vi default, en), label objects `{vi,en}`, money display unit switch (đồng/nghìn/triệu/tỷ) with formatting tests
+- [ ] T0.8 Data worker skeleton (Comlink), SheetJS pinned build reading xlsx/csv off the main thread, with a test that the UI thread stays responsive
+- [ ] T0.9 `/engine/*` Pages Function streaming DuckDB-WASM from R2 with immutable cache headers; local dev fallback serves from `node_modules`
+- [ ] T0.10 DuckDB in the worker with OPFS persistence; test: data survives reload
+- [ ] T0.11 Spike: measure every item of SPEC "Spike" with the PERF dataset; write `docs/SPIKE.md` with numbers and the fallback decision
+- [ ] T0.12 `npm run gate:g0`; open PR "Phase 0: Foundation and spike"
+
+## Phase 1: Pipeline (gate G1)
+
+- [ ] T1.1 Pipeline config model + step registry; unknown step type fails validation
+- [ ] T1.2 `detect` (file-name regex, header aliases) and `period` (file name, title cell) per R18
+- [ ] T1.3 `header` locate by ID alias, multi-row merge "last non-empty wins", merged cells (R6, R8)
+- [ ] T1.4 `columns` + `clean`: typing, dd/mm/yyyy and Excel serial dates (R19), text amounts and parentheses negatives (R7)
+- [ ] T1.5 `lookup` with inline tables and CSV import; `derive` and `filter` with SQL tier 2 in the sandbox
+- [ ] T1.6 `unpivot` wide pay columns except the never-pay-item list, skip zeros (R10); `pii` switch
+- [ ] T1.7 `target` with dedupe key, replace-and-notify (R12), same-hash no-op (R13)
+- [ ] T1.8 Default preset pipeline for the six sample source types (generic names only, no fixture values)
+- [ ] T1.9 Pipeline builder UI: sources list, steps, step settings panel, preview with rejected rows (DESIGN.md screen #pipeline)
+- [ ] T1.10 `npm run gate:g1`: clean CSV export equals `testcase/expected/*/clean`; open PR "Phase 1: Pipeline"
+
+## Phase 2: Semantic layer (gate G2)
+
+- [ ] T2.1 SQL sandbox: single SELECT/WITH via `json_serialize_sql`, blocked functions, external access off, timeout, row cap
+- [ ] T2.2 Datasets (table or tier-3 view), dimensions with bins and sort order
+- [ ] T2.3 Metrics tier 1 form → SQL generator; tier 2 expressions with `{{metric}}` and `[[dim]]` references; cycle detection
+- [ ] T2.4 Time behaviour (flow, stock, rate, average) and time windows: As of, Month/QTD/YTD/12M/Year, compare SPLY/previous/none (R29, R30)
+- [ ] T2.5 Preset metrics: headcount, hires (R3), leavers, turnover (R4, R5), COMP 1–5 (R9, R11), benchmark (R23, R24)
+- [ ] T2.6 Data-quality rules as config (R14–R17, R22, R25)
+- [ ] T2.7 Metric editor UI with Run test and "Copy context for AI"; `docs/AI_GUIDE.md`
+- [ ] T2.8 Publish dry-runs all SQL; error list UI
+- [ ] T2.9 `npm run gate:g2`; open PR "Phase 2: Semantic layer"
+
+## Phase 3: Tool: yearly report (gate G3)
+
+- [ ] T3.1 Yearly report reader: data sheets → tables (R27); refuse files without a valid Meta table
+- [ ] T3.2 Monthly YTD run: previous report + new raw month, month replace with notice (R28), year boundaries (R26)
+- [ ] T3.3 Report writer (ExcelJS, report worker): summary sheets from report config, data sheets, Meta, formats, "Confidential" header
+- [ ] T3.4 Report layout editor UI (screen #report)
+- [ ] T3.5 Monthly update UI (screen #data): previous report, raw drop zone, progress, result, download
+- [ ] T3.6 Test: 12 monthly runs equal one-run build for A; per-year split for B and C
+- [ ] T3.7 `npm run gate:g3`; open PR "Phase 3: Tool yearly report"
+
+## Phase 4: Dashboard (gate G4)
+
+- [ ] T4.1 Report library (screen #reports): load up to 5 yearly reports, replace same year, persist in OPFS, recompute on config change
+- [ ] T4.2 Dashboard renderer: 12-column grid, KPI/Chart/Table/Text cards from config, ECharts with token colours, legend never overlapping, themed dual axes
+- [ ] T4.3 Time controls row and KPI comparisons per DESIGN.md "Dashboard time controls"
+- [ ] T4.4 Global filters (searchable multi-select dropdown, Esc closes, "All" when none selected)
+- [ ] T4.5 Dashboard builder (screen #builder): drag, drop, resize, card property panel, add/remove pages
+- [ ] T4.6 Versions screen: draft badge, publish, diff, rollback (screen #versions); users screen ported
+- [ ] T4.7 Dashboard Excel/CSV export incl. "Time comparison" sheet
+- [ ] T4.8 Default preset dashboards rebuilding the previous app's pages
+- [ ] T4.9 `npm run acceptance` (Playwright, SPEC steps 1–9 for A, B, C); open PR "Phase 4: Dashboard"
+
+## Phase 5: UI/UX polish (gate G5) — starts after the owner sends the past-error list
+
+- [ ] T5.1 Import the owner's list into this file as tasks T5.x
+- [ ] T5.2 `npm run ui:audit` (Playwright): button heights 32/40 only, title y and first block y equal across screens, row heights, no native controls, no horizontal overflow, no clipped text, no wrapped subtitles, ≤1 primary button
+- [ ] T5.3 axe-core pass, keyboard paths for every builder
+- [ ] T5.4 Render every screen to `design/screens/png/` and compare with the reference screens
+- [ ] T5.5 `npm run gate:g5`; open PR "Phase 5: UI/UX polish"
+
+## Needs owner (defaults apply unless changed)
+
+| Item | Default the build uses |
+| --- | --- |
+| Cloudflare account, R2 bucket `hr-base-engine`, D1 `hr-base-db` | Owner creates them before deploy; build and tests run locally with Miniflare/wrangler dev until then |
+| Past UI/UX error list | Required before Phase 5 starts |
+| Hide data sheets in yearly report | No |
+| Protect report sheets with a password | No |
+| Reporting year | Calendar year |
+| Default UI language | Vietnamese |
+| Turnover alert | 20% annualised |
+| Compensation preset | Mercer TRS COMP 1–5 |
+| Audit log retention | 365 days |
+| Browsers | Chrome and Edge only |
+| Yearly reports in dashboard | 5 |
+
+## Blockers
+
+None.
+
+## Log
+
+- 2026-12-08 kit created: spec, test rules R1–R30, fixtures/oracle scripts (not yet run), UI reference screens, design tokens.

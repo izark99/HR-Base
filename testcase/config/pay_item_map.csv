@@ -1,0 +1,21 @@
+source_item,item_code,label_vi,label_en,bucket
+Lương chức danh,BASE_SALARY,Lương chức danh,Base salary,BASE
+Phụ cấp trách nhiệm,ALW_RESP,Phụ cấp trách nhiệm,Responsibility allowance,ALLOW
+Phụ cấp ăn trưa,ALW_MEAL,Phụ cấp ăn trưa,Meal allowance,ALLOW
+Phụ cấp điện thoại,ALW_PHONE,Phụ cấp điện thoại,Phone allowance,ALLOW
+Phụ cấp xăng xe,ALW_FUEL,Phụ cấp xăng xe,Fuel allowance,ALLOW
+Hỗ trợ khác,ALW_OTHER,Hỗ trợ khác,Other support,ALLOW
+Thưởng KPI,VAR_KPI,Thưởng KPI,KPI bonus,VAR
+Lương doanh số,VAR_SALES,Lương doanh số,Sales commission,VAR
+Thưởng doanh số quý,VAR_SALES_Q,Thưởng doanh số quý,Quarterly sales bonus,VAR
+Thưởng cuối năm,VAR_YEAREND,Thưởng cuối năm,Year-end bonus,VAR
+Cổ phiếu thưởng,LTI_SHARE,Cổ phiếu thưởng,Share award,LTI
+BHXH (DN),BEN_SI,BHXH (DN),Social insurance (employer),BEN
+BHYT (DN),BEN_HI,BHYT (DN),Health insurance (employer),BEN
+BHTN (DN),BEN_UI,BHTN (DN),Unemployment insurance (employer),BEN
+KPCĐ (DN),BEN_UNION,KPCĐ (DN),Union fee (employer),BEN
+Quà Tết,BEN_TET,Quà Tết,Lunar New Year gift,BEN
+Sinh nhật,BEN_BDAY,Sinh nhật,Birthday gift,BEN
+Du lịch,BEN_TRAVEL,Du lịch,Company trip,BEN
+Lương làm thêm giờ,OT,Lương làm thêm giờ,Overtime pay,EXCL
+Truy lĩnh,BACKPAY,Truy lĩnh,Back pay,EXCL

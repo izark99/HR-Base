@@ -1,0 +1,18 @@
+# Decisions
+
+One line each: date · decision · reason.
+
+- 2026-12-08 · Two stages: Tool writes one yearly report per year (YTD), Dashboard reads up to 5 · owner's workflow.
+- 2026-12-08 · Tool YTD input = previous yearly report + new raw month; raw files are not kept · no raw archive needed.
+- 2026-12-08 · Yearly report carries Data_HC / Data_Pay (wide, raw pay item names) / Meta · dashboard recomputes all years with current config.
+- 2026-12-08 · Dashboard recomputes old years with the current published config · like-for-like 5-year comparison.
+- 2026-12-08 · Time controls: As of, Month/QTD/YTD/12M/Year, compare same period last year by default · market practice, partial windows never compared.
+- 2026-12-08 · DuckDB-WASM served from R2 through a same-origin Pages Function · wasm exceeds the 25 MiB Pages asset limit; CSP stays self-only.
+- 2026-12-08 · SQL (DuckDB) is the formula language in three tiers · AI assistants write SQL reliably.
+- 2026-12-08 · HR data stays in the browser (OPFS); config on D1 with Draft → Publish, 50 versions · privacy and free tier.
+- 2026-12-08 · Names kept and small groups not hidden by default, both switchable · owner's choice.
+- 2026-12-08 · Scale 5,000 employees x 60 months; desktop only ≥1280 px; Chrome and Edge · owner's answers.
+- 2026-12-08 · Hires counted by hire date in the period (any status); blank reason = Unspecified + warning · robust to old reasons left in later months.
+- 2026-12-08 · Person in both payrolls in a month: both amounts counted + warning; unmapped pay items excluded from COMP + fail check · owner's answers.
+- 2026-12-08 · Owner's design-system tokens (cyan accent, Be Vietnam Pro); Metabase/Looker Studio interaction pattern · owner's choice.
+- 2026-12-08 · ExcelJS for writing, SheetJS official pinned build for reading; never npm `xlsx` 0.18.x · old package unmaintained with published vulnerabilities.

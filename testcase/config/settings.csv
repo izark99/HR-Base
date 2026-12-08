@@ -1,0 +1,4 @@
+setting,value
+months_guaranteed,12
+min_group_size,1
+turnover_alert,0.2

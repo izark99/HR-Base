@@ -1,0 +1,9 @@
+dept,position_code,grade,job_code,job_title,market_p50_comp1
+*,P01,*,JOB.SAL.01,Sales Representative,150000000
+*,P02,*,JOB.SAL.02,Sales Team Lead,280000000
+*,P11,*,JOB.PRD.01,Production Operator,
+*,P12,*,JOB.PRD.02,Production Team Lead,190000000
+IT,P21,*,JOB.IT.01,IT Specialist,230000000
+*,P21,*,JOB.SPC.01,Office Specialist,170000000
+*,P22,G6,JOB.MGR.06,Department Head G6,560000000
+*,P22,*,JOB.MGR.00,Department Head,400000000

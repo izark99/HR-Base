@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>HR-Base UI demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Demo only: the app bundles Be Vietnam Pro with @fontsource and loads nothing external. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;650;700;800&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<style>
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+html{scrollbar-gutter:stable} /* content must not jump sideways when a long page adds a scrollbar */
+body{background:var(--ux-page);color:var(--ux-ink);font:var(--text-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.h1{font:var(--text-h1);letter-spacing:-.01em}.h2{font:var(--text-h2)}.h3{font:var(--text-h3)}
+.small{font:var(--text-small)}.caption{font:var(--text-caption);letter-spacing:.01em}.mono{font:var(--text-mono)}
+.muted{color:var(--ux-ink-3)}.ink2{color:var(--ux-ink-2)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh}
+.side{background:var(--ux-surface);box-shadow:var(--shadow-sm);padding:var(--space-5) var(--space-3);display:flex;flex-direction:column;gap:var(--space-1);position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-3) var(--space-5);font:var(--text-h3)}
+.brand i{width:32px;height:32px;border-radius:var(--radius-sm);background:var(--ux-accent);color:var(--ux-accent-ink);display:grid;place-items:center;font:var(--text-label);font-style:normal}
+.nav-group{font:var(--text-caption);color:var(--ux-ink-3);padding:var(--space-4) var(--space-3) var(--space-1);text-transform:uppercase;letter-spacing:.06em}
+.nav a{display:flex;align-items:center;gap:var(--space-3);height:var(--control-md);padding:0 var(--space-3);border-radius:var(--radius-md);color:var(--ux-ink-2);text-decoration:none;font:var(--text-label)}
+.nav a:hover{background:var(--ux-surface-2)}
+.nav a.on{background:var(--ux-accent-soft);color:var(--ux-ink)}
+.nav svg{width:18px;height:18px;flex:none}
+.side .foot{margin-top:auto;padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{height:var(--topbar-h);display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3);padding:0 var(--space-6);border-bottom:1px solid var(--ux-line)}
+.page{padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-5);min-width:0}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);min-height:62px}
+.page-head .sub{margin-top:var(--space-1)}
+.row{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap}
+.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-5)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+/* ---------- card ---------- */
+.card{background:var(--ux-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:var(--space-5);min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
+.card>.btn{align-self:flex-start} /* a button never stretches to the card width */
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);min-height:var(--control-sm)}
+.card-head .t{min-width:0}
+.card-head .t p{margin-top:2px}
+/* ---------- buttons: exactly two sizes ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:var(--control-md);padding:0 18px;border-radius:var(--radius-full);border:1px solid var(--ux-line-2);background:var(--ux-surface);color:var(--ux-ink);font:var(--text-label);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ux-surface-2)}
+.btn.sm{height:var(--control-sm);padding:0 var(--space-3);font:var(--text-small);font-weight:600}
+.btn.primary{background:var(--ux-accent);border-color:transparent;color:var(--ux-accent-ink)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ux-ink-2)}
+.btn.ghost:hover{background:var(--ux-surface-2)}
+.btn.danger{color:var(--ux-danger)}
+.btn.danger.primary{background:var(--ux-danger);color:var(--ux-accent-ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn svg{width:16px;height:16px}
+/* ---------- fields (no native select/date/checkbox/search) ---------- */
+.field{display:flex;flex-direction:column;gap:var(--space-1);min-width:0;position:relative}
+.field>.lbl{font:var(--text-caption);color:var(--ux-ink-3)}
+.control{display:flex;align-items:center;gap:var(--space-2);height:var(--control-md);min-width:180px;padding:0 var(--space-3);border-radius:var(--radius-md);border:1px solid var(--ux-line-2);background:var(--ux-surface-2);font:var(--text-small);color:var(--ux-ink);cursor:pointer;text-align:left;width:100%}
+.control.sm{height:var(--control-sm)}
+.control .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.control .chev{width:16px;height:16px;color:var(--ux-ink-3);flex:none}
+.control.open{border-color:var(--ux-accent);box-shadow:0 0 0 3px var(--ux-accent-soft)}
+.control.err{border-color:var(--ux-danger)}
+.textin{cursor:text}
+.textin span.ph{color:var(--ux-ink-3)}
+.pop{position:absolute;top:calc(100% + var(--space-1));left:0;z-index:20;min-width:100%;width:max-content;max-width:340px;background:var(--ux-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);padding:var(--space-2);display:flex;flex-direction:column;gap:2px}
+.pop .opt{display:flex;align-items:center;gap:var(--space-2);height:var(--control-sm);padding:0 var(--space-2);border-radius:var(--radius-sm);font:var(--text-small);cursor:pointer}
+.pop .opt:hover,.pop .opt.on{background:var(--ux-accent-soft)}
+.pop .acts{display:flex;justify-content:space-between;padding:var(--space-1) var(--space-2);font:var(--text-caption);color:var(--ux-accent)}
+.pop .sep{height:1px;background:var(--ux-line);margin:var(--space-1) 0}
+.cb{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--ux-line-2);background:var(--ux-surface);display:inline-grid;place-items:center;flex:none}
+.cb.on{background:var(--ux-accent);border-color:var(--ux-accent)}
+.cb.on::after{content:"";width:9px;height:5px;border:2px solid var(--ux-accent-ink);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.check{display:inline-flex;align-items:center;gap:var(--space-2);font:var(--text-small);cursor:pointer}
+.cal{padding:var(--space-3);gap:var(--space-2)}
+.cal .yr{display:flex;align-items:center;justify-content:space-between;font:var(--text-label)}
+.cal .months{display:grid;grid-template-columns:repeat(4,64px);gap:var(--space-1)}
+.cal .m{height:var(--control-sm);border-radius:var(--radius-sm);display:grid;place-items:center;font:var(--text-small);cursor:pointer}
+.cal .m.in{background:var(--ux-accent-soft)}
+.cal .m.edge{background:var(--ux-accent);color:var(--ux-accent-ink);font-weight:600}
+.cal .m.dis{color:var(--ux-ink-3);opacity:.5}
+/* ---------- segmented tabs ---------- */
+.seg{display:inline-flex;background:var(--ux-surface-2);border-radius:var(--radius-full);padding:3px;gap:2px}
+.seg button{height:26px;padding:0 var(--space-3);border:0;border-radius:var(--radius-full);background:transparent;font:var(--text-small);font-weight:600;color:var(--ux-ink-2);cursor:pointer}
+.field>.seg button{height:34px} /* in a filter row the segmented control matches the 40 px fields */
+.seg button.on{background:var(--ux-surface);color:var(--ux-ink);box-shadow:var(--shadow-sm)}
+/* ---------- table ---------- */
+.tbl-wrap{overflow:auto;border-radius:var(--radius-md);border:1px solid var(--ux-line)}
+table{width:100%;border-collapse:collapse;font:var(--text-small)}
+th{height:var(--row-h);text-align:left;padding:0 var(--space-3);background:var(--ux-surface-2);color:var(--ux-ink-3);font:var(--text-caption);font-weight:600;white-space:nowrap;position:sticky;top:0}
+td{height:var(--row-h);padding:0 var(--space-3);border-top:1px solid var(--ux-line);white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.dense td,.dense th{height:var(--row-h-dense)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.sel td{background:var(--ux-accent-soft)}
+.bone{display:block;height:12px;border-radius:var(--radius-sm);background:var(--ux-surface-3);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+/* ---------- badges, banners, kpi ---------- */
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);height:22px;padding:0 10px;border-radius:var(--radius-full);font:var(--text-caption);font-weight:600}
+.badge.pass{background:color-mix(in srgb,var(--ux-mint) 16%,transparent);color:var(--ux-mint)}
+.badge.warn{background:color-mix(in srgb,var(--ux-warn) 16%,transparent);color:var(--ux-warn)}
+.badge.fail{background:color-mix(in srgb,var(--ux-danger) 16%,transparent);color:var(--ux-danger)}
+.badge.info{background:var(--ux-surface-3);color:var(--ux-ink-2)}
+.badge.accent{background:var(--ux-accent-soft);color:var(--ux-ink)}
+.banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);font:var(--text-small);background:color-mix(in srgb,var(--ux-warn) 12%,var(--ux-surface));border:1px solid color-mix(in srgb,var(--ux-warn) 30%,transparent)}
+.banner.ok{background:color-mix(in srgb,var(--ux-mint) 10%,var(--ux-surface));border-color:color-mix(in srgb,var(--ux-mint) 30%,transparent)}
+.banner.err{background:color-mix(in srgb,var(--ux-danger) 10%,var(--ux-surface));border-color:color-mix(in srgb,var(--ux-danger) 30%,transparent)}
+.banner b{font-weight:600}
+.banner .grow{flex:1}
+.kpi{background:var(--ux-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:var(--space-4) var(--space-5);display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .val{font:var(--text-kpi);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .delta{font:var(--text-caption)}
+.kpi .delta.up{color:var(--ux-mint)}.kpi .delta.down{color:var(--ux-danger)}
+/* ---------- misc ---------- */
+.drop{border:2px dashed var(--ux-line-2);border-radius:var(--radius-lg);padding:var(--space-6);display:flex;flex-direction:column;align-items:center;gap:var(--space-2);text-align:center;background:var(--ux-surface)}
+.drop.over{border-color:var(--ux-accent);background:var(--ux-accent-soft)}
+.progress{height:6px;border-radius:var(--radius-full);background:var(--ux-surface-3);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--ux-accent);border-radius:inherit}
+.list{display:flex;flex-direction:column;gap:2px}
+.list .it{display:flex;align-items:center;gap:var(--space-3);min-height:var(--control-md);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);cursor:pointer}
+.list .it:hover{background:var(--ux-surface-2)}
+.list .it.on{background:var(--ux-accent-soft)}
+.list .it .grow{flex:1;min-width:0}
+.step{display:flex;align-items:center;gap:var(--space-3);min-height:52px;padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);border:1px solid var(--ux-line)}
+.step.on{border-color:var(--ux-accent);box-shadow:0 0 0 3px var(--ux-accent-soft)}
+.step .n{width:24px;height:24px;border-radius:var(--radius-full);background:var(--ux-surface-3);display:grid;place-items:center;font:var(--text-caption);font-weight:700;flex:none}
+.step .grow{flex:1;min-width:0}
+.code{background:var(--ux-surface-2);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font:var(--text-mono);white-space:pre-wrap;border:1px solid var(--ux-line);min-height:88px}
+.splitL{display:grid;grid-template-columns:260px minmax(0,1fr);gap:var(--space-5);align-items:start}
+.splitL>*{grid-column:auto}
+.code .k{color:var(--ux-accent-2);font-weight:600}.code .f{color:var(--ux-accent)}.code .s{color:var(--ux-warn)}
+.split{display:grid;grid-template-columns:260px minmax(0,1fr) var(--panel-w);gap:var(--space-5);align-items:start}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) var(--panel-w);gap:var(--space-5);align-items:start}
+.split>*,.split2>*{grid-column:auto}
+.builder-card{position:relative;outline:1px dashed transparent}
+.builder-card.sel{outline:2px solid var(--ux-accent);outline-offset:2px}
+.handle{position:absolute;right:10px;bottom:10px;width:12px;height:12px;border-right:2px solid var(--ux-ink-3);border-bottom:2px solid var(--ux-ink-3);border-radius:0 0 3px 0}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);text-align:center;padding:var(--space-7) var(--space-5);border:1px dashed var(--ux-line-2);border-radius:var(--radius-lg);color:var(--ux-ink-2)}
+.dialog-back{position:relative;background:color-mix(in srgb,var(--ux-ink) 28%,transparent);border-radius:var(--radius-lg);padding:var(--space-6);display:grid;place-items:center;min-height:300px}
+.dialog{width:440px;max-width:100%;background:var(--ux-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-4)}
+.toast{display:flex;align-items:center;gap:var(--space-3);background:var(--ux-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);padding:var(--space-3) var(--space-4);font:var(--text-small);max-width:460px}
+.diff-add{color:var(--ux-mint);font-weight:600}.diff-del{color:var(--ux-danger);font-weight:600}.diff-mod{color:var(--ux-warn);font-weight:600}
+.legend{display:flex;gap:var(--space-4);flex-wrap:wrap;font:var(--text-caption);color:var(--ux-ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{font:var(--text-caption);fill:var(--ux-ink-3)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* One generator, shared component functions. Every screen is built only from these helpers. */
+const ICON = {
+  data:'<path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  dash:'<path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/>',
+  report:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',
+  pipe:'<path d="M4 6h6v4H4zM14 14h6v4h-6zM10 8h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2"/>',
+  metric:'<path d="M5 19V9M10 19V5M15 19v-7M20 19v-4"/>',
+  layout:'<path d="M3 4h18v16H3zM3 10h18M10 10v10"/>',
+  version:'<path d="M12 7v5l3 2M4 12a8 8 0 1 0 2.3-5.7L4 8.5M4 4v4.5h4.5"/>',
+  users:'<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3"/>',
+  quality:'<path d="M9 12l2 2 4-4M12 3l8 3v6c0 4.4-3.4 8.3-8 9-4.6-.7-8-4.6-8-9V6z"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>', search:'<path d="m21 21-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/>',
+  cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>', up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', play:'<path d="M7 4v16l13-8z"/>', dl:'<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>',
+  drag:'<path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01"/>', left:'<path d="m15 6-6 6 6 6"/>', right:'<path d="m9 6 6 6-6 6"/>',
+};
+const ic = (n, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---- components ----
+const btn = (label, o = {}) => `<button class="btn ${o.variant || ''} ${o.size === 'sm' ? 'sm' : ''} ${o.danger ? 'danger' : ''}" ${o.disabled ? 'disabled' : ''} data-c="button" data-size="${o.size || 'md'}">${o.icon ? ic(o.icon, 16) : ''}${esc(label)}</button>`;
+const card = (title, sub, body, o = {}) => `<section class="card ${o.cls || ''} s${o.span || 12}">${title || o.action ? `<div class="card-head"><div class="t"><h2 class="h3">${esc(title || '')}</h2>${sub ? `<p class="small muted">${esc(sub)}</p>` : ''}</div>${o.action || ''}</div>` : ''}${body}</section>`;
+const pageHead = (title, sub, actions = '') => `<div class="page-head" data-c="page-head"><div><h1 class="h1">${esc(title)}</h1>${sub ? `<p class="sub small muted">${esc(sub)}</p>` : ''}</div><div class="row">${actions}</div></div>`;
+const dropdown = (label, value, o = {}) => `<div class="field" data-c="dropdown">${label ? `<span class="lbl">${esc(label)}</span>` : ''}<button class="control ${o.size === 'sm' ? 'sm' : ''} ${o.open ? 'open' : ''}" aria-haspopup="listbox" aria-expanded="${!!o.open}" style="${o.w ? `width:${o.w}px;min-width:0` : ''}"><span class="v">${esc(value)}</span>${ic('chev', 16).replace('<svg', '<svg class="chev"')}</button>${o.open ? `<div class="pop" role="listbox">${o.search ? search('Search…', {size: 'sm'}) + '<div class="sep"></div>' : ''}${o.multi ? '<div class="acts"><span>Select all</span><span>Clear</span></div>' : ''}${(o.options || []).map(x => `<div class="opt ${x.on ? 'on' : ''}" role="option">${o.multi ? checkbox('', x.on, true) : ''}${esc(x.label)}</div>`).join('')}</div>` : ''}</div>`;
+const checkbox = (label, on, bare) => bare ? `<span class="cb ${on ? 'on' : ''}" role="checkbox" aria-checked="${!!on}"></span>` : `<label class="check" data-c="checkbox"><span class="cb ${on ? 'on' : ''}" role="checkbox" aria-checked="${!!on}"></span>${esc(label)}</label>`;
+const search = (ph, o = {}) => `<div class="control textin ${o.size === 'sm' ? 'sm' : ''}" role="searchbox" data-c="search" style="${o.w ? `width:${o.w}px` : ''}">${ic('search', 16)}<span class="v ph">${esc(ph)}</span></div>`;
+const textField = (label, value, o = {}) => `<div class="field">${label ? `<span class="lbl">${esc(label)}</span>` : ''}<div class="control textin ${o.err ? 'err' : ''}" style="${o.w ? `width:${o.w}px` : ''}"><span class="v ${value ? '' : 'ph'}">${esc(value || o.ph || '')}</span></div>${o.err ? `<span class="caption" style="color:var(--ux-danger)">${esc(o.err)}</span>` : ''}</div>`;
+const monthRange = (label, from, to, o = {}) => {
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const cal = o.open ? `<div class="pop cal" role="dialog" aria-label="Choose months"><div class="yr">${btn('', {variant: 'ghost', size: 'sm', icon: 'left'})}<span>2025</span>${btn('', {variant: 'ghost', size: 'sm', icon: 'right'})}</div><div class="months">${months.map((m, i) => `<span class="m ${i === 0 || i === 11 ? 'edge' : 'in'}">${m}</span>`).join('')}</div><div class="row" style="justify-content:space-between"><span class="caption muted">12 months selected</span>${btn('Apply', {size: 'sm', variant: 'primary'})}</div></div>` : '';
+  return `<div class="field" data-c="datepicker"><span class="lbl">${esc(label)}</span><button class="control ${o.open ? 'open' : ''}" aria-expanded="${!!o.open}">${ic('cal', 16)}<span class="v">${esc(from)} – ${esc(to)}</span>${ic('chev', 16).replace('<svg', '<svg class="chev"')}</button>${cal}</div>`;
+};
+const seg = (opts, on) => `<div class="seg" role="tablist">${opts.map(x => `<button role="tab" class="${x === on ? 'on' : ''}" aria-selected="${x === on}">${esc(x)}</button>`).join('')}</div>`;
+const badge = (tone, t) => `<span class="badge ${tone}">${esc(t)}</span>`;
+const banner = (tone, html, action = '') => `<div class="banner ${tone}" role="${tone === 'err' ? 'alert' : 'status'}"><div class="grow">${html}</div>${action}</div>`;
+// tone is explicit: a falling turnover is good news, so the sign alone never picks the colour
+const kpi = (label, val, sub, delta, tone, span = 3) => `<div class="kpi s${span}" data-c="kpi"><span class="small muted">${esc(label)}</span><span class="val">${esc(val)}</span><span class="delta ${tone === 'good' ? 'up' : tone === 'bad' ? 'down' : 'muted'}">${esc(delta || sub || '')}</span></div>`;
+const table = (cols, rows, o = {}) => {
+  const head = `<tr>${cols.map(c => `<th class="${c.r ? 'r' : ''}">${esc(c.h)}</th>`).join('')}</tr>`;
+  const body = o.skeleton
+    ? Array.from({length: o.skeleton}, () => `<tr>${cols.map(c => `<td class="${c.r ? 'r' : ''}"><span class="bone" style="width:${c.r ? 64 : 120}px;${c.r ? 'margin-left:auto' : ''}"></span></td>`).join('')}</tr>`).join('')
+    : rows.map((r, i) => `<tr class="${o.sel === i ? 'sel' : ''}">${r.map((v, j) => `<td class="${cols[j].r ? 'r' : ''}">${v}</td>`).join('')}</tr>`).join('');
+  return `<div class="tbl-wrap ${o.dense ? 'dense' : ''}" style="${o.max ? `max-height:${o.max}px` : ''}" data-c="table"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+};
+const legend = items => `<div class="legend">${items.map(([c, t]) => `<span><i style="background:var(${c})"></i>${esc(t)}</span>`).join('')}</div>`;
+// simple SVG charts (demo only; the app uses ECharts with the same tokens)
+// W = the card's real content width, so axis text renders at 12px instead of being scaled up or down.
+const MONTHS3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const niceMax = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); return [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= v); };
+const barChart = (labels, series, o = {}) => {
+  const W = o.w || 640, H = o.h || 220, L = 44, B = 24, T = 8;
+  const peak = o.stacked ? Math.max(...labels.map((_, i) => series.reduce((a, s) => a + s.data[i], 0))) : Math.max(...series.flatMap(s => s.data));
+  const max = niceMax(o.max || peak * 1.05);
+  const stacked = o.stacked; const n = labels.length; const bw = (W - L) / n;
+  const y = v => T + (H - T - B) * (1 - v / max);
+  let bars = '';
+  labels.forEach((lab, i) => {
+    let acc = 0;
+    series.forEach((s, k) => {
+      const v = s.data[i]; const x = L + i * bw + (stacked ? bw * .2 : bw * .15 + k * (bw * .7 / series.length));
+      const w = stacked ? bw * .6 : bw * .7 / series.length - 2;
+      const y0 = stacked ? y(acc + v) : y(v); const h = stacked ? y(acc) - y(acc + v) : y(0) - y(v);
+      bars += `<rect x="${x.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" rx="3" style="fill:var(${s.c})"/>`;
+      acc += v;
+    });
+    bars += `<text x="${(L + i * bw + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${lab}</text>`;
+  });
+  const ticks = [0, .5, 1].map(t => `<line x1="${L}" x2="${W}" y1="${y(max * t)}" y2="${y(max * t)}" style="stroke:var(--ux-line)"/><text x="${L - 8}" y="${y(max * t) + 4}" text-anchor="end">${o.fmt ? o.fmt(max * t) : +(max * t).toFixed(1)}</text>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'Chart')}">${ticks}${bars}</svg>`;
+};
+const lineChart = (labels, data, o = {}) => {
+  const W = 640, H = o.h || 180, L = 44, B = 24, T = 10, max = Math.max(...data) * 1.25, n = labels.length;
+  const x = i => L + (W - L - 12) * i / (n - 1), y = v => T + (H - T - B) * (1 - v / max);
+  const d = data.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'Chart')}">${[0, .5, 1].map(t => `<line x1="${L}" x2="${W}" y1="${y(max * t / 1.25)}" y2="${y(max * t / 1.25)}" style="stroke:var(--ux-line)"/><text x="${L - 8}" y="${y(max * t / 1.25) + 4}" text-anchor="end">${o.fmt ? o.fmt(max * t / 1.25) : (max * t / 1.25).toFixed(1)}</text>`).join('')}<path d="${d}" fill="none" style="stroke:var(${o.c || '--chart-1'})" stroke-width="2.5"/>${data.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" style="fill:var(--ux-surface);stroke:var(${o.c || '--chart-1'})" stroke-width="2"/>`).join('')}${labels.map((l, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${l}</text>`).join('')}</svg>`;
+};
+const skeletonCard = (span, h) => `<section class="card s${span}" aria-busy="true"><div class="card-head"><div class="t"><span class="bone" style="width:180px;height:16px"></span></div></div><span class="bone" style="height:${h}px;border-radius:var(--radius-md)"></span></section>`;
+
+// ---- shell ----
+const NAV = [
+  ['Tool', [['data', 'data', 'Monthly update'], ['quality', 'quality', 'Data quality']]],
+  ['Dashboard', [['reports', 'report', 'Yearly reports'], ['dashboard', 'dash', 'Dashboards']]],
+  ['Configure (admin)', [['pipeline', 'pipe', 'Pipeline'], ['metrics', 'metric', 'Metrics'], ['report', 'report', 'Report layout'], ['builder', 'layout', 'Dashboard builder'], ['versions', 'version', 'Versions'], ['users', 'users', 'Users']]],
+  ['Design', [['components', 'layout', 'Components and states']]],
+];
+const shell = (id, body, draft) => `<div class="app"><aside class="side"><div class="brand"><i>HR</i>HR-Base</div>${NAV.map(([g, items]) => `<div class="nav-group">${g}</div><nav class="nav">${items.map(([k, icn, t]) => `<a href="#${k}" class="${k === id ? 'on' : ''}">${ic(icn)}${t}</a>`).join('')}</nav>`).join('')}<div class="foot"><span class="small muted">Signed in as admin</span>${btn('Sign out', {size: 'sm'})}</div></aside><main class="main"><div class="topbar">${draft ? badge('warn', 'Editing draft · based on v12') : badge('info', 'Published v12')}${seg(['VI', 'EN'], 'EN')}${dropdown('', 'Unit: million', {size: 'sm', w: 150})}${btn('Dark mode', {size: 'sm', variant: 'ghost'})}</div><div class="page" id="page-${id}">${body}</div></main></div>`;
+
+// ---- screens ----
+const S = {};
+S.data = () => shell('data', `
+  ${pageHead('Monthly update', 'Add one month to this year’s report', btn('Start over', {danger: true}) + btn('Download report_2025.xlsx', {variant: 'primary', icon: 'dl'}))}
+  ${banner('ok', '<b>December 2025 added.</b> report_2025.xlsx now covers Jan–Dec 2025.', btn('Dismiss', {size: 'sm', variant: 'ghost'}))}
+  <div class="grid12">
+  ${card('1 · This year’s report', 'From last month · skip in January', `<div class="list"><div class="it on"><span class="grow small" style="font-weight:600">report_2025.xlsx</span><span class="caption muted">Jan–Nov 2025</span></div></div>${btn('Replace file', {size: 'sm'})}`, {span: 4})}
+  ${card('2 · New month’s raw files', 'December 2025 · 6 of 6 sources', `<div class="drop"><strong class="small">Drop raw files or click to browse</strong><span class="caption muted">.xlsx, .xlsm, .csv · up to 50 files, 30 MB each</span></div>`, {span: 8})}
+  ${card('Reading files', '', `<div class="list">${[['NHANSU_202512.xlsx', 100, 'Done · 63 rows'], ['LUONG_VP_202512.xlsx', 100, 'Done · 41 rows'], ['BAOHIEM_202512.xlsx', 64, 'Reading…']].map(([f, p, s]) => `<div class="it"><span class="small" style="width:220px;flex:none">${f}</span><div class="grow"><div class="progress"><i style="width:${p}%"></i></div></div><span class="caption muted" style="width:120px;flex:none;text-align:right">${s}</span></div>`).join('')}</div>`, {span: 12})}
+  ${card('3 · Result', 'report_2025.xlsx after this run', table([{h: 'Source'}, {h: 'Months'}, {h: 'Rows this month', r: 1}, {h: 'File'}, {h: 'Status'}], [
+    ['Headcount', 'Jan–Dec 2025', '63', 'NHANSU_202512.xlsx', badge('pass', 'OK')],
+    ['Office payroll', 'Jan–Dec 2025', '41', 'LUONG_VP_202512.xlsx', badge('pass', 'OK')],
+    ['Sales payroll', 'Jan–Dec 2025', '24', 'LUONG_KD_202512.xlsx', badge('pass', 'OK')],
+    ['Other income', 'Jan–Dec 2025', '87', 'THUNHAPKHAC_202512.csv', badge('fail', '1 unmapped item')],
+    ['Insurance', 'Jan–Dec 2025', '62', 'BAOHIEM_202512.xlsx', badge('pass', 'OK')],
+    ['Grade', 'Jan–Dec 2025', '62', 'BACLUONG_202512.xlsx', badge('pass', 'OK')],
+  ]), {span: 12})}
+  </div>`);
+
+S.reports = () => shell('reports', `
+  ${pageHead('Yearly reports', '5 of 5 years loaded · stored on this computer', btn('Remove all', {danger: true}) + btn('Add yearly report', {variant: 'primary', icon: 'up'}))}
+  ${banner('ok', '<b>2025 replaced</b> by a newer report_2025.xlsx (Jan–Dec).', btn('Dismiss', {size: 'sm', variant: 'ghost'}))}
+  ${card('', '', table([{h: 'Year'}, {h: 'Months'}, {h: 'Employees', r: 1}, {h: 'File'}, {h: 'Built with'}, {h: 'Status'}, {h: '', r: 1}], [
+    ['2025', 'Jan–Dec', '63', 'report_2025.xlsx', 'v12', badge('accent', 'Replaced'), btn('Remove', {size: 'sm', variant: 'ghost'})],
+    ['2024', 'Jan–Dec', '58', 'report_2024.xlsx', 'v9', badge('pass', 'OK'), btn('Remove', {size: 'sm', variant: 'ghost'})],
+    ['2023', 'Jan–Dec', '55', 'report_2023.xlsx', 'v5', badge('pass', 'OK'), btn('Remove', {size: 'sm', variant: 'ghost'})],
+    ['2022', 'Jan–Dec', '51', 'report_2022.xlsx', 'v3', badge('warn', '2 unmapped items'), btn('Remove', {size: 'sm', variant: 'ghost'})],
+    ['2021', 'Jan–Dec', '49', 'report_2021.xlsx', 'v1', badge('pass', 'OK'), btn('Remove', {size: 'sm', variant: 'ghost'})],
+  ]), {span: 12})}
+  <p class="small muted">All years are recalculated with the published setup v12, so the 5 years compare like for like.</p>`);
+
+S.dashboard = () => shell('dashboard', `
+  ${pageHead('Overview', 'Jan–Sep 2025 vs Jan–Sep 2024', btn('Export CSV') + btn('Export to Excel', {variant: 'primary', icon: 'dl'}))}
+  <div class="row" style="gap:var(--space-3);align-items:flex-end">${dropdown('As of', 'Sep 2025', {w: 140})}<div class="field"><span class="lbl">View</span>${seg(['Month', 'QTD', 'YTD', '12M', 'Year'], 'YTD')}</div>${dropdown('Compare to', 'Same period last year', {w: 210})}${dropdown('Sector', 'All sectors', {w: 150})}${btn('Reset', {variant: 'ghost'})}</div>
+  <div class="grid12">
+    ${kpi('Headcount', '61', '', '+3 vs Sep 2024', 'good')}${kpi('Hires', '4', '', '−2 vs Jan–Sep 2024')}${kpi('Annualised turnover', '6.6%', '', '0.8 pt below 2024', 'good')}${kpi('Avg COMP 3 per head', '24.8 M', '', '+6.1% vs 2024')}
+    ${card('Year to date, 5 years', 'Jan–Sep of each year · annualised turnover', legend([['--chart-1', 'Turnover']]) + barChart(['2021', '2022', '2023', '2024', '2025'], [{c: '--chart-1', data: [9.8, 8.4, 7.9, 7.4, 6.6]}], {w: 940, h: 180, aria: 'Annualised turnover, Jan to Sep of each year', fmt: v => v.toFixed(0) + '%'}), {span: 12})}
+    ${card('Headcount by month', 'Active at month end · 2025', legend([['--chart-1', 'Headcount']]) + barChart(MONTHS3.slice(0, 9), [{c: '--chart-1', data: [58,58,59,59,60,60,60,61,61]}], {w: 560, aria: 'Headcount by month'}), {span: 8, action: btn('Edit', {size: 'sm', variant: 'ghost'})})}
+    ${card('Leavers by reason', 'Jan–Sep 2025', legend([['--chart-1', 'Voluntary'], ['--chart-2', 'Fail probation'], ['--chart-5', 'Other']]) + barChart(['Q1','Q2','Q3'], [{c: '--chart-1', data: [0,1,1]}, {c: '--chart-2', data: [1,0,0]}, {c: '--chart-5', data: [0,0,0]}], {stacked: true, w: 260, aria: 'Leavers by reason per quarter'}), {span: 4})}
+    ${card('Pay cost by Mercer bucket', 'Million VND per month · 2025', legend([['--chart-1', 'Base'], ['--chart-2', 'Allowances'], ['--chart-3', 'Variable'], ['--chart-4', 'Benefits']]) + barChart(MONTHS3.slice(0, 9), [{c: '--chart-1', data: [960,955,962,958,960,961,963,965,966]}, {c: '--chart-2', data: [110,110,112,111,110,111,112,113,113]}, {c: '--chart-3', data: [180,175,260,178,181,270,185,184,275]}, {c: '--chart-4', data: [320,200,201,199,200,202,330,203,204]}], {stacked: true, w: 940, aria: 'Pay cost by bucket', fmt: v => (v / 1000).toFixed(1) + 'B'}), {span: 12})}
+  </div>`);
+
+S.report = () => shell('report', `
+  ${pageHead('Report layout', 'Summary sheets of the yearly report', btn('Preview') + btn('Save to draft', {variant: 'primary'}), true)}
+  <div class="row" style="gap:var(--space-3);align-items:flex-end">${dropdown('Report language', 'English', {w: 200})}${dropdown('Money unit', 'VND', {w: 200})}</div>
+  <div class="splitL">
+    ${card('Sheets', '', `<div class="list">${[['README', 'Notes and period'], ['Overview', '7 KPIs'], ['Headcount', '4 tables'], ['Movement', '1 table'], ['Compensation', '2 tables'], ['Benchmark', '1 table'], ['Data quality', '1 table'], ['Data_HC · Data_Pay · Meta', 'Fixed, read by the dashboard']].map(([n, s], i) => `<div class="it ${i === 4 ? 'on' : ''}"><span class="caption muted" style="width:20px">${i + 1}</span><div class="grow"><div class="small" style="font-weight:600">${n}</div><div class="caption muted">${s}</div></div></div>`).join('')}</div>`, {span: 12})}
+    ${card('Compensation', 'Preview · first 6 rows · million VND', table([{h: 'Period'}, {h: 'Paid', r: 1}, {h: 'Base', r: 1}, {h: 'Allowances', r: 1}, {h: 'COMP 3 / head', r: 1}, {h: 'COMP 5 / head', r: 1}], [
+      ['2025-01', '62', '958.0', '110.2', '20.4', '25.6'], ['2025-02', '62', '955.0', '110.2', '20.0', '23.1'],
+      ['2025-03', '61', '962.0', '112.1', '21.3', '24.4'], ['2025-04', '60', '958.0', '111.1', '20.0', '23.1'],
+      ['2025-05', '61', '960.0', '111.0', '20.0', '23.1'], ['2025-06', '62', '961.0', '111.2', '21.6', '24.7']]), {span: 12})}
+  </div>`);
+
+S.quality = () => shell('quality', `
+  ${pageHead('Data quality', '8 checks on the loaded data',badge('pass', '1 passed') + badge('warn', '5 warnings') + badge('fail', '1 failed') + badge('info', '1 info'))}
+  ${card('', '', table([{h: 'Status'}, {h: 'Check'}, {h: 'Count', r: 1}, {h: 'What to do'}], [
+    [badge('fail', 'Fail'), 'All pay items mapped to a bucket', '1', 'Map "Khoản chưa phân loại" in Metrics › Pay items'],
+    [badge('warn', 'Warn'), 'Pay without a headcount record', '1', 'NV0900 in 2025-02 · check the HC file'],
+    [badge('warn', 'Warn'), 'Person in both office and sales payroll', '1', 'NV0010 in 2025-06 · both amounts are counted'],
+    [badge('warn', 'Warn'), 'Leavers without a reason or date', '1', 'NV0008 in 2025-10'],
+    [badge('warn', 'Warn'), 'Hires without a recruit reason', '1', 'NV0006 in 2025-08'],
+    [badge('warn', 'Warn'), 'Active age outside 16–70', '7', 'NV0016 from 2025-06'],
+    [badge('info', 'Info'), 'Negative amounts', '1', 'NV0011 back pay in 2025-05'],
+    [badge('pass', 'Pass'), 'No missing headcount months', '0', ''],
+  ]), {span: 12})}`);
+
+S.pipeline = () => shell('pipeline', `
+  ${pageHead('Pipeline', 'How each raw file becomes a clean table',btn('Add source', {icon: 'plus'}) + btn('Run on my data', {variant: 'primary', icon: 'play'}), true)}
+  <div class="split">
+    ${card('Sources', '6 sources', search('Search sources', {size: 'sm'}) + `<div class="list">${[['Headcount', 'NHANSU_*', 'pass'], ['Office payroll', 'LUONG_VP_*', 'pass'], ['Sales payroll', 'LUONG_KD_*', 'pass'], ['Other income', 'THUNHAPKHAC_*', 'fail'], ['Insurance', 'BAOHIEM_*', 'pass'], ['Grade', 'BACLUONG_*', 'pass']].map(([n, p, t], i) => `<div class="it ${i === 1 ? 'on' : ''}"><div class="grow"><div class="small" style="font-weight:600">${n}</div><div class="caption muted mono">${p}</div></div>${badge(t, t === 'pass' ? 'OK' : '1 issue')}</div>`).join('')}</div>`)}
+    ${card('Office payroll · steps', 'Run top to bottom', `<div class="list" style="gap:var(--space-2)">${[['Detect', 'LUONG_VP_* with column Mã NV'], ['Header', '2 rows, last non-empty wins'], ['Columns', 'Drop STT, name, total'], ['Clean', 'Text amounts to numbers'], ['Period', 'File name, else title row'], ['Unpivot', 'Pay columns to item + amount'], ['Lookup', 'Item to code and bucket'], ['Target', 'pay_items, replace by period']].map(([t, d], i) => `<div class="step ${i === 1 ? 'on' : ''}"><span class="n">${i + 1}</span><div class="grow"><div class="small" style="font-weight:600">${t}</div><div class="caption muted">${d}</div></div>${ic('drag', 16)}</div>`).join('')}</div>${btn('Add step', {size: 'sm', icon: 'plus'})}`)}
+    ${card('Step 2 · Header', '', `<div style="display:flex;flex-direction:column;gap:var(--space-3)">${textField('ID column names (any of)', 'Mã NV, Mã nhân viên')}${dropdown('Header rows', '2 rows, last non-empty wins')}${textField('Rows to search', '10', {w: 120})}${checkbox('Fill merged cells', true)}</div><div class="caption muted">41 rows in · 41 out · 0 rejected</div>`)}
+  </div>
+  ${card('Output preview', 'First 5 of 3,402 rows',table([{h: 'period'}, {h: 'employee_id'}, {h: 'source'}, {h: 'raw_item'}, {h: 'item_code'}, {h: 'bucket'}, {h: 'amount', r: 1}], [
+    ['2025-12', 'NV0001', 'PAY_OFFICE', 'Lương chức danh', 'BASE_SALARY', 'BASE', '15,000,000'], ['2025-12', 'NV0001', 'PAY_OFFICE', 'Phụ cấp ăn trưa', 'ALW_MEAL', 'ALLOW', '730,000'],
+    ['2025-12', 'NV0001', 'PAY_OFFICE', 'Thưởng KPI', 'VAR_KPI', 'VAR', '1,050,000'], ['2025-12', 'NV0010', 'PAY_OFFICE', 'Lương chức danh', 'BASE_SALARY', 'BASE', '22,000,000'],
+    ['2025-12', 'NV0011', 'PAY_OFFICE', 'Lương làm thêm giờ', 'OT', 'EXCL', '1,200,000']], {dense: true}))}`);
+
+S.metrics = () => shell('metrics', `
+  ${pageHead('Metric · Annualised turnover', 'Used by 3 cards and 1 report table',btn('Copy context for AI') + btn('Save to draft', {variant: 'primary'}), true)}
+  <div class="row">${seg(['1 · Form', '2 · SQL expression', '3 · SQL view'], '2 · SQL expression')}</div>
+  <div class="split2">
+    ${card('Formula', 'SQL · metrics as {{id}}, dimensions as [[id]]',`<div class="code"><span class="f">{{leavers}}</span> / <span class="k">NULLIF</span>(<span class="k">AVG</span>(<span class="f">{{hc_avg_month}}</span>), 0)
+  * 12 / <span class="k">COUNT</span>(<span class="k">DISTINCT</span> period)</div><div class="row">${btn('Run test', {size: 'sm', icon: 'play'})}<span class="caption muted">Ran in 38 ms · 1 row</span></div>${table([{h: 'turnover_annualised', r: 1}], [['0.0656']], {dense: true})}`, {span: 12})}
+    ${card('Settings', '', `<div style="display:flex;flex-direction:column;gap:var(--space-3)">${textField('Name (VI)', 'Tỷ lệ nghỉ việc năm hoá')}${textField('Name (EN)', 'Annualised turnover')}${dropdown('Format', 'Percent, 1 decimal')}${dropdown('Time behaviour', 'Whole selected range')}${textField('Alert threshold', '20%', {w: 120})}</div>`, {span: 12})}
+  </div>`);
+
+S.builder = () => shell('builder', `
+  ${pageHead('Dashboard builder · Overview', 'Drag to move, drag a corner to resize',btn('Add card', {icon: 'plus'}) + btn('Preview') + btn('Save to draft', {variant: 'primary'}), true)}
+  <div class="split2">
+    <div class="grid12">
+      ${['Headcount', 'Hires', 'Turnover', 'Avg COMP 3'].map((t, i) => `<div class="kpi s6 builder-card"><span class="small muted">${t}</span><span class="val">${['61', '4', '6.6%', '24.8 M'][i]}</span><span class="handle"></span></div>`).join('')}
+      <section class="card s12 builder-card sel"><div class="card-head"><div class="t"><h2 class="h3">Headcount and turnover</h2><p class="small muted">Combo · bar + line on two axes</p></div>${btn('Remove', {size: 'sm', variant: 'ghost', danger: true})}</div>${barChart(MONTHS3, [{c: '--chart-1', data: [61,60,61,60,61,61,61,62,62,61,61,61]}], {h: 180, w: 540, aria: 'Headcount by month'})}<span class="handle"></span></section>
+      <section class="card s12 builder-card"><div class="card-head"><div class="t"><h2 class="h3">Leavers by reason</h2><p class="small muted">Stacked bar</p></div></div>${barChart(['Q1','Q2','Q3','Q4'], [{c: '--chart-1', data: [0,1,1,0]}, {c: '--chart-2', data: [1,0,0,0]}, {c: '--chart-5', data: [0,0,0,1]}], {stacked: true, h: 180, w: 540, aria: 'Leavers by reason'})}<span class="handle"></span></section>
+    </div>
+    ${card('Card · Headcount and turnover', 'Chart', `<div style="display:flex;flex-direction:column;gap:var(--space-3)">${dropdown('Chart type', 'Combo: bar + line')}${dropdown('Bar metric', 'Headcount (end of month)')}${dropdown('Line metric (right axis)', 'Monthly turnover')}${dropdown('Category', 'Period · month')}${dropdown('Series split', 'None')}${checkbox('Show data labels', false)}${checkbox('Follow page filters', true)}</div>`, {span: 12})}
+  </div>`);
+
+S.versions = () => shell('versions', `
+  ${pageHead('Versions', 'Users see changes only after you publish', btn('Export JSON') + btn('Discard draft', {danger: true}) + btn('Publish v13', {variant: 'primary'}), true)}
+  ${banner('', '<b>3 unpublished changes</b> since v12. Publishing checks every formula first.')}
+  <div class="split2">
+    ${card('History', 'Last 50 versions are kept', table([{h: 'Version'}, {h: 'Published'}, {h: 'Note'}, {h: '', r: 1}], [
+      ['Draft', '–', '3 changes', btn('Compare', {size: 'sm'})], ['v12', '1 Dec 2026', 'Housing allowance', btn('Restore', {size: 'sm'})],
+      ['v11', '20 Nov 2026', 'Turnover alert 20%', btn('Restore', {size: 'sm'})], ['v10', '2 Nov 2026', 'Benchmark job rows', btn('Restore', {size: 'sm'})]], {sel: 0}), {span: 12})}
+    ${card('Draft vs v12', '',`<div class="list">${[['diff-mod', 'Changed', 'metric turnover_monthly', 'denominator: average → end of month'], ['diff-add', 'Added', 'card overview.leavers_reason', 'stacked bar, 4 columns'], ['diff-add', 'Added', 'lookup pay_items', '"Phụ cấp nhà ở" → ALW_HOUSING · ALLOW']].map(([c, t, o, d]) => `<div class="it"><div class="grow"><div class="small"><span class="${c}">${t}</span> <span class="mono">${o}</span></div><div class="caption muted">${d}</div></div></div>`).join('')}</div>`, {span: 12})}
+  </div>`);
+
+S.users = () => shell('users', `
+  ${pageHead('Users', '4 accounts',btn('Create user', {variant: 'primary', icon: 'plus'}))}
+  ${card('', '', table([{h: 'Username'}, {h: 'Role'}, {h: 'Status'}, {h: 'Last sign-in'}, {h: ''}], [
+    ['admin', 'Admin', badge('pass', 'Active'), '2026-12-08 08:30', btn('Reset password', {size: 'sm'})],
+    ['hr.analyst', 'User', badge('pass', 'Active'), '2026-12-07 17:02', btn('Reset password', {size: 'sm'})],
+    ['hr.viewer', 'User', badge('info', 'Must change password'), 'never', btn('Reset password', {size: 'sm'})],
+    ['old.account', 'User', badge('fail', 'Locked'), '2026-09-14 11:20', btn('Unlock', {size: 'sm'})]]), {span: 12})}`);
+
+S.components = () => shell('components', `
+  ${pageHead('Components and states', 'Every state the build must implement', btn('Primary action', {variant: 'primary'}))}
+  <div class="grid12">
+    ${card('Buttons', '40 px and 32 px only',`<div class="row">${btn('Default')}${btn('Ghost', {variant: 'ghost'})}${btn('Delete', {danger: true})}${btn('Disabled', {disabled: true})}</div><div class="row">${btn('Default', {size: 'sm'})}${btn('Ghost', {size: 'sm', variant: 'ghost'})}${btn('Delete', {size: 'sm', danger: true})}</div>`, {span: 6})}
+    ${card('Fields', 'Custom controls only',`<div class="row" style="align-items:flex-start">${search('Search employees', {w: 220})}${textField('Turnover alert', '200%', {err: 'Enter a value between 0% and 100%', w: 200})}</div><div class="row">${checkbox('Checked', true)}${checkbox('Unchecked', false)}</div>`, {span: 6})}
+    ${card('Multi-select dropdown', 'Open, with search',`<div style="height:300px">${dropdown('Department', '2 selected', {open: true, multi: true, search: true, w: 240, options: [{label: 'KD-HN', on: true}, {label: 'KD-HCM', on: true}, {label: 'SX'}, {label: 'NS'}, {label: 'KT'}]})}</div>`, {span: 4})}
+    ${card('Month range picker', 'Open',`<div style="height:300px">${monthRange('Period', 'Jan 2025', 'Dec 2025', {open: true})}</div>`, {span: 4})}
+    ${card('Toast and banners', '', `<div style="display:flex;flex-direction:column;gap:var(--space-3)"><div class="toast" role="status"><span class="grow">Draft saved</span>${btn('Undo', {size: 'sm', variant: 'ghost'})}</div>${banner('ok', '<b>Sales payroll 2025-03 replaced</b> (41 rows).')}${banner('err', '<b>Can’t publish:</b> {{hc_prev}} in Monthly turnover does not exist.')}</div>`, {span: 4})}
+    ${card('Loading', 'Skeleton keeps row height',table([{h: 'Period'}, {h: 'Headcount', r: 1}, {h: 'Leavers', r: 1}, {h: 'Turnover', r: 1}], [], {skeleton: 4}), {span: 6})}
+    ${card('Loaded', '', table([{h: 'Period'}, {h: 'Headcount', r: 1}, {h: 'Leavers', r: 1}, {h: 'Turnover', r: 1}], [['2025-01', '61', '0', '0.00%'], ['2025-02', '60', '1', '1.65%'], ['2025-03', '61', '0', '0.00%'], ['2025-04', '60', '1', '1.65%']]), {span: 6})}
+    ${card('Progress', '', `<div class="progress"><i style="width:64%"></i></div><span class="caption muted">LUONG_VP_202512.xlsx · 64%</span>`, {span: 4})}
+    ${card('Empty', '', `<div class="empty"><span class="h3">No data yet</span><span class="small">Upload this month’s files to start.</span>${btn('Go to Data', {size: 'sm'})}</div>`, {span: 4})}
+    ${card('Error', '', `<div class="empty" style="border-color:var(--ux-danger)"><span class="h3" style="color:var(--ux-danger)">This card could not load</span><span class="small">Monthly turnover uses a missing column.</span>${btn('Open metric', {size: 'sm'})}</div>`, {span: 4})}
+    ${card('Confirm delete', '', `<div class="dialog-back"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h2 class="h3" id="dlg-t">Delete “Leavers by reason”?</h2><p class="small ink2">Users keep seeing it until you publish.</p>${textField('Type the card name to confirm', '', {ph: 'Leavers by reason'})}<div class="row" style="justify-content:flex-end">${btn('Cancel')}${btn('Delete card', {variant: 'primary', danger: true})}</div></div></div>`, {span: 12})}
+  </div>`);
+
+function render() {
+  const id = (location.hash || '#dashboard').slice(1);
+  document.getElementById('root').innerHTML = (S[id] || S.dashboard)();
+  document.title = `HR-Base · ${id}`;
+}
+addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
