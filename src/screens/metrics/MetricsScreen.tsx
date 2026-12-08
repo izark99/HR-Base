@@ -231,7 +231,7 @@ export function MetricsScreen({ value, onChange, hasData, onRunTest, onCheck, co
               {metrics.map((x, i) => (
                 <div key={x.id} role="option" aria-selected={i === idx} tabIndex={0} className={`it${i === idx ? ' on' : ''}`} onClick={() => { setSelected(i); setResult(null) }} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelected(i); setResult(null) } }}>
                   <div className="grow">
-                    <div className="small" style={{ fontWeight: 600 }}>{label(x.label)}</div>
+                    <div className="small"><b>{label(x.label)}</b></div>
                     <div className="caption muted">{x.id}</div>
                   </div>
                 </div>
