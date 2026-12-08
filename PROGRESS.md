@@ -11,7 +11,7 @@ STATUS: PHASE 0 IN PROGRESS
 - [x] T0.5 Migration 0002: `config_draft`, `config_versions`, `audit_log`; API: get published, get/save draft (optimistic lock 409), publish (prune to 50), list versions, get version, rollback to draft, export/import JSON; tests for every rule in SPEC "Versioning rules"
 - [x] T0.6 Config bundle TypeScript types + JSON Schemas in `public/schema/*.json` (pipeline, semantic, report, dashboard, i18n) + ajv validation shared by client and Functions
 - [x] T0.7 i18n layer (vi default, en), label objects `{vi,en}`, money display unit switch (đồng/nghìn/triệu/tỷ) with formatting tests
-- [ ] T0.8 Data worker skeleton (Comlink), SheetJS pinned build reading xlsx/csv off the main thread, with a test that the UI thread stays responsive
+- [x] T0.8 Data worker skeleton (Comlink), SheetJS pinned build reading xlsx/csv off the main thread, with a test that the UI thread stays responsive
 - [ ] T0.9 `/engine/*` Pages Function streaming DuckDB-WASM from R2 with immutable cache headers; local dev fallback serves from `node_modules`
 - [ ] T0.10 DuckDB in the worker with OPFS persistence; test: data survives reload
 - [ ] T0.11 Spike: measure every item of SPEC "Spike" with the PERF dataset; write `docs/SPIKE.md` with numbers and the fallback decision
@@ -103,3 +103,4 @@ None.
 - 2026-12-08 T0.5 migration 0002 (config_draft, config_versions, audit_log); config API in functions/_lib/config-routes.ts (published, draft get/save with 409, publish with prune to 50, versions, rollback, export/import, audit); 12 config tests; 38 unit tests passed.
 - 2026-12-08 T0.6 config types (src/config/types.ts), 6 JSON Schemas + common in public/schema, ajv standalone validators shared by client and Functions, duplicate-id and cross-reference checks; publish/save use it; 52 unit tests passed, build ok.
 - 2026-12-08 T0.7 i18n layer (src/i18n: messages, translate with config overrides, resolveLabel, I18nProvider with vi default and persisted choice), money unit switch dong/thousand/million/billion with vi/en number formatting; 13 new tests; 65 unit tests passed.
+- 2026-12-08 T0.8 data worker (Comlink) with SheetJS 0.20.3 reading xlsx/csv: 6 unit tests; e2e on 60k x 10 workbook: worker max UI gap 17-23 ms vs 1547-1709 ms when parsed on the main thread; 71 unit + 2 e2e passed.
