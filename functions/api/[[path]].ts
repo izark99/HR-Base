@@ -1,3 +1,4 @@
+import '../_lib/config-routes'
 import { handleApi } from '../_lib/routes'
 import type { Env } from '../_lib/auth'
 

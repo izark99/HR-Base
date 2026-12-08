@@ -18,3 +18,4 @@ One line each: date · decision · reason.
 - 2026-12-08 · ExcelJS for writing, SheetJS official pinned build for reading; never npm `xlsx` 0.18.x · old package unmaintained with published vulnerabilities.
 - 2026-12-08: @fontsource/be-vietnam-pro is in the fixed stack. Static weights 400-800 imported; token weight 650 renders as 600/700 (font has no 650 static file).
 - 2026-12-08: @cloudflare/workers-types added as devDependency (types only) for functions/. Tests use node:sqlite as a D1 stand-in, so no miniflare dependency.
+- 2026-12-08: Config draft is one D1 row with base_version (published version it derives from) and revision (save counter). Save, import and publish must send both; any mismatch returns 409. Publish and rollback also bump revision. Audit log is pruned to 365 days on each write.

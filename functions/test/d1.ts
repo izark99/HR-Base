@@ -22,8 +22,8 @@ class Stmt {
     return { results: this.db.prepare(this.sql).all(...this.params) as T[] }
   }
   async run() {
-    this.db.prepare(this.sql).run(...this.params)
-    return { success: true }
+    const r = this.db.prepare(this.sql).run(...this.params)
+    return { success: true, meta: { changes: Number(r.changes) } }
   }
 }
 
