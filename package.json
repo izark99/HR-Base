@@ -13,7 +13,9 @@
     "e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run test",
     "fixtures": "bash scripts/fixtures.sh",
-    "schemas": "node scripts/build-schemas.mjs"
+    "schemas": "node scripts/build-schemas.mjs",
+    "gate:g0": "node scripts/gate-g0.mjs",
+    "check:testcase": "node scripts/check-testcase-untouched.mjs"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",
