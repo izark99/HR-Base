@@ -4,7 +4,7 @@ STATUS: PHASE 0 IN PROGRESS
 
 ## Phase 0: Foundation and spike (gate G0)
 
-- [ ] T0.1 Scaffold Vite + React + TS strict, ESLint, Vitest, Playwright; `npm run check` runs typecheck + lint + tests
+- [x] T0.1 Scaffold Vite + React + TS strict, ESLint, Vitest, Playwright; `npm run check` runs typecheck + lint + tests
 - [ ] T0.2 `npm run fixtures`: install openpyxl, run `make_fixtures.py` for A, B, C and `reference_oracle.py` for A, B, C; commit `testcase/data/{A,B,C}` and `testcase/expected/*` (PERF stays git-ignored). If any script fails: BLOCKED
 - [ ] T0.3 Copy `design/design-system/tokens.css` into `src/styles/`, base CSS, font via @fontsource; lint rule or test that rejects raw colors outside tokens.css
 - [ ] T0.4 Port auth from `reference/legacy-auth/` into `functions/` + migration 0001 (users, sessions); port its tests (login, lockout, last-admin rules)
@@ -95,3 +95,5 @@ None.
 ## Log
 
 - 2026-12-08 kit created: spec, test rules R1–R30, fixtures/oracle scripts (not yet run), UI reference screens, design tokens.
+- 2026-12-08 env: 4 vCPU, 15 GiB RAM, Node 22.23, Python 3.13; npm registry reachable.
+- 2026-12-08 T0.1 scaffold Vite 8 + React 18 + TS strict, ESLint (typescript-eslint strict), Vitest (jsdom), Playwright 1.63.0 pinned to the preinstalled Chromium; `npm run check` = typecheck + lint + unit; 1 unit + 1 e2e passed.
