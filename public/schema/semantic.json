@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "semantic.json",
+  "title": "Semantic layer: datasets, dimensions, metrics, data-quality rules",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "note": { "type": "string", "maxLength": 500 },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.json#/$defs/id" },
+          "label": { "$ref": "common.json#/$defs/label" },
+          "table": { "$ref": "common.json#/$defs/id" },
+          "sql": { "$ref": "common.json#/$defs/sql" }
+        },
+        "oneOf": [{ "required": ["table"] }, { "required": ["sql"] }]
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "dataset"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.json#/$defs/id" },
+          "label": { "$ref": "common.json#/$defs/label" },
+          "dataset": { "$ref": "common.json#/$defs/id" },
+          "column": { "type": "string", "maxLength": 100 },
+          "expression": { "$ref": "common.json#/$defs/sql" },
+          "sort": { "type": "array", "items": { "type": "string", "maxLength": 200 } },
+          "bins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "$ref": "common.json#/$defs/label" },
+                "min": { "type": "number" },
+                "max": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "tier", "time_behaviour", "higher_is_better", "format"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.json#/$defs/id" },
+          "label": { "$ref": "common.json#/$defs/label" },
+          "tier": { "enum": [1, 2] },
+          "time_behaviour": { "enum": ["flow", "stock", "rate", "average"] },
+          "higher_is_better": { "type": "boolean" },
+          "format": {
+            "type": "object",
+            "required": ["kind"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["number", "percent", "money"] },
+              "decimals": { "type": "integer", "minimum": 0, "maximum": 6 }
+            }
+          },
+          "form": {
+            "type": "object",
+            "required": ["dataset", "aggregation"],
+            "additionalProperties": false,
+            "properties": {
+              "dataset": { "$ref": "common.json#/$defs/id" },
+              "aggregation": { "enum": ["count", "count_distinct", "sum", "avg", "min", "max", "ratio"] },
+              "column": { "type": "string", "maxLength": 100 },
+              "filters": { "type": "array", "items": { "type": "object" } },
+              "numerator": { "$ref": "common.json#/$defs/id" },
+              "denominator": { "$ref": "common.json#/$defs/id" }
+            }
+          },
+          "expression": { "$ref": "common.json#/$defs/sql" },
+          "thresholds": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": { "warn": { "type": "number" }, "alert": { "type": "number" } }
+          }
+        }
+      }
+    },
+    "data_quality": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "sql", "severity"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.json#/$defs/id" },
+          "label": { "$ref": "common.json#/$defs/label" },
+          "sql": { "$ref": "common.json#/$defs/sql" },
+          "severity": { "enum": ["error", "warning", "info"] },
+          "message": { "$ref": "common.json#/$defs/label" }
+        }
+      }
+    },
+    "lookups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "rows"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.json#/$defs/id" },
+          "rows": { "type": "array", "items": { "type": "object" } }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_group_size": { "type": "integer", "minimum": 1 },
+        "months_guaranteed": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "pii_switch": { "type": "boolean" },
+        "turnover_alert": { "type": "number", "minimum": 0 },
+        "money_unit": { "enum": ["dong", "thousand", "million", "billion"] }
+      }
+    }
+  }
+}

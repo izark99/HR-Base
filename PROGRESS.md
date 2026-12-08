@@ -1,21 +1,21 @@
 # Progress
 
-STATUS: PHASE 0 IN PROGRESS
+STATUS: PHASE 0 DONE - merged https://github.com/izark99/HR-Base/pull/1
 
 ## Phase 0: Foundation and spike (gate G0)
 
 - [x] T0.1 Scaffold Vite + React + TS strict, ESLint, Vitest, Playwright; `npm run check` runs typecheck + lint + tests
-- [ ] T0.2 `npm run fixtures`: install openpyxl, run `make_fixtures.py` for A, B, C and `reference_oracle.py` for A, B, C; commit `testcase/data/{A,B,C}` and `testcase/expected/*` (PERF stays git-ignored). If any script fails: BLOCKED
-- [ ] T0.3 Copy `design/design-system/tokens.css` into `src/styles/`, base CSS, font via @fontsource; lint rule or test that rejects raw colors outside tokens.css
-- [ ] T0.4 Port auth from `reference/legacy-auth/` into `functions/` + migration 0001 (users, sessions); port its tests (login, lockout, last-admin rules)
-- [ ] T0.5 Migration 0002: `config_draft`, `config_versions`, `audit_log`; API: get published, get/save draft (optimistic lock 409), publish (prune to 50), list versions, get version, rollback to draft, export/import JSON; tests for every rule in SPEC "Versioning rules"
-- [ ] T0.6 Config bundle TypeScript types + JSON Schemas in `public/schema/*.json` (pipeline, semantic, report, dashboard, i18n) + ajv validation shared by client and Functions
-- [ ] T0.7 i18n layer (vi default, en), label objects `{vi,en}`, money display unit switch (đồng/nghìn/triệu/tỷ) with formatting tests
-- [ ] T0.8 Data worker skeleton (Comlink), SheetJS pinned build reading xlsx/csv off the main thread, with a test that the UI thread stays responsive
-- [ ] T0.9 `/engine/*` Pages Function streaming DuckDB-WASM from R2 with immutable cache headers; local dev fallback serves from `node_modules`
-- [ ] T0.10 DuckDB in the worker with OPFS persistence; test: data survives reload
-- [ ] T0.11 Spike: measure every item of SPEC "Spike" with the PERF dataset; write `docs/SPIKE.md` with numbers and the fallback decision
-- [ ] T0.12 `npm run gate:g0`; open PR "Phase 0: Foundation and spike"
+- [x] T0.2 `npm run fixtures`: install openpyxl, run `make_fixtures.py` for A, B, C and `reference_oracle.py` for A, B, C; commit `testcase/data/{A,B,C}` and `testcase/expected/*` (PERF stays git-ignored). If any script fails: BLOCKED
+- [x] T0.3 Copy `design/design-system/tokens.css` into `src/styles/`, base CSS, font via @fontsource; lint rule or test that rejects raw colors outside tokens.css
+- [x] T0.4 Port auth from `reference/legacy-auth/` into `functions/` + migration 0001 (users, sessions); port its tests (login, lockout, last-admin rules)
+- [x] T0.5 Migration 0002: `config_draft`, `config_versions`, `audit_log`; API: get published, get/save draft (optimistic lock 409), publish (prune to 50), list versions, get version, rollback to draft, export/import JSON; tests for every rule in SPEC "Versioning rules"
+- [x] T0.6 Config bundle TypeScript types + JSON Schemas in `public/schema/*.json` (pipeline, semantic, report, dashboard, i18n) + ajv validation shared by client and Functions
+- [x] T0.7 i18n layer (vi default, en), label objects `{vi,en}`, money display unit switch (đồng/nghìn/triệu/tỷ) with formatting tests
+- [x] T0.8 Data worker skeleton (Comlink), SheetJS pinned build reading xlsx/csv off the main thread, with a test that the UI thread stays responsive
+- [x] T0.9 `/engine/*` Pages Function streaming DuckDB-WASM from R2 with immutable cache headers; local dev fallback serves from `node_modules`
+- [x] T0.10 DuckDB in the worker with OPFS persistence; test: data survives reload
+- [x] T0.11 Spike: measure every item of SPEC "Spike" with the PERF dataset; write `docs/SPIKE.md` with numbers and the fallback decision
+- [x] T0.12 `npm run gate:g0`; open PR "Phase 0: Foundation and spike"
 
 ## Phase 1: Pipeline (gate G1)
 
@@ -90,10 +90,26 @@ STATUS: PHASE 0 IN PROGRESS
 
 ## Blockers
 
-None.
+None blocking. Non-blocking items from the Opus advisor review, carried to later tasks:
+- Publish: guard the prune DELETE so a lost race cannot prune early; return 500, not 409, for non-race batch errors (T0.5 follow-up, do in T2.8).
+- Login: parallel guesses already in flight when the lock is written are still checked; make the count-before-compare atomic.
+- Rollback, last-admin rule and audit writes are not atomic with the change they record.
+- Functions never ran in real Cloudflare: add wrangler config, `npm run pages:dev`, and make `npm run check` include finished gates (start of Phase 1).
 
 ## Log
 
 - 2026-12-08 kit created: spec, test rules R1–R30, fixtures/oracle scripts (not yet run), UI reference screens, design tokens.
 - 2026-12-08 env: 4 vCPU, 15 GiB RAM, Node 22.23, Python 3.13; npm registry reachable.
 - 2026-12-08 T0.1 scaffold Vite 8 + React 18 + TS strict, ESLint (typescript-eslint strict), Vitest (jsdom), Playwright 1.63.0 pinned to the preinstalled Chromium; `npm run check` = typecheck + lint + unit; 1 unit + 1 e2e passed.
+- 2026-12-08 T0.2 `npm run fixtures` (scripts/fixtures.sh): openpyxl 3.1.5, make_fixtures + reference_oracle for A, B, C all ORACLE OK; data and expected committed; 8 unit tests passed.
+- 2026-12-08 T0.3 tokens.css copied to src/styles (test enforces identical copy), base.css, Be Vietnam Pro via @fontsource, test rejects raw colors in src outside tokens.css; 12 unit tests passed, build ok.
+- 2026-12-08 T0.4 auth ported to functions/_lib + functions/api/[[path]].ts, migrations/0001_init.sql (users, sessions), public/_headers, scripts/make-admin-sql.mjs; 14 auth tests (login, lockout, csrf, forced change, last-admin rules); 26 unit tests passed.
+- 2026-12-08 T0.5 migration 0002 (config_draft, config_versions, audit_log); config API in functions/_lib/config-routes.ts (published, draft get/save with 409, publish with prune to 50, versions, rollback, export/import, audit); 12 config tests; 38 unit tests passed.
+- 2026-12-08 T0.6 config types (src/config/types.ts), 6 JSON Schemas + common in public/schema, ajv standalone validators shared by client and Functions, duplicate-id and cross-reference checks; publish/save use it; 52 unit tests passed, build ok.
+- 2026-12-08 T0.7 i18n layer (src/i18n: messages, translate with config overrides, resolveLabel, I18nProvider with vi default and persisted choice), money unit switch dong/thousand/million/billion with vi/en number formatting; 13 new tests; 65 unit tests passed.
+- 2026-12-08 T0.8 data worker (Comlink) with SheetJS 0.20.3 reading xlsx/csv: 6 unit tests; e2e on 60k x 10 workbook: worker max UI gap 17-23 ms vs 1547-1709 ms when parsed on the main thread; 71 unit + 2 e2e passed.
+- 2026-12-08 T0.9 /engine/<version>/<file> Pages Function (R2 binding ENGINE, allowlist, immutable cache, ETag/304, HEAD), local fallback from node_modules via Vite dev/preview plugin, scripts/upload-engine.mjs for the owner, CSP allows wasm-unsafe-eval and worker-src blob; duckdb-wasm pinned 1.32.0; 85 unit + 3 e2e passed.
+- 2026-12-08 T0.10 DuckDB-WASM 1.32.0 in the data worker (src/workers/engine.ts, nested duckdb worker from /engine/), OPFS persistence via opfs://<name>; e2e writes, checkpoints, reloads the page and reads the rows back (negative control: empty OPFS gives a table-not-found error); 89 unit + 4 e2e passed.
+- 2026-12-08 T0.11 spike (scripts/spike, docs/SPIKE.md): engine 5.4 MB brotli / 14 s at 20 Mbit uncompressed; OPFS reload 0.8-0.9 s; 5 reports load 55-57 s sequential vs an estimated 24 s with 4 parser workers including unpivot (target 20 s); monthly run lower bound 22-23 s (target 15 s); heavy queries 11-884 ms; ExcelJS write 8.2-8.8 s, 12.4 MB; 94 unit tests passed.
+- 2026-12-08 T0.12 gate:g0 (scripts/gate-g0.mjs): check, build, fixtures, fixtures reproducible cell by cell, testcase protected files unchanged, 4 e2e, expected files, SPIKE.md; GATE G0: PASSED; PR opened.
+- 2026-12-08 advisor review fixes: atomic draft lock, rollback lock, 900 KB byte limit, atomic login counter, engine hasOwn, _headers detach; SPIKE.md corrected; 100 unit tests passed.

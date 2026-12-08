@@ -16,6 +16,7 @@ export default tseslint.config(
       'reference',
       'testcase',
       'design',
+      '**/*.gen.js',
     ],
   },
   {

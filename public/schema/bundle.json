@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bundle.json",
+  "title": "HR-Base config bundle",
+  "type": "object",
+  "required": ["schema_version"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "pipeline": { "$ref": "pipeline.json" },
+    "semantic": { "$ref": "semantic.json" },
+    "report": { "$ref": "report.json" },
+    "dashboard": { "$ref": "dashboard.json" },
+    "i18n": { "$ref": "i18n.json" }
+  }
+}

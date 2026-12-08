@@ -1,0 +1,917 @@
+period,employee_id,full_name,status,gender,birth_date,nationality,education,hire_date,recruit_reason,resign_date,resign_reason,contract_type,location,dept,sector,position_code,position_group,position_title,age,service_years
+2024-07,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,36,9
+2024-07,NV0003,Phan Văn Khoa,Active,Male,1993-01-25,Việt Nam,Đại học,2019-05-06,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,31,5
+2024-07,NV0005,Võ Đức Dũng,Active,Male,2001-06-18,Việt Nam,Đại học,2024-05-17,New,,,Thử việc,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,0
+2024-07,NV0008,Phan Thu Lan,Active,Female,1985-10-09,Việt Nam,Đại học,2018-01-08,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,38,6
+2024-07,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,33,4
+2024-07,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,42,7
+2024-07,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,3
+2024-07,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,0
+2024-07,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,33,2
+2024-07,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,18
+2024-07,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,70,21
+2024-07,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2024-07,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,37,6
+2024-07,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,29,2
+2024-07,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,6
+2024-07,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,48,12
+2024-07,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2024-07,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,45,14
+2024-07,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,49,2
+2024-07,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,45,11
+2024-07,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,13
+2024-07,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,54,4
+2024-07,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,32,3
+2024-07,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,23,8
+2024-07,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,34,0
+2024-07,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,8
+2024-07,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,5
+2024-07,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,8
+2024-07,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,40,14
+2024-07,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,6
+2024-07,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,6
+2024-07,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,13
+2024-07,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,34,9
+2024-07,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,56,14
+2024-07,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,41,7
+2024-07,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,28,9
+2024-07,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,10
+2024-07,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,9
+2024-07,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,52,14
+2024-07,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2024-07,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,52,2
+2024-07,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,55,5
+2024-07,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,51,10
+2024-07,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,10
+2024-07,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,9
+2024-07,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,31,5
+2024-07,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,5
+2024-07,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,25,10
+2024-07,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,37,8
+2024-07,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,9
+2024-07,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,39,9
+2024-07,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,57,13
+2024-07,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,13
+2024-07,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,56,12
+2024-07,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,43,9
+2024-07,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,13
+2024-07,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,2
+2024-07,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,55,13
+2024-07,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,8
+2024-07,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,37,7
+2024-07,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,30,13
+2024-07,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,1
+2024-07,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,8
+2024-07,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,7
+2024-07,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,39,8
+2024-07,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,38,11
+2024-07,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,3
+2024-07,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,2
+2024-07,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,36,6
+2024-07,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,26,1
+2024-07,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,33,10
+2024-07,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,22,9
+2024-07,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,47,3
+2024-07,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,52,4
+2024-07,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,4
+2024-07,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2024-08,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,36,9
+2024-08,NV0003,Phan Văn Khoa,Active,Male,1993-01-25,Việt Nam,Đại học,2019-05-06,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,31,5
+2024-08,NV0005,Võ Đức Dũng,Inactive,Male,2001-06-18,Việt Nam,Đại học,2024-05-17,New,2024-08-20,Fail probation,Thử việc,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,0
+2024-08,NV0008,Phan Thu Lan,Active,Female,1985-10-09,Việt Nam,Đại học,2018-01-08,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,38,6
+2024-08,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,33,4
+2024-08,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,42,7
+2024-08,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,3
+2024-08,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,0
+2024-08,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,2
+2024-08,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,19
+2024-08,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,70,21
+2024-08,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2024-08,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,37,6
+2024-08,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,29,2
+2024-08,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,6
+2024-08,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,48,12
+2024-08,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2024-08,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,45,14
+2024-08,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,49,2
+2024-08,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,45,11
+2024-08,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,13
+2024-08,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,54,4
+2024-08,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,32,3
+2024-08,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,23,9
+2024-08,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,34,0
+2024-08,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,8
+2024-08,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,5
+2024-08,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,8
+2024-08,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,40,14
+2024-08,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,6
+2024-08,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,6
+2024-08,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,13
+2024-08,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,34,9
+2024-08,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,56,14
+2024-08,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,41,7
+2024-08,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,28,9
+2024-08,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,10
+2024-08,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2024-08,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,52,14
+2024-08,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2024-08,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,2
+2024-08,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,55,5
+2024-08,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,51,10
+2024-08,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,10
+2024-08,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,9
+2024-08,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,31,5
+2024-08,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,5
+2024-08,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,25,10
+2024-08,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,37,8
+2024-08,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,9
+2024-08,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,39,9
+2024-08,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,57,13
+2024-08,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,13
+2024-08,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,56,12
+2024-08,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,43,9
+2024-08,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,13
+2024-08,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,2
+2024-08,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,13
+2024-08,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,8
+2024-08,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,37,7
+2024-08,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,30,13
+2024-08,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,1
+2024-08,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,8
+2024-08,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,7
+2024-08,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,39,8
+2024-08,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,11
+2024-08,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,3
+2024-08,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,2
+2024-08,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,36,6
+2024-08,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,26,1
+2024-08,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,33,10
+2024-08,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,22,9
+2024-08,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,47,3
+2024-08,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,52,4
+2024-08,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,4
+2024-08,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2024-09,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,36,9
+2024-09,NV0002,Phạm Ngọc My,Active,Female,1999-09-03,Việt Nam,Đại học,2024-09-10,New,,,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,0
+2024-09,NV0003,Phan Văn Khoa,Active,Male,1993-01-25,Việt Nam,Đại học,2019-05-06,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,31,5
+2024-09,NV0008,Phan Thu Lan,Active,Female,1985-10-09,Việt Nam,Đại học,2018-01-08,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,38,6
+2024-09,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,33,4
+2024-09,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,42,8
+2024-09,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,3
+2024-09,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,0
+2024-09,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,2
+2024-09,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,19
+2024-09,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,70,21
+2024-09,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2024-09,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,37,6
+2024-09,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,30,2
+2024-09,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,6
+2024-09,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,48,12
+2024-09,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2024-09,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,45,14
+2024-09,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,50,2
+2024-09,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,45,11
+2024-09,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,13
+2024-09,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,54,4
+2024-09,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,32,3
+2024-09,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,24,9
+2024-09,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,34,0
+2024-09,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,8
+2024-09,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,5
+2024-09,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,8
+2024-09,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,40,14
+2024-09,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,6
+2024-09,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,6
+2024-09,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,13
+2024-09,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,34,9
+2024-09,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,14
+2024-09,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,41,7
+2024-09,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,28,9
+2024-09,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,11
+2024-09,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2024-09,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,52,14
+2024-09,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2024-09,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,2
+2024-09,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,55,6
+2024-09,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,51,10
+2024-09,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,10
+2024-09,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,9
+2024-09,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,31,5
+2024-09,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,5
+2024-09,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,25,10
+2024-09,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,37,8
+2024-09,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,9
+2024-09,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,39,9
+2024-09,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,57,13
+2024-09,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,13
+2024-09,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,56,12
+2024-09,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,43,9
+2024-09,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,13
+2024-09,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,28,3
+2024-09,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,13
+2024-09,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,9
+2024-09,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,37,7
+2024-09,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,30,13
+2024-09,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,1
+2024-09,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,8
+2024-09,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,7
+2024-09,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,39,8
+2024-09,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,11
+2024-09,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,3
+2024-09,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,2
+2024-09,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,36,6
+2024-09,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,1
+2024-09,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,33,10
+2024-09,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,9
+2024-09,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,47,3
+2024-09,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,53,4
+2024-09,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,4
+2024-09,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2024-10,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,36,9
+2024-10,NV0002,Phạm Ngọc My,Active,Female,1999-09-03,Việt Nam,Đại học,2024-09-10,New,,,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,0
+2024-10,NV0003,Phan Văn Khoa,Inactive,Male,1993-01-25,Việt Nam,Đại học,2019-05-06,New,2024-10-15,Voluntary,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,31,5
+2024-10,NV0008,Phan Thu Lan,Active,Female,1985-10-09,Việt Nam,Đại học,2018-01-08,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,39,6
+2024-10,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,33,4
+2024-10,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,42,8
+2024-10,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,3
+2024-10,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,0
+2024-10,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,2
+2024-10,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,19
+2024-10,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,70,21
+2024-10,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2024-10,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,37,7
+2024-10,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,30,2
+2024-10,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,6
+2024-10,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,48,12
+2024-10,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2024-10,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,46,14
+2024-10,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,50,2
+2024-10,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,11
+2024-10,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2024-10,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,54,4
+2024-10,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,33,3
+2024-10,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,24,9
+2024-10,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,0
+2024-10,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,9
+2024-10,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,5
+2024-10,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,8
+2024-10,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,40,14
+2024-10,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,6
+2024-10,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,6
+2024-10,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,13
+2024-10,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,34,9
+2024-10,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,14
+2024-10,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,41,7
+2024-10,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,28,9
+2024-10,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,11
+2024-10,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2024-10,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,14
+2024-10,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2024-10,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,2
+2024-10,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,56,6
+2024-10,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,51,10
+2024-10,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,10
+2024-10,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,9
+2024-10,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,31,5
+2024-10,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,5
+2024-10,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,10
+2024-10,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,37,8
+2024-10,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,9
+2024-10,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,9
+2024-10,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,57,13
+2024-10,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,13
+2024-10,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,56,12
+2024-10,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,43,9
+2024-10,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,13
+2024-10,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,28,3
+2024-10,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,13
+2024-10,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,9
+2024-10,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,37,7
+2024-10,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,30,13
+2024-10,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,2
+2024-10,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,8
+2024-10,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,7
+2024-10,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,40,8
+2024-10,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,12
+2024-10,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,3
+2024-10,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,2
+2024-10,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,36,6
+2024-10,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,1
+2024-10,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,33,10
+2024-10,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,9
+2024-10,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,47,3
+2024-10,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,53,4
+2024-10,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,4
+2024-10,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2024-11,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,36,9
+2024-11,NV0002,Phạm Ngọc My,Active,Female,1999-09-03,Việt Nam,Đại học,2024-09-10,New,,,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,0
+2024-11,NV0004,Vũ Minh Anh,Active,Female,2000-11-30,Việt Nam,Đại học,2024-11-05,Replacement,,,Thử việc,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,24,0
+2024-11,NV0008,Phan Thu Lan,Active,Female,1985-10-09,Việt Nam,Đại học,2018-01-08,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,39,6
+2024-11,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,33,4
+2024-11,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,42,8
+2024-11,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,3
+2024-11,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,0
+2024-11,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,2
+2024-11,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,19
+2024-11,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,70,21
+2024-11,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2024-11,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,37,7
+2024-11,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,30,2
+2024-11,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,6
+2024-11,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,49,13
+2024-11,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2024-11,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,46,14
+2024-11,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,50,2
+2024-11,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,11
+2024-11,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2024-11,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,54,4
+2024-11,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,33,3
+2024-11,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,24,9
+2024-11,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,1
+2024-11,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,9
+2024-11,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,6
+2024-11,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,35,8
+2024-11,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,40,14
+2024-11,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,6
+2024-11,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,6
+2024-11,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,13
+2024-11,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,34,9
+2024-11,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,14
+2024-11,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,41,7
+2024-11,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,28,9
+2024-11,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,11
+2024-11,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2024-11,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,14
+2024-11,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2024-11,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,2
+2024-11,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,56,6
+2024-11,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,51,11
+2024-11,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,10
+2024-11,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,9
+2024-11,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,31,5
+2024-11,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,5
+2024-11,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,10
+2024-11,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,37,8
+2024-11,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,9
+2024-11,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,9
+2024-11,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,57,13
+2024-11,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,13
+2024-11,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,56,12
+2024-11,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,44,9
+2024-11,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,13
+2024-11,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,28,3
+2024-11,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,13
+2024-11,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,9
+2024-11,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,37,7
+2024-11,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,30,14
+2024-11,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,2
+2024-11,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,8
+2024-11,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,7
+2024-11,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,40,8
+2024-11,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,12
+2024-11,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,3
+2024-11,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,2
+2024-11,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,36,6
+2024-11,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,1
+2024-11,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,33,10
+2024-11,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,9
+2024-11,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,47,3
+2024-11,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,53,5
+2024-11,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,4
+2024-11,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2024-12,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,36,9
+2024-12,NV0002,Phạm Ngọc My,Active,Female,1999-09-03,Việt Nam,Đại học,2024-09-10,New,,,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,0
+2024-12,NV0004,Vũ Minh Anh,Active,Female,2000-11-30,Việt Nam,Đại học,2024-11-05,Replacement,,,Thử việc,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,24,0
+2024-12,NV0008,Phan Thu Lan,Active,Female,1985-10-09,Việt Nam,Đại học,2018-01-08,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,39,6
+2024-12,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,34,4
+2024-12,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,42,8
+2024-12,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,3
+2024-12,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,0
+2024-12,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,2
+2024-12,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,19
+2024-12,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,71,21
+2024-12,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2024-12,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,37,7
+2024-12,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,30,2
+2024-12,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,6
+2024-12,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,49,13
+2024-12,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2024-12,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,46,14
+2024-12,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,50,2
+2024-12,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,11
+2024-12,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2024-12,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,54,4
+2024-12,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,33,4
+2024-12,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,24,9
+2024-12,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,1
+2024-12,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,9
+2024-12,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,6
+2024-12,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,35,8
+2024-12,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,40,14
+2024-12,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,6
+2024-12,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,54,6
+2024-12,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,13
+2024-12,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,9
+2024-12,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,14
+2024-12,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,41,7
+2024-12,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,28,9
+2024-12,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,11
+2024-12,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2024-12,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,14
+2024-12,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2024-12,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,2
+2024-12,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,56,6
+2024-12,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,51,11
+2024-12,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,10
+2024-12,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,9
+2024-12,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,31,5
+2024-12,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,6
+2024-12,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,10
+2024-12,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,38,8
+2024-12,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,9
+2024-12,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,9
+2024-12,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,57,13
+2024-12,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,13
+2024-12,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,56,12
+2024-12,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,44,10
+2024-12,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,13
+2024-12,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,28,3
+2024-12,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,13
+2024-12,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,9
+2024-12,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,37,7
+2024-12,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,30,14
+2024-12,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,2
+2024-12,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,8
+2024-12,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,7
+2024-12,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,40,8
+2024-12,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,12
+2024-12,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,3
+2024-12,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,27,2
+2024-12,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,36,7
+2024-12,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,1
+2024-12,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,33,10
+2024-12,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,9
+2024-12,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,47,3
+2024-12,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,53,5
+2024-12,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,4
+2024-12,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2025-01,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,36,9
+2025-01,NV0002,Phạm Ngọc My,Active,Female,1999-09-03,Việt Nam,Đại học,2024-09-10,New,,,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,0
+2025-01,NV0004,Vũ Minh Anh,Active,Female,2000-11-30,Việt Nam,Đại học,2024-11-05,Replacement,,,Thử việc,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,24,0
+2025-01,NV0008,Phan Thu Lan,Active,Female,1985-10-09,Việt Nam,Đại học,2018-01-08,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,39,7
+2025-01,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,34,4
+2025-01,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,42,8
+2025-01,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,3
+2025-01,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,0
+2025-01,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,2
+2025-01,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,19
+2025-01,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,71,22
+2025-01,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2025-01,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,37,7
+2025-01,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,30,2
+2025-01,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,6
+2025-01,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,49,13
+2025-01,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,10
+2025-01,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,46,14
+2025-01,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,50,2
+2025-01,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,11
+2025-01,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2025-01,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,54,4
+2025-01,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,33,4
+2025-01,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,24,9
+2025-01,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,1
+2025-01,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,9
+2025-01,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,6
+2025-01,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,35,8
+2025-01,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,40,14
+2025-01,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,6
+2025-01,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,54,6
+2025-01,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,13
+2025-01,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,9
+2025-01,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,14
+2025-01,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,41,7
+2025-01,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,28,9
+2025-01,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,11
+2025-01,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-01,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,14
+2025-01,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2025-01,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,2
+2025-01,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,56,6
+2025-01,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,51,11
+2025-01,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,10
+2025-01,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2025-01,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,31,5
+2025-01,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,6
+2025-01,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,10
+2025-01,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,38,9
+2025-01,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,9
+2025-01,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-01,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,57,13
+2025-01,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,13
+2025-01,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,56,12
+2025-01,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,44,10
+2025-01,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,14
+2025-01,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,28,3
+2025-01,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,13
+2025-01,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,9
+2025-01,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,37,7
+2025-01,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,30,14
+2025-01,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,2
+2025-01,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,8
+2025-01,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,7
+2025-01,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,40,8
+2025-01,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,12
+2025-01,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,3
+2025-01,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,27,2
+2025-01,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,37,7
+2025-01,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,1
+2025-01,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,33,10
+2025-01,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,10
+2025-01,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,47,4
+2025-01,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,53,5
+2025-01,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,4
+2025-01,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2025-02,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,36,9
+2025-02,NV0002,Phạm Ngọc My,Active,Female,1999-09-03,Việt Nam,Đại học,2024-09-10,New,,,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,0
+2025-02,NV0004,Vũ Minh Anh,Active,Female,2000-11-30,Việt Nam,Đại học,2024-11-05,Replacement,,,Thử việc,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,24,0
+2025-02,NV0006,Phạm Minh My,Active,Female,1997-02-14,Việt Nam,Đại học,2025-02-04,Unspecified,,,Thử việc,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,28,0
+2025-02,NV0008,Phan Thu Lan,Active,Female,1985-10-09,Việt Nam,Đại học,2018-01-08,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,39,7
+2025-02,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,34,5
+2025-02,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,42,8
+2025-02,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,3
+2025-02,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,0
+2025-02,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,2
+2025-02,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,19
+2025-02,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,71,22
+2025-02,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2025-02,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,37,7
+2025-02,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,30,2
+2025-02,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,6
+2025-02,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,49,13
+2025-02,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,10
+2025-02,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,46,14
+2025-02,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,50,2
+2025-02,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,11
+2025-02,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2025-02,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,54,4
+2025-02,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,33,4
+2025-02,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,24,9
+2025-02,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,1
+2025-02,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,9
+2025-02,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,6
+2025-02,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,35,8
+2025-02,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,40,14
+2025-02,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,6
+2025-02,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,54,6
+2025-02,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,13
+2025-02,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,9
+2025-02,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,14
+2025-02,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,41,7
+2025-02,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,28,9
+2025-02,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,11
+2025-02,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-02,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,15
+2025-02,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2025-02,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,2
+2025-02,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,56,6
+2025-02,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,51,11
+2025-02,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,11
+2025-02,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2025-02,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,31,5
+2025-02,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,6
+2025-02,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,10
+2025-02,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,38,9
+2025-02,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,9
+2025-02,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-02,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,57,13
+2025-02,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,13
+2025-02,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,57,12
+2025-02,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,44,10
+2025-02,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,14
+2025-02,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,28,3
+2025-02,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,13
+2025-02,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,9
+2025-02,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,38,7
+2025-02,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,30,14
+2025-02,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,2
+2025-02,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,8
+2025-02,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,7
+2025-02,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,40,8
+2025-02,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,12
+2025-02,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,4
+2025-02,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,27,2
+2025-02,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,37,7
+2025-02,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,1
+2025-02,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,34,10
+2025-02,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,10
+2025-02,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,47,4
+2025-02,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,53,5
+2025-02,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,4
+2025-02,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2025-03,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,36,10
+2025-03,NV0002,Phạm Ngọc My,Active,Female,1999-09-03,Việt Nam,Đại học,2024-09-10,New,,,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,0
+2025-03,NV0004,Vũ Minh Anh,Active,Female,2000-11-30,Việt Nam,Đại học,2024-11-05,Replacement,,,Thử việc,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,24,0
+2025-03,NV0006,Phạm Minh My,Active,Female,1997-02-14,Việt Nam,Đại học,2025-02-04,Unspecified,,,Thử việc,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,28,0
+2025-03,NV0007,Đặng Quang Dũng,Inactive,Male,2002-07-07,Việt Nam,Đại học,2025-03-02,New,2025-03-25,Voluntary,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,22,0
+2025-03,NV0008,Phan Thu Lan,Active,Female,1985-10-09,Việt Nam,Đại học,2018-01-08,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,39,7
+2025-03,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,34,5
+2025-03,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,42,8
+2025-03,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,3
+2025-03,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,30,0
+2025-03,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,2
+2025-03,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,19
+2025-03,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,71,22
+2025-03,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2025-03,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,37,7
+2025-03,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,30,3
+2025-03,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,6
+2025-03,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,49,13
+2025-03,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,10
+2025-03,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,46,14
+2025-03,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,50,2
+2025-03,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,11
+2025-03,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2025-03,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,54,4
+2025-03,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,33,4
+2025-03,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,24,9
+2025-03,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,1
+2025-03,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,9
+2025-03,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,47,6
+2025-03,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,35,8
+2025-03,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,40,14
+2025-03,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,7
+2025-03,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,54,6
+2025-03,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,13
+2025-03,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,9
+2025-03,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,14
+2025-03,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,42,7
+2025-03,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,29,9
+2025-03,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,11
+2025-03,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-03,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,15
+2025-03,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2025-03,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,2
+2025-03,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,56,6
+2025-03,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,52,11
+2025-03,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,11
+2025-03,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2025-03,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,32,5
+2025-03,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,6
+2025-03,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,11
+2025-03,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,38,9
+2025-03,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,10
+2025-03,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-03,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,57,13
+2025-03,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,13
+2025-03,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,57,12
+2025-03,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,44,10
+2025-03,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,14
+2025-03,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,28,3
+2025-03,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,14
+2025-03,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,9
+2025-03,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,38,7
+2025-03,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,30,14
+2025-03,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,2
+2025-03,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,24,9
+2025-03,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,7
+2025-03,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,40,8
+2025-03,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,12
+2025-03,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,4
+2025-03,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,27,2
+2025-03,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,37,7
+2025-03,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,1
+2025-03,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,34,11
+2025-03,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,10
+2025-03,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,48,4
+2025-03,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,53,5
+2025-03,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,4
+2025-03,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2025-04,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,37,10
+2025-04,NV0002,Phạm Ngọc My,Active,Female,1999-09-03,Việt Nam,Đại học,2024-09-10,New,,,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,0
+2025-04,NV0004,Vũ Minh Anh,Active,Female,2000-11-30,Việt Nam,Đại học,2024-11-05,Replacement,,,Thử việc,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,24,0
+2025-04,NV0006,Phạm Minh My,Active,Female,1997-02-14,Việt Nam,Đại học,2025-02-04,Unspecified,,,Thử việc,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,28,0
+2025-04,NV0008,Phan Thu Lan,Inactive,Female,1985-10-09,Việt Nam,Đại học,2018-01-08,New,2025-04-30,Unspecified,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,39,7
+2025-04,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,34,5
+2025-04,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,42,8
+2025-04,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,4
+2025-04,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,30,0
+2025-04,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,2
+2025-04,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,19
+2025-04,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,71,22
+2025-04,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2025-04,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,38,7
+2025-04,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,30,3
+2025-04,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,6
+2025-04,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,49,13
+2025-04,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,10
+2025-04,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,46,14
+2025-04,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,50,2
+2025-04,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,11
+2025-04,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2025-04,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,55,4
+2025-04,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,33,4
+2025-04,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,24,9
+2025-04,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,1
+2025-04,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,9
+2025-04,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,47,6
+2025-04,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,35,8
+2025-04,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,41,14
+2025-04,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,7
+2025-04,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,54,7
+2025-04,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,28,13
+2025-04,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,10
+2025-04,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,15
+2025-04,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,42,7
+2025-04,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,29,9
+2025-04,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,11
+2025-04,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-04,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,15
+2025-04,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2025-04,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,2
+2025-04,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,56,6
+2025-04,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,52,11
+2025-04,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,11
+2025-04,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2025-04,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,32,5
+2025-04,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,6
+2025-04,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,11
+2025-04,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,38,9
+2025-04,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,10
+2025-04,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-04,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,57,13
+2025-04,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,29,14
+2025-04,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,57,13
+2025-04,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,44,10
+2025-04,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,44,14
+2025-04,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,28,3
+2025-04,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,14
+2025-04,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,27,9
+2025-04,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,38,8
+2025-04,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,30,14
+2025-04,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,24,2
+2025-04,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,24,9
+2025-04,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,7
+2025-04,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,40,8
+2025-04,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,12
+2025-04,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,4
+2025-04,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,27,2
+2025-04,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,37,7
+2025-04,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,1
+2025-04,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,34,11
+2025-04,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,10
+2025-04,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,48,4
+2025-04,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,53,5
+2025-04,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,39,4
+2025-04,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2025-05,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,37,10
+2025-05,NV0002,Phạm Ngọc My,Active,Female,1999-09-03,Việt Nam,Đại học,2024-09-10,New,,,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,0
+2025-05,NV0004,Vũ Minh Anh,Active,Female,2000-11-30,Việt Nam,Đại học,2024-11-05,Replacement,,,Thử việc,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,24,0
+2025-05,NV0006,Phạm Minh My,Active,Female,1997-02-14,Việt Nam,Đại học,2025-02-04,Unspecified,,,Thử việc,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,28,0
+2025-05,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,34,5
+2025-05,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,43,8
+2025-05,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,29,4
+2025-05,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,30,0
+2025-05,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,2
+2025-05,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,69,19
+2025-05,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,71,22
+2025-05,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,46,12
+2025-05,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,38,7
+2025-05,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,30,3
+2025-05,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,6
+2025-05,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,49,13
+2025-05,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,11
+2025-05,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,46,15
+2025-05,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,50,2
+2025-05,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,11
+2025-05,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2025-05,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,55,4
+2025-05,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,33,4
+2025-05,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,24,9
+2025-05,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,1
+2025-05,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,9
+2025-05,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,47,6
+2025-05,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,35,9
+2025-05,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,41,14
+2025-05,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,7
+2025-05,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,54,7
+2025-05,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,28,13
+2025-05,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,10
+2025-05,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,15
+2025-05,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,42,7
+2025-05,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,29,10
+2025-05,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,54,11
+2025-05,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-05,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,15
+2025-05,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,48,14
+2025-05,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,3
+2025-05,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,56,6
+2025-05,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,52,11
+2025-05,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,11
+2025-05,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2025-05,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,32,5
+2025-05,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,35,6
+2025-05,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,11
+2025-05,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,38,9
+2025-05,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,10
+2025-05,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-05,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,58,13
+2025-05,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,30,14
+2025-05,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,57,13
+2025-05,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,44,10
+2025-05,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2025-05,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,28,3
+2025-05,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,14
+2025-05,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,28,9
+2025-05,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,38,8
+2025-05,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,31,14
+2025-05,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,24,2
+2025-05,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,24,9
+2025-05,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,7
+2025-05,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,40,8
+2025-05,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,12
+2025-05,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,4
+2025-05,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,27,3
+2025-05,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,37,7
+2025-05,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,1
+2025-05,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,34,11
+2025-05,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,10
+2025-05,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,48,4
+2025-05,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,53,5
+2025-05,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,39,4
+2025-05,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13
+2025-06,NV0001,Phan Minh Khoa,Active,Male,1988-04-12,Việt Nam,Đại học,2015-03-02,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,37,10
+2025-06,NV0002,Phạm Ngọc My,Active,Female,1999-09-03,Việt Nam,Đại học,2024-09-10,New,,,Thử việc,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,0
+2025-06,NV0004,Vũ Minh Anh,Active,Female,2000-11-30,Việt Nam,Đại học,2024-11-05,Replacement,,,Thử việc,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,24,0
+2025-06,NV0006,Phạm Minh My,Active,Female,1997-02-14,Việt Nam,Đại học,2025-02-04,Unspecified,,,Thử việc,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,28,0
+2025-06,NV0010,Đỗ Văn Nam,Active,Male,1990-12-01,Việt Nam,Đại học,2020-02-03,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,34,5
+2025-06,NV0011,Phạm Đức Long,Active,Male,1982-05-22,Việt Nam,Đại học,2016-09-12,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P12,Quản lý cấp trung,Tổ trưởng sản xuất,43,8
+2025-06,NV0012,Vũ Minh Hà,Active,Female,1995-06-30,Việt Nam,Đại học,2021-04-05,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,30,4
+2025-06,NV0013,Nguyễn Hữu Tuấn,Active,Male,1995-03-14,Việt Nam,Đại học,2024-06-30,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,30,1
+2025-06,NV0014,Bùi Thị Anh,Active,Female,1990-08-20,Việt Nam,Đại học,2022-06-30,New,,,Không thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,34,3
+2025-06,NV0015,Phan Đức An,Active,Male,1955-06-30,Việt Nam,Thạc sĩ,2005-08-01,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P22,Quản lý,Trưởng phòng,70,19
+2025-06,NV0016,Lê Ngọc Vy,Active,Female,1953-12-15,Việt Nam,Đại học,2003-01-06,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,71,22
+2025-06,NV0017,Phạm Văn Hùng,Active,Male,1978-06-01,Việt Nam,Thạc sĩ,2012-06-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,47,13
+2025-06,NV0018,Lê Ngọc Nga,Active,Female,1987-04-04,Việt Nam,Đại học,2017-10-16,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,38,7
+2025-06,NV0019,Bùi Ngọc Hoa,Active,Female,1994-09-09,Việt Nam,Đại học,2022-03-01,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,30,3
+2025-06,NV0020,Phạm Đức Vinh,Active,Male,1989-02-02,Việt Nam,Đại học,2018-07-09,New,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,6
+2025-06,NV0021,Bùi Thu Giang,Active,Female,1975-11-11,Việt Nam,Thạc sĩ,2011-11-11,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P22,Quản lý,Trưởng phòng,49,13
+2025-06,NV1001,Huỳnh Minh Cường,Active,Male,1988-01-20,Việt Nam,Đại học,2014-05-14,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,37,11
+2025-06,NV1002,Hoàng Hữu Hải,Active,Male,1978-10-11,Việt Nam,THPT,2010-05-04,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,46,15
+2025-06,NV1003,Huỳnh Minh Lan,Active,Female,1974-09-06,Việt Nam,Đại học,2022-06-30,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,50,3
+2025-06,NV1004,Trần Minh Khoa,Active,Male,1978-10-26,Việt Nam,Đại học,2013-07-08,New,,,Có thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,46,11
+2025-06,NV1005,Bùi Hữu Tuấn,Active,Male,1979-07-15,Việt Nam,Đại học,2010-10-25,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2025-06,NV1006,Nguyễn Minh An,Active,Male,1970-04-15,Việt Nam,Đại học,2020-07-15,New,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,55,4
+2025-06,NV1007,Đặng Thanh Linh,Active,Female,1991-10-28,Việt Nam,Thạc sĩ,2020-12-08,Replacement,,,Không thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,33,4
+2025-06,NV1008,Vũ Thanh Trang,Active,Female,2000-09-04,Nhật Bản,Đại học,2015-08-21,New,,,Có thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,24,9
+2025-06,NV1009,Phạm Minh Hùng,Active,Male,1989-10-14,Việt Nam,Đại học,2023-11-13,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,1
+2025-06,NV1010,Lê Minh An,Active,Male,1980-02-12,Việt Nam,Đại học,2015-10-05,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,9
+2025-06,NV1011,Phan Thu Dung,Active,Female,1978-03-05,Việt Nam,THPT,2018-11-19,New,,,Không thời hạn,Cần Thơ,NS,Văn phòng,P21,Nhân viên,Chuyên viên,47,6
+2025-06,NV1012,Hoàng Ngọc Hoa,Active,Female,1989-11-05,Việt Nam,Cao đẳng,2016-05-16,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,35,9
+2025-06,NV1013,Võ Văn Hùng,Active,Male,1984-04-28,Việt Nam,Đại học,2010-06-27,Replacement,,,Có thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,41,15
+2025-06,NV1014,Phan Đức Khoa,Active,Male,1987-05-07,Việt Nam,Đại học,2018-03-12,New,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,7
+2025-06,NV1015,Đỗ Hữu Sơn,Active,Male,1970-12-03,Việt Nam,Cao đẳng,2018-04-06,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,54,7
+2025-06,NV1016,Đỗ Thu Hoa,Active,Female,1997-04-01,Việt Nam,Thạc sĩ,2011-06-29,New,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,28,14
+2025-06,NV1017,Phạm Quang Hùng,Active,Male,1989-12-24,Việt Nam,THPT,2015-04-27,Replacement,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,35,10
+2025-06,NV1018,Võ Thanh Mai,Active,Female,1967-09-05,Việt Nam,THPT,2010-04-28,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,57,15
+2025-06,NV1019,Vũ Thị Linh,Active,Female,1983-03-01,Việt Nam,Thạc sĩ,2017-06-10,New,,,Không thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,42,8
+2025-06,NV1020,Võ Thu Trang,Active,Female,1996-03-21,Việt Nam,Đại học,2015-05-22,New,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,29,10
+2025-06,NV1021,Võ Thị Trang,Active,Female,1970-06-06,Việt Nam,Cao đẳng,2013-09-11,New,,,Không thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,55,11
+2025-06,NV1022,Nguyễn Thị Linh,Active,Female,1984-07-17,Việt Nam,Thạc sĩ,2014-08-28,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-06,NV1023,Phan Quang Quân,Active,Male,1971-10-05,Việt Nam,Đại học,2010-02-16,Replacement,,,Có thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,53,15
+2025-06,NV1024,Huỳnh Thanh Vy,Active,Female,1976-06-24,Việt Nam,THPT,2010-07-14,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P22,Quản lý,Trưởng phòng,49,14
+2025-06,NV1025,Đỗ Hữu Tài,Active,Male,1971-08-28,Việt Nam,Cao đẳng,2022-05-19,New,,,Không thời hạn,Đà Nẵng,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,53,3
+2025-06,NV1026,Vũ Minh Phúc,Active,Male,1968-10-27,Việt Nam,Đại học,2018-09-26,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,56,6
+2025-06,NV1027,Huỳnh Ngọc Thảo,Active,Female,1973-03-09,Việt Nam,Cao đẳng,2013-11-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,52,11
+2025-06,NV1028,Hoàng Thanh Lan,Active,Female,1967-06-23,Việt Nam,Cao đẳng,2014-02-25,New,,,Có thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,58,11
+2025-06,NV1029,Hoàng Hữu Nam,Active,Male,1988-07-19,Việt Nam,Đại học,2015-01-14,Replacement,,,Không thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,36,10
+2025-06,NV1030,Hoàng Minh My,Active,Female,1993-03-17,Việt Nam,Đại học,2019-07-03,New,,,Có thời hạn,Cần Thơ,IT,Văn phòng,P21,Nhân viên,Chuyên viên,32,5
+2025-06,NV1031,Võ Thanh Nga,Active,Female,1990-05-03,Việt Nam,Đại học,2018-12-05,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,35,6
+2025-06,NV1032,Phan Thị Giang,Active,Female,1998-10-15,Việt Nam,Cao đẳng,2014-03-09,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,26,11
+2025-06,NV1033,Phan Minh Dung,Active,Female,1986-12-08,Việt Nam,Đại học,2016-01-03,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,38,9
+2025-06,NV1034,Đỗ Thu Hà,Active,Female,1970-07-12,Việt Nam,Đại học,2015-03-03,New,,,Không thời hạn,Đà Nẵng,NS,Văn phòng,P22,Quản lý,Trưởng phòng,54,10
+2025-06,NV1035,Nguyễn Đức Nam,Active,Male,1984-10-19,Việt Nam,Đại học,2015-01-17,Replacement,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,40,10
+2025-06,NV1036,Nguyễn Thị Thảo,Active,Female,1967-05-14,Việt Nam,Đại học,2011-06-17,Replacement,,,Không thời hạn,Cần Thơ,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,58,14
+2025-06,NV1037,Bùi Đức Quân,Active,Male,1995-05-11,Việt Nam,Đại học,2011-04-01,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,30,14
+2025-06,NV1038,Đỗ Đức Dũng,Active,Male,1968-02-03,Việt Nam,Đại học,2012-04-25,Replacement,,,Không thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,57,13
+2025-06,NV1039,Lê Văn Tuấn,Active,Male,1980-11-28,Việt Nam,Đại học,2014-12-17,New,,,Có thời hạn,Đà Nẵng,IT,Văn phòng,P21,Nhân viên,Chuyên viên,44,10
+2025-06,NV1040,Võ Minh Tài,Active,Male,1980-05-04,Việt Nam,THPT,2011-01-21,Replacement,,,Có thời hạn,Đà Nẵng,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,45,14
+2025-06,NV1041,Lê Văn Nam,Active,Male,1996-09-25,Việt Nam,Cao đẳng,2021-09-06,Replacement,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,28,3
+2025-06,NV1042,Phạm Thị Vy,Active,Female,1968-08-13,Việt Nam,Đại học,2011-03-28,New,,,Có thời hạn,Cần Thơ,KD-HCM,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,56,14
+2025-06,NV1043,Đỗ Thu Hoa,Active,Female,1997-05-21,Việt Nam,Cao đẳng,2015-09-19,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,28,9
+2025-06,NV1044,Huỳnh Quang Nam,Active,Male,1987-02-18,Việt Nam,Đại học,2017-04-25,Replacement,,,Không thời hạn,Cần Thơ,KT,Văn phòng,P21,Nhân viên,Chuyên viên,38,8
+2025-06,NV1045,Bùi Quang Hải,Active,Male,1994-05-27,Việt Nam,Thạc sĩ,2010-11-01,New,,,Có thời hạn,Cần Thơ,KD-HN,Kinh doanh,P02,Quản lý cấp trung,Trưởng nhóm kinh doanh,31,14
+2025-06,NV1046,Đặng Minh Long,Active,Male,2001-04-28,Việt Nam,Đại học,2022-10-17,New,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,24,2
+2025-06,NV1047,Võ Văn Tài,Active,Male,2001-03-25,Việt Nam,Đại học,2016-03-27,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,24,9
+2025-06,NV1048,Hoàng Thanh Lan,Active,Female,1987-03-26,Việt Nam,Đại học,2017-07-07,New,,,Có thời hạn,Hà Nội,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,38,7
+2025-06,NV1049,Bùi Thị Nga,Active,Female,1984-10-19,Việt Nam,Đại học,2016-06-13,New,,,Có thời hạn,Cần Thơ,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,40,9
+2025-06,NV1050,Phạm Quang Dũng,Active,Male,1985-08-19,Việt Nam,Cao đẳng,2012-10-08,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,IT,Văn phòng,P21,Nhân viên,Chuyên viên,39,12
+2025-06,NV1051,Đặng Thu Trang,Active,Female,1999-07-12,Việt Nam,Đại học,2021-02-05,New,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,25,4
+2025-06,NV1052,Võ Đức An,Active,Male,1997-12-03,Việt Nam,Đại học,2022-05-03,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,27,3
+2025-06,NV1053,Phan Thanh Thảo,Active,Female,1988-01-24,Việt Nam,Đại học,2017-12-12,New,,,Có thời hạn,TP. Hồ Chí Minh,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,37,7
+2025-06,NV1054,Bùi Văn Hùng,Active,Male,1997-09-25,Việt Nam,Cao đẳng,2023-06-14,New,,,Không thời hạn,Hà Nội,KT,Văn phòng,P21,Nhân viên,Chuyên viên,27,2
+2025-06,NV1055,Huỳnh Hữu Hùng,Active,Male,1991-02-19,Việt Nam,Cao đẳng,2014-03-09,Replacement,,,Không thời hạn,Hà Nội,NS,Văn phòng,P21,Nhân viên,Chuyên viên,34,11
+2025-06,NV1056,Phạm Minh Mai,Active,Female,2001-09-09,Việt Nam,THPT,2015-01-22,Replacement,,,Có thời hạn,Hà Nội,SX,Sản xuất,P11,Nhân viên,Công nhân sản xuất,23,10
+2025-06,NV1057,Hoàng Minh Sơn,Active,Male,1977-03-27,Việt Nam,Đại học,2021-01-04,Replacement,,,Không thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,48,4
+2025-06,NV1058,Lê Minh Hùng,Active,Male,1971-09-04,Việt Nam,THPT,2019-11-24,Replacement,,,Không thời hạn,Hà Nội,KD-HN,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,53,5
+2025-06,NV1059,Đỗ Minh Hà,Active,Female,1986-04-20,Việt Nam,Đại học,2020-07-20,Replacement,,,Có thời hạn,TP. Hồ Chí Minh,KD-HCM,Kinh doanh,P01,Nhân viên,Nhân viên kinh doanh,39,4
+2025-06,NV1060,Bùi Văn Dũng,Active,Male,1977-07-12,Việt Nam,Cao đẳng,2011-07-20,Replacement,,,Có thời hạn,Hà Nội,IT,Văn phòng,P21,Nhân viên,Chuyên viên,47,13

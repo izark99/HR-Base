@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report.json",
+  "title": "Yearly report layout (data sheets are fixed by the test rules)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "note": { "type": "string", "maxLength": 500 },
+    "confidential_label": { "$ref": "common.json#/$defs/label" },
+    "sheets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.json#/$defs/id" },
+          "title": { "$ref": "common.json#/$defs/label" },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "$ref": "common.json#/$defs/id" },
+                "type": { "enum": ["title", "summary_table", "kpi", "notes"] },
+                "metrics": { "$ref": "common.json#/$defs/idList" },
+                "dimension": { "$ref": "common.json#/$defs/id" },
+                "text": { "$ref": "common.json#/$defs/label" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

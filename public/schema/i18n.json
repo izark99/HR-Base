@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "i18n.json",
+  "title": "UI label overrides",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "note": { "type": "string", "maxLength": 500 },
+    "overrides": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-zA-Z0-9_.-]{1,100}$" },
+      "additionalProperties": { "$ref": "common.json#/$defs/label" }
+    }
+  }
+}
