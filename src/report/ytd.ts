@@ -62,17 +62,31 @@ function mergeSheet<T extends { period: string }>(sheet: 'hc' | 'pay', before: r
  * Runs the raw files through the pipeline (in file-name order, so a `_v2` file follows the file it revises) and merges
  * the result into the previous report's data. Files of another year than the previous report are refused (R26).
  */
-export async function runYtd(ctx: RunContext, previous: YearData | null, files: readonly RawInput[]): Promise<YtdResult> {
+export interface FileProgress {
+  fileName: string
+  index: number
+  total: number
+  state: 'reading' | 'done' | 'failed'
+  /** Clean rows the file gave (done). */
+  rows?: number
+}
+
+export async function runYtd(ctx: RunContext, previous: YearData | null, files: readonly RawInput[], onFile?: (e: FileProgress) => void): Promise<YtdResult> {
   const store = new CleanStore()
   const loads: LoadNotice[] = []
   const fileErrors: YtdResult['fileErrors'] = []
   const rejected: YtdResult['rejected'] = []
-  for (const f of [...files].sort((a, b) => byCodePoint(a.fileName, b.fileName))) {
+  const ordered = [...files].sort((a, b) => byCodePoint(a.fileName, b.fileName))
+  for (const [index, f] of ordered.entries()) {
+    const at = { fileName: f.fileName, index, total: ordered.length }
+    onFile?.({ ...at, state: 'reading' })
     const r = await runFile(ctx, f)
     if (!r.ok) {
       fileErrors.push({ fileName: r.fileName, errors: r.errors })
+      onFile?.({ ...at, state: 'failed' })
       continue
     }
+    onFile?.({ ...at, state: 'done', rows: r.rows.length })
     loads.push(store.apply(r))
     if (r.rejected.length > 0) rejected.push({ fileName: r.fileName, rows: r.rejected })
   }

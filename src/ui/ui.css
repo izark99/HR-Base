@@ -150,3 +150,10 @@ input.control{outline:none}
 .step-main{display:flex;flex-direction:column;align-items:flex-start;gap:0;background:transparent;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;min-width:0}
 .step-desc{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ol.steps{margin:0;padding:0;list-style:none;gap:var(--space-2)}
+.span-4{grid-column:span 4}
+.span-8{grid-column:span 8}
+.span-12{grid-column:span 12}
+.drop{position:relative}
+.drop input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.file-col{width:260px;flex:none}
+.state-col{width:140px;flex:none;text-align:right}

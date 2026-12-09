@@ -5,6 +5,8 @@ import type { Lang } from '../i18n/i18n'
 import { buildReportModel } from '../report/build'
 import type { YearData } from '../report/contract'
 import type { ReportModel } from '../report/write'
+import { inspectReport, monthlyRun, type Inspected, type MonthlyRequest, type MonthlyResult, type RawBlob } from '../report/monthly-core'
+import type { FileProgress } from '../report/ytd'
 import { hashBytes } from '../pipeline/hash'
 import { toPreview, type PreviewResult } from '../pipeline/preview'
 import { runFile } from '../pipeline/run'
@@ -73,6 +75,14 @@ const api = {
     } finally {
       if (!guard.stopped()) await e.close().catch(() => undefined)
     }
+  },
+  /** Checks a file chosen as last month's yearly report. */
+  inspectReport(blob: RawBlob): Inspected {
+    return inspectReport(blob)
+  },
+  /** The YTD merge of a monthly update: previous report plus raw files through the pipeline. `onFile` reports progress per file. */
+  async monthlyRun(req: MonthlyRequest, onFile?: (e: FileProgress) => void): Promise<MonthlyResult> {
+    return monthlyRun(await scratchSql(), req, onFile)
   },
   /** Summary sheets of one year, computed from that year alone in a fresh locked engine that is closed afterwards (R26). */
   async reportModel(req: { semantic: SemanticConfig; report: ReportConfig; year: YearData; lang: Lang; configVersion: number | null; generatedAt: string; notes?: string[] }): Promise<ReportModel> {

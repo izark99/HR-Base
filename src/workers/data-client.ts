@@ -3,6 +3,8 @@ import type { PipelineConfig, PipelineSource, ReportConfig, SemanticConfig } fro
 import type { Lang } from '../i18n/i18n'
 import type { YearData } from '../report/contract'
 import type { ReportModel } from '../report/write'
+import type { Inspected, MonthlyRequest, MonthlyResult, RawBlob } from '../report/monthly-core'
+import type { FileProgress } from '../report/ytd'
 import type { DryRunError } from '../semantic/dryrun'
 import type { TestResult, TestTable } from '../semantic/test-run'
 import type { PreviewResult } from '../pipeline/preview'
@@ -15,6 +17,8 @@ export interface DataClient {
   metricTest: (semantic: SemanticConfig, metric: string, tables: Record<string, TestTable>, dims?: string[]) => Promise<TestResult>
   dryRun: (pipeline: PipelineConfig, semantic: SemanticConfig) => Promise<DryRunError[]>
   reportModel: (req: { semantic: SemanticConfig; report: ReportConfig; year: YearData; lang: Lang; configVersion: number | null; generatedAt: string; notes?: string[] }) => Promise<ReportModel>
+  inspectReport: (blob: RawBlob) => Promise<Inspected>
+  monthlyRun: (req: MonthlyRequest, onFile?: (e: FileProgress) => void) => Promise<MonthlyResult>
   /** Direct access to the worker API (engine open/exec/query/checkpoint/close). */
   api: Comlink.Remote<DataWorkerApi>
   terminate: () => void
@@ -37,6 +41,8 @@ export function createDataClient(): DataClient {
     metricTest: (semantic, metric, tables, dims) => api.metricTest({ semantic, metric, tables, ...(dims === undefined ? {} : { dims }) }),
     dryRun: (pipeline, semantic) => api.dryRun({ pipeline, semantic }),
     reportModel: (req) => api.reportModel(req),
+    inspectReport: (blob) => api.inspectReport(blob),
+    monthlyRun: (req, onFile) => api.monthlyRun(req, onFile ? Comlink.proxy(onFile) : undefined),
     terminate: () => worker.terminate(),
   }
 }
