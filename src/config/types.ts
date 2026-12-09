@@ -65,10 +65,31 @@ export interface SemanticConfig {
   settings?: { min_group_size?: number; months_guaranteed?: number; pii_switch?: boolean; turnover_alert?: number; money_unit?: 'dong' | 'thousand' | 'million' | 'billion' }
 }
 
+export type ReportValue = 'month' | 'last' | 'window'
+export interface ReportBlock {
+  id: string
+  type: 'title' | 'summary_table' | 'kpi' | 'notes' | 'data_quality'
+  metrics?: string[]
+  dimension?: string
+  text?: Label
+  /** Excel table name (summary_table, data_quality). */
+  table?: string
+  /** monthly: a row per month; groups: a row per dimension group; items: a row per listed metric. */
+  layout?: 'monthly' | 'groups' | 'items'
+  /** Months with a value for this metric are the rows (monthly); its last month is what `last` means. */
+  period_metric?: string
+  first_label?: Label
+  value_label?: Label
+  dimensions?: { id: string; label: Label }[]
+  skip_empty?: boolean
+  all_bins?: boolean
+  columns?: { label: Label; metric: string; value?: ReportValue }[]
+  items?: { label: Label; metric: string; value?: 'last' | 'window' }[]
+}
 export interface ReportConfig {
   note?: string
   confidential_label?: Label
-  sheets?: { id: string; title: Label; blocks?: { id: string; type: 'title' | 'summary_table' | 'kpi' | 'notes'; metrics?: string[]; dimension?: string; text?: Label }[] }[]
+  sheets?: { id: string; title: Label; blocks?: ReportBlock[] }[]
 }
 
 export interface DashboardCard {

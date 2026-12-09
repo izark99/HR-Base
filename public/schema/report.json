@@ -5,29 +5,161 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "note": { "type": "string", "maxLength": 500 },
-    "confidential_label": { "$ref": "common.json#/$defs/label" },
+    "note": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "confidential_label": {
+      "$ref": "common.json#/$defs/label"
+    },
     "sheets": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "title"],
+        "required": [
+          "id",
+          "title"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "$ref": "common.json#/$defs/id" },
-          "title": { "$ref": "common.json#/$defs/label" },
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "title": {
+            "$ref": "common.json#/$defs/label"
+          },
           "blocks": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "type"],
+              "required": [
+                "id",
+                "type"
+              ],
               "additionalProperties": false,
               "properties": {
-                "id": { "$ref": "common.json#/$defs/id" },
-                "type": { "enum": ["title", "summary_table", "kpi", "notes"] },
-                "metrics": { "$ref": "common.json#/$defs/idList" },
-                "dimension": { "$ref": "common.json#/$defs/id" },
-                "text": { "$ref": "common.json#/$defs/label" }
+                "id": {
+                  "$ref": "common.json#/$defs/id"
+                },
+                "type": {
+                  "enum": [
+                    "title",
+                    "summary_table",
+                    "kpi",
+                    "notes",
+                    "data_quality"
+                  ]
+                },
+                "metrics": {
+                  "$ref": "common.json#/$defs/idList"
+                },
+                "dimension": {
+                  "$ref": "common.json#/$defs/id"
+                },
+                "text": {
+                  "$ref": "common.json#/$defs/label"
+                },
+                "table": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,62}$",
+                  "description": "Excel table name"
+                },
+                "layout": {
+                  "enum": [
+                    "monthly",
+                    "groups",
+                    "items"
+                  ],
+                  "description": "monthly: one row per month; groups: one row per dimension group; items: one row per listed metric"
+                },
+                "period_metric": {
+                  "$ref": "common.json#/$defs/id",
+                  "description": "Months with a value for this metric are the rows (monthly); the last such month is what 'last' means"
+                },
+                "first_label": {
+                  "$ref": "common.json#/$defs/label"
+                },
+                "value_label": {
+                  "$ref": "common.json#/$defs/label"
+                },
+                "dimensions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "label"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "$ref": "common.json#/$defs/id"
+                      },
+                      "label": {
+                        "$ref": "common.json#/$defs/label"
+                      }
+                    }
+                  }
+                },
+                "skip_empty": {
+                  "type": "boolean",
+                  "description": "groups: drop an empty group key and a group whose first value is not above zero"
+                },
+                "all_bins": {
+                  "type": "boolean",
+                  "description": "groups: list every bin of the first dimension, zero when empty"
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "metric"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "$ref": "common.json#/$defs/label"
+                      },
+                      "metric": {
+                        "$ref": "common.json#/$defs/id"
+                      },
+                      "value": {
+                        "enum": [
+                          "month",
+                          "last",
+                          "window"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "metric"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "$ref": "common.json#/$defs/label"
+                      },
+                      "metric": {
+                        "$ref": "common.json#/$defs/id"
+                      },
+                      "value": {
+                        "enum": [
+                          "last",
+                          "window"
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             }
           }

@@ -57,6 +57,10 @@ export function crossReferenceErrors(b: ConfigBundle): string[] {
       const where = `report.sheets.${s.id}.blocks.${blk.id}`
       for (const m of blk.metrics ?? []) need(metrics, m, 'metric', where)
       need(dims, blk.dimension, 'dimension', where)
+      need(metrics, blk.period_metric, 'metric', where)
+      for (const d of blk.dimensions ?? []) need(dims, d.id, 'dimension', where)
+      for (const c of blk.columns ?? []) need(metrics, c.metric, 'metric', where)
+      for (const i of blk.items ?? []) need(metrics, i.metric, 'metric', where)
     }
   for (const f of b.dashboard?.filters ?? []) need(dims, f.dimension, 'dimension', `dashboard.filters.${f.id}`)
   for (const p of b.dashboard?.pages ?? [])
