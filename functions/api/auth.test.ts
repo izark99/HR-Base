@@ -87,7 +87,9 @@ describe('login', () => {
 
 describe('login lockout under parallel guesses', () => {
   it('only the first five guesses of a flood are checked: a correct password after the flood is refused, then the lock holds', async () => {
-    await Promise.all(Array.from({ length: 12 }, () => login('user1', 'wrong-password-1')))
+    // The correct password is the 6th guess of the flood: the old code compared every guess and let it in
+    const flood = await Promise.all(Array.from({ length: 9 }, (_, i) => login('user1', i === 5 ? PW : 'wrong-password-1')))
+    expect(flood[5]?.res.status).toBe(429)
     const u = await env.DB.prepare('SELECT locked_until FROM users WHERE username=?').bind('user1').first<{ locked_until: number }>()
     expect(u?.locked_until ?? 0).toBeGreaterThan(Date.now())
     expect((await login('user1', PW)).res.status).toBe(429)

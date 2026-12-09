@@ -103,7 +103,8 @@ async function login(body: Body, env: Env) {
   const reserved = await env.DB.prepare('UPDATE users SET failed_attempts = failed_attempts + 1 WHERE id = ? AND locked_until <= ? RETURNING failed_attempts')
     .bind(u.id, Date.now())
     .first<{ failed_attempts: number }>()
-  const lock = () => env.DB.prepare('UPDATE users SET failed_attempts = 0, locked_until = ? WHERE id = ?').bind(Date.now() + LOCK_MS, u.id).run()
+  // Only while the counter is still at the limit: a correct login that reset it in the meantime must not be locked out
+  const lock = () => env.DB.prepare('UPDATE users SET failed_attempts = 0, locked_until = ? WHERE id = ? AND failed_attempts >= ?').bind(Date.now() + LOCK_MS, u.id, MAX_FAILS).run()
   if (!reserved) return json({ error: 'Too many attempts. Try again later.' }, 429)
   if (reserved.failed_attempts > MAX_FAILS) {
     await lock()
@@ -176,11 +177,15 @@ async function adminRoutes(path: string, method: string, body: Body, me: Session
       if (id === me.id) return json({ error: 'You cannot delete your own account' }, 400)
       if (losesAdmin && adminCount <= 1) return json({ error: 'Cannot remove the last active admin' }, 400)
       // The last-admin rule is part of the DELETE itself, so two parallel requests cannot both remove the last two admins
+      // The target's state is read inside the statement, so a role changed a moment ago cannot slip past the rule
       const [removed] = await env.DB.batch([
-        env.DB.prepare("DELETE FROM users WHERE id=? AND (? = 0 OR (SELECT COUNT(*) FROM users WHERE role='admin' AND status='active') > 1)").bind(id, losesAdmin ? 1 : 0),
+        env.DB.prepare("DELETE FROM users WHERE id=? AND (NOT (role='admin' AND status='active') OR (SELECT COUNT(*) FROM users WHERE role='admin' AND status='active') > 1)").bind(id),
         env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND NOT EXISTS (SELECT 1 FROM users WHERE id=?)').bind(id, id),
       ])
-      if (removed?.meta.changes !== 1) return json({ error: 'Cannot remove the last active admin' }, 400)
+      if (removed?.meta.changes !== 1) {
+        const still = await env.DB.prepare('SELECT 1 AS x FROM users WHERE id=?').bind(id).first()
+        return still ? json({ error: 'Cannot remove the last active admin' }, 400) : json({ error: 'Not found' }, 404)
+      }
       return json({ ok: true })
     }
     if (method === 'PATCH') {
@@ -192,12 +197,19 @@ async function adminRoutes(path: string, method: string, body: Body, me: Session
         const stillAdmin = role === 'admin' && status === 'active'
         if (losesAdmin && !stillAdmin && (id === me.id || adminCount <= 1))
           return json({ error: 'Cannot remove the last active admin or lock yourself' }, 400)
-        const removesAdmin = losesAdmin && !stillAdmin
+        // Only the fields in the request are written (COALESCE), and the last-admin rule reads the target's current state
+        const newStatus = body.status === undefined ? null : String(status)
+        const newRole = body.role === undefined ? null : String(role)
         const [updated] = await env.DB.batch([
-          env.DB.prepare("UPDATE users SET status=?, role=?, failed_attempts=0, locked_until=0 WHERE id=? AND (? = 0 OR (SELECT COUNT(*) FROM users WHERE role='admin' AND status='active') > 1)").bind(String(status), String(role), id, removesAdmin ? 1 : 0),
+          env.DB.prepare(
+            "UPDATE users SET status=COALESCE(?,status), role=COALESCE(?,role), failed_attempts=0, locked_until=0 WHERE id=? AND (NOT (role='admin' AND status='active') OR (COALESCE(?,role)='admin' AND COALESCE(?,status)='active') OR (SELECT COUNT(*) FROM users WHERE role='admin' AND status='active') > 1)",
+          ).bind(newStatus, newRole, id, newRole, newStatus),
           env.DB.prepare("DELETE FROM sessions WHERE user_id=? AND EXISTS (SELECT 1 FROM users WHERE id=? AND status='locked')").bind(id, id),
         ])
-        if (updated?.meta.changes !== 1) return json({ error: 'Cannot remove the last active admin or lock yourself' }, 400)
+        if (updated?.meta.changes !== 1) {
+          const still = await env.DB.prepare('SELECT 1 AS x FROM users WHERE id=?').bind(id).first()
+          return still ? json({ error: 'Cannot remove the last active admin or lock yourself' }, 400) : json({ error: 'Not found' }, 404)
+        }
       }
       if (body.password !== undefined) {
         if (!validPw(body.password)) return json({ error: 'Temporary password must be 10-128 characters' }, 400)
