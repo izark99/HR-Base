@@ -154,10 +154,16 @@ export async function compileMetrics(sql: SqlEngine, semantic: SemanticConfig, r
   let stage = 0
   for (const m of ordered.filter((x) => !isLeaf(x))) {
     const prevAlias = new Map<string, string>()
-    const ref = (id: string, prev: boolean) => {
+    const ref = (id: string, prev: boolean, plain = false) => {
       if (!prev) return `c.${ident(metricColumn(id))}`
       if (!prevAlias.has(id)) prevAlias.set(id, `p${prevAlias.size}`)
-      return `${prevAlias.get(id)}.${ident(metricColumn(id))}`
+      const col = `${prevAlias.get(id)}.${ident(metricColumn(id))}`
+      // A group with no row in a month that IS loaded counts 0 for counts and sums (NULL stays "month not loaded")
+      const dep = metrics.get(id)
+      const zero = dep !== undefined && isLeaf(dep) && ['count', 'count_distinct', 'sum'].includes(dep.form?.aggregation ?? '')
+      if (plain || !zero || dims.length === 0) return col
+      const prevPeriod = `strftime(CAST(c."period" || '-01' AS DATE) - INTERVAL 1 MONTH, '%Y-%m')`
+      return `coalesce(${col}, CASE WHEN EXISTS (SELECT 1 FROM s${stage} AS x WHERE x."period" = ${prevPeriod} AND x.${ident(metricColumn(id))} IS NOT NULL) THEN 0 END)`
     }
     let value: string
     if (m.form?.aggregation === 'ratio') {
@@ -170,11 +176,14 @@ export async function compileMetrics(sql: SqlEngine, semantic: SemanticConfig, r
       for (const id of found.dims) {
         if (!dimIds.includes(id)) throw new MetricError(`Metric "${m.id}" uses dimension "${id}", which is not in the query`, m.id)
       }
-      value = text
-        .replace(/\{\{\s*([a-z0-9_-]+)\s*(:prev)?\s*\}\}/g, (_, id: string, p: string | undefined) => ref(id, p !== undefined))
-        .replace(/\[\[\s*([a-z0-9_-]+)\s*\]\]/g, (_, id: string) => `c.${ident(dimColumn(id))}`)
+      const subst = (plain: boolean) =>
+        text
+          .replace(/\{\{\s*([a-z0-9_-]+)\s*(:prev)?\s*\}\}/g, (_, id: string, p: string | undefined) => ref(id, p !== undefined, plain))
+          .replace(/\[\[\s*([a-z0-9_-]+)\s*\]\]/g, (_, id: string) => `c.${ident(dimColumn(id))}`)
+      value = subst(false)
       try {
-        await checkExpression(sql, value)
+        // The guard sees the admin's expression with plain column references; the generated lookups are added after it
+        await checkExpression(sql, subst(true))
       } catch (e) {
         if (e instanceof SqlStepError || e instanceof SandboxError) throw new MetricError(`Metric "${m.id}": ${e.message}`, m.id)
         throw e

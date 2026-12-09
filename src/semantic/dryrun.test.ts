@@ -5,7 +5,7 @@ import { DEFAULT_SEMANTIC } from '../config/presets/semantic'
 import type { Metric, SemanticConfig } from '../config/types'
 import { createNodeSql } from '../pipeline/duckdb-node'
 import type { SqlEngine } from '../pipeline/sql'
-import { dryRunBundle } from './dryrun'
+import { dryRunBundle, stoppable } from './dryrun'
 
 let sql: SqlEngine
 beforeEach(async () => {
@@ -47,5 +47,18 @@ describe('dryRunBundle', () => {
     const dims = [...(DEFAULT_SEMANTIC.dimensions ?? []), { id: 'baddim', label: L('D'), dataset: 'people', expression: 'no_col + 1' }]
     const errs = await run({ ...DEFAULT_SEMANTIC, dimensions: dims })
     expect(errs.map((e) => `${e.kind}:${e.id}`)).toEqual(['dimension:baddim'])
+  })
+})
+
+describe('stoppable', () => {
+  it('after interrupt every call is rejected at once, before it reaches the engine', async () => {
+    const calls: string[] = []
+    const g = stoppable({ exec: async (s) => void calls.push(s), query: async (s) => (calls.push(s), []), interrupt: async () => undefined })
+    await g.engine.exec('a')
+    await g.engine.interrupt?.()
+    expect(g.stopped()).toBe(true)
+    await expect(g.engine.query('b')).rejects.toThrow(/stopped/)
+    await expect(g.engine.exec('c')).rejects.toThrow(/stopped/)
+    expect(calls).toEqual(['a'])
   })
 })

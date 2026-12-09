@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { Aggregation, Metric, SemanticConfig, TimeBehaviour } from '../../config/types'
 import { useI18n } from '../../i18n/context'
-import { aiContext, AGGREGATIONS, freeMetricId, metricProblems, newMetric, withAggregation, withTier } from '../../semantic/editor'
+import { aiContext, AGGREGATIONS, fill, freeMetricId, metricProblems, newMetric, withAggregation, withTier } from '../../semantic/editor'
 import type { DryRunError } from '../../semantic/dryrun'
 import type { TestResult } from '../../semantic/test-run'
 import { Banner } from '../../ui/Banner'
@@ -137,7 +137,7 @@ export function MetricsScreen({ value, onChange, hasData, onRunTest, onCheck, co
                 />
                 {m.tier === 1 && form ? (
                   <>
-                    <Dropdown label={t('metrics.aggregation')} value={form.aggregation} options={AGGREGATIONS.map((a) => ({ value: a, label: a }))} onChange={(v) => setMetric(withAggregation(m, v as Aggregation, firstDataset))} />
+                    <Dropdown label={t('metrics.aggregation')} value={form.aggregation} options={AGGREGATIONS.map((a) => ({ value: a, label: t(`metrics.agg.${a}`) }))} onChange={(v) => setMetric(withAggregation(m, v as Aggregation, firstDataset))} />
                     {form.aggregation === 'ratio' ? (
                       <>
                         <Dropdown label={t('metrics.numerator')} value={form.numerator ?? ''} options={metricOptions} placeholder={t('metrics.pick')} onChange={(v) => setMetric({ ...m, form: { ...form, numerator: v } })} />
@@ -163,9 +163,10 @@ export function MetricsScreen({ value, onChange, hasData, onRunTest, onCheck, co
                   <Banner tone="warn">
                     <b>{t('metrics.problems')}</b>
                     <ul>
-                      {problems.map((p) => (
-                        <li key={p}>{p}</li>
-                      ))}
+                      {problems.map((p) => {
+                        const text = fill(t(p.key), p.args)
+                        return <li key={text}>{text}</li>
+                      })}
                     </ul>
                   </Banner>
                 ) : null}

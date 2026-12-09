@@ -32,35 +32,40 @@ export function withAggregation(m: Metric, aggregation: Aggregation, datasetId: 
   return { ...m, form: { aggregation, dataset: form.dataset ?? datasetId, ...(form.column === undefined ? {} : { column: form.column }), ...(form.filters === undefined ? {} : { filters: form.filters }) } }
 }
 
-export interface MetricProblems {
-  id?: string
-  fields: string[]
+/** A problem as a message key plus values for `{0}`, `{1}`; the screen translates it. */
+export interface Problem {
+  key: string
+  args: string[]
 }
+const prob = (key: string, ...args: string[]): Problem => ({ key, args })
 
 /** Everything wrong with one metric that can be seen without running SQL. */
-export function metricProblems(m: Metric, all: readonly Metric[], semantic: SemanticConfig): string[] {
-  const out: string[] = []
-  if (!SLUG.test(m.id)) out.push(`id "${m.id}" must be a lowercase slug`)
-  if (m.label.vi.trim() === '' || m.label.en.trim() === '') out.push('label needs both vi and en')
+export function metricProblems(m: Metric, all: readonly Metric[], semantic: SemanticConfig): Problem[] {
+  const out: Problem[] = []
+  if (!SLUG.test(m.id)) out.push(prob('problem.slug', m.id))
+  if (m.label.vi.trim() === '' || m.label.en.trim() === '') out.push(prob('problem.label'))
   const datasets = new Set((semantic.datasets ?? []).map((d) => d.id))
   const known = new Set(all.map((x) => x.id))
   if (m.tier === 1) {
     const f = m.form
-    if (!f) out.push('a tier 1 metric needs a form')
+    if (!f) out.push(prob('problem.noForm'))
     else if (f.aggregation === 'ratio') {
       for (const [k, v] of [['numerator', f.numerator], ['denominator', f.denominator]] as const) {
-        if (!v) out.push(`${k} is required`)
-        else if (!known.has(v)) out.push(`${k} "${v}" is not a metric`)
-        else if (v === m.id) out.push(`${k} cannot be the metric itself`)
+        if (!v) out.push(prob('problem.required', k))
+        else if (!known.has(v)) out.push(prob('problem.notMetric', k, v))
+        else if (v === m.id) out.push(prob('problem.self', k))
       }
     } else {
-      if (!f.dataset || !datasets.has(f.dataset)) out.push(`dataset "${f.dataset ?? ''}" is not defined`)
-      if (f.aggregation !== 'count' && !f.column) out.push(`${f.aggregation} needs a column`)
+      if (!f.dataset || !datasets.has(f.dataset)) out.push(prob('problem.dataset', f.dataset ?? ''))
+      if (f.aggregation !== 'count' && !f.column) out.push(prob('problem.column', f.aggregation))
     }
-  } else if ((m.expression ?? '').trim() === '') out.push('the expression is empty')
-  for (const e of metricRuleErrors(all)) if (e.includes(`.${m.id}:`) || e.includes(`"${m.id}"`)) out.push(e)
+  } else if ((m.expression ?? '').trim() === '') out.push(prob('problem.expression'))
+  for (const e of metricRuleErrors(all)) if (e.includes(`.${m.id}:`) || e.includes(`"${m.id}"`)) out.push(prob('problem.raw', e))
   return out
 }
+
+/** Replaces `{0}`, `{1}` in a translated text. */
+export const fill = (text: string, args: readonly string[]) => text.replace(/\{(\d+)\}/g, (_, i: string) => args[Number(i)] ?? '')
 
 const lbl = (l: { vi: string; en: string }) => `${l.en} / ${l.vi}`
 
