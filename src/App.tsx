@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DEFAULT_LOOKUP_IDS, DEFAULT_PIPELINE } from './config/presets/pipeline'
+import { DEFAULT_REPORT } from './config/presets/report'
 import { DEFAULT_SEMANTIC } from './config/presets/semantic'
-import type { PipelineConfig, SemanticConfig } from './config/types'
+import type { PipelineConfig, ReportConfig, SemanticConfig } from './config/types'
 import { useI18n } from './i18n/context'
 import { MetricsScreen } from './screens/metrics/MetricsScreen'
 import { PipelineScreen, type Lookups } from './screens/pipeline/PipelineScreen'
+import { ReportScreen } from './screens/report/ReportScreen'
 import { createDataClient, type DataClient } from './workers/data-client'
 
 const emptyLookups = (): Lookups => Object.fromEntries(DEFAULT_LOOKUP_IDS.map((id) => [id, []]))
@@ -15,9 +17,11 @@ export function App({ makeClient = createDataClient }: { makeClient?: () => Data
   const [pipeline, setPipeline] = useState<PipelineConfig>(DEFAULT_PIPELINE)
   const [lookups, setLookups] = useState<Lookups>(emptyLookups)
   const [semantic, setSemantic] = useState<SemanticConfig>(DEFAULT_SEMANTIC)
-  const [route, setRoute] = useState(() => (window.location.hash === '#metrics' ? 'metrics' : 'pipeline'))
+  const [report, setReport] = useState<ReportConfig>(DEFAULT_REPORT)
+  const routeOf = () => (window.location.hash === '#metrics' ? 'metrics' : window.location.hash === '#report' ? 'report' : 'pipeline')
+  const [route, setRoute] = useState(routeOf)
   useEffect(() => {
-    const on = () => setRoute(window.location.hash === '#metrics' ? 'metrics' : 'pipeline')
+    const on = () => setRoute(routeOf())
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
@@ -59,6 +63,9 @@ export function App({ makeClient = createDataClient }: { makeClient?: () => Data
           <a href="#metrics" className={route === 'metrics' ? 'on' : ''} aria-current={route === 'metrics' ? 'page' : undefined}>
             {t('nav.metrics')}
           </a>
+          <a href="#report" className={route === 'report' ? 'on' : ''} aria-current={route === 'report' ? 'page' : undefined}>
+            {t('nav.report')}
+          </a>
         </nav>
       </aside>
       <main className="main">
@@ -69,6 +76,9 @@ export function App({ makeClient = createDataClient }: { makeClient?: () => Data
         </header>
         {route === 'metrics' ? (
           <MetricsScreen value={semantic} onChange={setSemantic} hasData={false} onRunTest={runTest} onCheck={check} />
+        ) : route === 'report' ? (
+          // The preview needs a loaded year; the monthly update screen (T3.5) provides one
+          <ReportScreen value={report} onChange={setReport} semantic={semantic} onPreview={() => Promise.resolve(null)} />
         ) : (
           <PipelineScreen value={pipeline} onChange={setPipeline} lookups={lookups} onLookups={setLookups} onPreview={preview} />
         )}
