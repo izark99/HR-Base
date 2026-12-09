@@ -1,7 +1,7 @@
 // @vitest-environment node
 // T3.6: a year built month by month (every month's report goes through bytes and back, as the screen does) equals the
 // same files loaded in one run. B and C cross year ends, so each year is its own report with its own chain.
-import { readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { DEFAULT_PIPELINE } from '../config/presets/pipeline'
@@ -79,6 +79,14 @@ describe.each(Object.keys(YEARS))('dataset %s: month by month equals one run', (
     }
   }, 900_000)
 
+  // The gate sets G3_OUT so that the independent Python comparer can read the files this test builds
+  it.skipIf(!process.env['G3_OUT'])('writes the chained and the one-run reports for the independent comparer', () => {
+    for (const [kind, reports] of [['chain', chained], ['one', oneRun]] as const) {
+      const dir = join(process.env['G3_OUT'] ?? '', kind, ds)
+      mkdirSync(dir, { recursive: true })
+      for (const [year, bytes] of reports) writeFileSync(join(dir, `report_${year}.xlsx`), bytes)
+    }
+  })
   it(`builds one report per calendar year: ${YEARS[ds]?.join(', ')}`, () => {
     expect([...oneRun.keys()].sort()).toEqual(YEARS[ds])
     expect([...chained.keys()].sort()).toEqual(YEARS[ds])

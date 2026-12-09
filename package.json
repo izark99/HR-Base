@@ -11,7 +11,7 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "e2e": "playwright test",
-    "check": "npm run gate:g2",
+    "check": "npm run gate:g3",
     "fixtures": "bash scripts/fixtures.sh",
     "schemas": "node scripts/build-schemas.mjs",
     "gate:g0": "node scripts/gate-g0.mjs",
@@ -19,7 +19,8 @@
     "check:fast": "npm run typecheck && npm run lint && npm run test",
     "pages:dev": "npm run build && wrangler d1 migrations apply hr-base-db --local && wrangler pages dev dist",
     "gate:g1": "node scripts/gate-g1.mjs",
-    "gate:g2": "node scripts/gate-g2.mjs"
+    "gate:g2": "node scripts/gate-g2.mjs",
+    "gate:g3": "node scripts/gate-g3.mjs"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",
