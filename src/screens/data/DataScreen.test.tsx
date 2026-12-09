@@ -56,11 +56,14 @@ describe('DataScreen', () => {
     expect(screen.getByText('b.xlsx')).toBeTruthy()
   })
 
-  it('caps the list at 50 files and skips files over 30 MB, saying so', () => {
+  it('refuses a batch over 50 files as a whole and skips files over 30 MB, saying so', () => {
     setup()
     pickRaw(Array.from({ length: MAX_FILES + 3 }, (_, i) => file(`f${i}.xlsx`)))
-    expect(screen.getByText(/50 file/, { selector: '.caption' })).toBeTruthy()
     expect(screen.getByText('Tối đa 50 file mỗi lần chạy')).toBeTruthy()
+    expect(screen.queryByText('f0.xlsx')).toBeNull()
+    expect((runBtn() as HTMLButtonElement).disabled).toBe(true)
+    pickRaw(Array.from({ length: MAX_FILES }, (_, i) => file(`g${i}.xlsx`)))
+    expect(screen.getByText('g49.xlsx')).toBeTruthy()
     const big = file('big.xlsx')
     Object.defineProperty(big, 'size', { value: MAX_BYTES + 1 })
     pickRaw([big])
@@ -94,6 +97,14 @@ describe('DataScreen', () => {
     fireEvent.click(runBtn())
     await waitFor(() => expect(onRun).toHaveBeenCalled())
     expect((onRun.mock.calls[0] as unknown as [{ previous: File | null }])[0].previous?.name).toBe('prev.xlsx')
+  })
+
+  it('shows a check that throws as a problem with the file and keeps Run off', async () => {
+    setup({ onInspect: () => Promise.reject(new Error('boom')) })
+    pickRaw([file('a.xlsx')])
+    fireEvent.change(screen.getByLabelText('Chọn báo cáo'), { target: { files: [file('p.xlsx')] } })
+    await screen.findByText(/Không đọc được file này như bảng tính/)
+    expect((runBtn() as HTMLButtonElement).disabled).toBe(true)
   })
 
   it('runs, shows per-file progress, the result table and a download that passes the report bytes', async () => {

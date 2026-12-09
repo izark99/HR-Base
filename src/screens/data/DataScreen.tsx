@@ -31,7 +31,7 @@ const browserDownload = (name: string, bytes: Uint8Array) => {
   a.href = url
   a.download = name
   a.click()
-  URL.revokeObjectURL(url)
+  setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 
 type Previous = { file: File; info: Inspected } | null
@@ -50,6 +50,7 @@ export function DataScreen({ pipeline, lookups, onLookups, onInspect, onRun, dow
   const [outcome, setOutcome] = useState<MonthlyOutcome | null>(null)
   const [failed, setFailed] = useState<string | null>(null)
   const rawInput = useRef<HTMLInputElement>(null)
+  const inspectSeq = useRef(0)
 
   const sourceLabel = (id: string) => {
     const s = pipeline.sources?.find((x) => x.id === id)
@@ -66,11 +67,17 @@ export function DataScreen({ pipeline, lookups, onLookups, onInspect, onRun, dow
     reset()
     setPrevious(null)
     setInspecting(true)
+    // Only the latest pick counts, and a check that throws is shown like any other problem with the file
+    const mine = ++inspectSeq.current
+    let info: Inspected
     try {
-      setPrevious({ file: f, info: await onInspect(f) })
-    } finally {
-      setInspecting(false)
+      info = await onInspect(f)
+    } catch (e) {
+      info = { ok: false, code: 'UNREADABLE', message: e instanceof Error ? e.message : String(e), params: {} }
     }
+    if (mine !== inspectSeq.current) return
+    setPrevious({ file: f, info })
+    setInspecting(false)
   }
   const addFiles = (list: FileList | File[] | null) => {
     if (!list) return
@@ -78,8 +85,13 @@ export function DataScreen({ pipeline, lookups, onLookups, onInspect, onRun, dow
     const incoming = [...list]
     const fit = incoming.filter((f) => f.size <= MAX_BYTES)
     const merged = [...files.filter((f) => !fit.some((n) => n.name === f.name)), ...fit]
-    setFiles(merged.slice(0, MAX_FILES))
-    setSkipped(fit.length < incoming.length ? 'big' : merged.length > MAX_FILES ? 'many' : null)
+    // Over the cap the whole batch is refused: a silently shortened list would give a report with months missing
+    if (merged.length > MAX_FILES) {
+      setSkipped('many')
+      return
+    }
+    setFiles(merged)
+    setSkipped(fit.length < incoming.length ? 'big' : null)
   }
   const onDrop = (e: DragEvent) => {
     e.preventDefault()
