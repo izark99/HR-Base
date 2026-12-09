@@ -163,7 +163,8 @@ const DATA_QUALITY: Rule[] = [
     `SELECT DISTINCT p.period, p.employee_id FROM pay p WHERE NOT EXISTS (SELECT 1 FROM hc h WHERE h.period = p.period AND h.employee_id = p.employee_id)`),
   rule('double_payroll', 'warn', 'Có trong hai bảng lương', 'In both payrolls',
     'Nhân viên có trong cả bảng lương văn phòng và kinh doanh cùng tháng; cả hai khoản đều được tính.', 'Employees in both payrolls in one month; both amounts are counted.',
-    `SELECT period, employee_id FROM pay GROUP BY period, employee_id HAVING count(DISTINCT source) FILTER (WHERE source IN ('PAY_OFFICE', 'PAY_SALES')) = 2`),
+    `SELECT period, employee_id FROM pay GROUP BY period, employee_id
+HAVING bool_or('+' || source || '+' LIKE '%+PAY_OFFICE+%') AND bool_or('+' || source || '+' LIKE '%+PAY_SALES+%')`),
   rule('negative_amounts', 'info', 'Có khoản âm', 'Negative amounts',
     'Nhân viên có khoản thu nhập âm trong tháng (truy thu, điều chỉnh); số âm được giữ nguyên.', 'Employees with a negative amount in a month (back pay, corrections); negatives are kept.',
     `SELECT DISTINCT period, employee_id FROM pay WHERE amount < 0`),
