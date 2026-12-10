@@ -157,3 +157,16 @@ ol.steps{margin:0;padding:0;list-style:none;gap:var(--space-2)}
 .drop input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .file-col{width:260px;flex:none}
 .state-col{width:140px;flex:none;text-align:right}
+
+/* ---------- dashboard (T4.2) ---------- */
+.dash{--dash-row:calc(var(--control-md) + var(--space-2));display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:var(--dash-row);gap:var(--space-5)}
+.dash>*{min-width:0;min-height:0}
+.dash .card,.dash .kpi{height:100%;overflow:hidden}
+.chart-box{flex:1;min-height:0;min-width:0}
+.kpi .cap{font:var(--text-caption);color:var(--ux-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .cap.good{color:var(--ux-mint)}.kpi .cap.bad{color:var(--ux-danger)}
+.kpi .spark{height:var(--space-6);margin-top:auto}
+.kpi .spark path{fill:none;stroke:var(--chart-1);stroke-width:2}
+.dash-tabs{display:flex;gap:var(--space-2)}
+.heat td.r{font-variant-numeric:tabular-nums}
+.note-text p{margin:0 0 var(--space-3)}

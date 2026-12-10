@@ -15,6 +15,7 @@ import { runMetricTest, type TestResult, type TestTable } from '../semantic/test
 import type { SqlEngine } from '../pipeline/sql'
 import { addReportFile, clearLibrary, listLibrary, loadYears, removeYear, type AddFileResult, type AddOptions, type LibraryEntry } from '../library/core'
 import { opfsStore } from '../library/opfs-store'
+import { DashboardSession, type Query, type SessionResult } from '../dashboard/session'
 import { Engine, type Row } from './engine'
 
 let engine: Engine | null = null
@@ -37,6 +38,12 @@ const scratchSql = (): Promise<SqlEngine> => {
   }))
   return scratch
 }
+
+/** The dashboard's engine: every loaded year in one locked in-memory DuckDB, rebuilt only when the library or the config changes. */
+const dashboard = new DashboardSession(async () => {
+  const e = await Engine.open(':memory:', { lock: true })
+  return { exec: (sql) => e.exec(sql), query: (sql) => e.query(sql), interrupt: () => e.interrupt(), close: () => e.close() }
+}, opfsStore())
 
 const api = {
   ping: () => 'pong' as const,
@@ -104,6 +111,7 @@ const api = {
   libraryClear: (): Promise<void> => clearLibrary(opfsStore()),
   /** The data of every loaded year, oldest first (the dashboard computes over all of them, R28). */
   libraryYears: (): Promise<YearData[]> => loadYears(opfsStore()),
+  dashboardRun: (semantic: SemanticConfig, queries: Query[], lang: Lang): Promise<SessionResult> => dashboard.run(semantic, queries, lang),
   engineExec: (sql: string): Promise<void> => need().exec(sql),
   engineQuery: (sql: string): Promise<Row[]> => need().query(sql),
   engineLoadCsv: (table: string, csv: string): Promise<void> => need().loadCsv(table, csv),

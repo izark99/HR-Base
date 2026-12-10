@@ -105,6 +105,11 @@ export interface DashboardCard {
   top_n?: number
   comparison?: 'sply' | 'previous' | 'none'
   sparkline?: boolean
+  /** Metrics on the right axis of a combo chart. */
+  secondary?: string[]
+  /** Time step when there is no category dimension (default month). */
+  grain?: 'month' | 'quarter' | 'year'
+  sort?: 'dimension' | 'value_desc' | 'value_asc'
   text?: Label
 }
 export interface DashboardConfig {

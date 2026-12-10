@@ -66,6 +66,9 @@
                 "top_n": { "type": "integer", "minimum": 1, "maximum": 100 },
                 "comparison": { "enum": ["sply", "previous", "none"] },
                 "sparkline": { "type": "boolean" },
+                "secondary": { "$ref": "common.json#/$defs/idList", "description": "Metrics drawn on the right axis of a combo chart." },
+                "grain": { "enum": ["month", "quarter", "year"], "description": "Time step of a chart or table that has no category dimension (default month)." },
+                "sort": { "enum": ["dimension", "value_desc", "value_asc"], "description": "Order of the categories of a dimension chart or table." },
                 "text": { "$ref": "common.json#/$defs/label" }
               }
             }

@@ -1,0 +1,130 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import type { DashboardConfig, SemanticConfig } from '../config/types'
+import { I18nProvider } from '../i18n/I18nProvider'
+import { DashboardScreen } from './DashboardScreen'
+import type { Query, SessionResult } from './session'
+
+const built: Record<string, unknown>[] = []
+vi.mock('./palette', () => ({
+  usePalette: () => ({ series: ['a', 'b', 'c', 'd', 'e'], text: 't', muted: 'm', line: 'l', surface: 's' }),
+}))
+vi.mock('./EChart', () => ({
+  usePalette: () => ({ series: ['a', 'b', 'c', 'd', 'e'], text: 't', muted: 'm', line: 'l', surface: 's' }),
+  EChart: ({ build, label }: { build: (w: number) => Record<string, unknown>; label: string }) => {
+    built.push(build(600))
+    return <div role="img" aria-label={label} />
+  },
+}))
+
+const L = (s: string) => ({ vi: s, en: s })
+const m = (id: string, better: boolean, behaviour: 'stock' | 'flow' = 'stock') => ({ id, label: L(id), tier: 1 as const, time_behaviour: behaviour, higher_is_better: better, format: { kind: 'number' as const, decimals: 0 }, form: { dataset: 'd', aggregation: 'count' as const } })
+const semantic: SemanticConfig = {
+  datasets: [{ id: 'd', label: L('d'), table: 'hc' }],
+  dimensions: [{ id: 'sector', label: L('Sector'), dataset: 'd', column: 'sector' }],
+  metrics: [m('headcount', true), m('leavers', false, 'flow')],
+}
+const dashboard: DashboardConfig = {
+  time_defaults: { window: 'ytd', compare: 'sply' },
+  pages: [
+    {
+      id: 'p1', title: L('Overview'),
+      cards: [
+        { id: 'k1', type: 'kpi', metric: 'headcount', title: L('People'), grid: { x: 0, y: 0, w: 3, h: 3 } },
+        { id: 'k2', type: 'kpi', metric: 'leavers', title: L('Gone'), grid: { x: 3, y: 0, w: 3, h: 3 } },
+        { id: 'c1', type: 'chart', chart: 'bar', metrics: ['headcount', 'leavers'], title: L('Chart'), grid: { x: 0, y: 3, w: 6, h: 5 } },
+        { id: 't1', type: 'table', metrics: ['headcount'], dimension: 'sector', title: L('Table'), grid: { x: 6, y: 3, w: 6, h: 5 } },
+        { id: 'x1', type: 'text', title: L('Notes'), text: L('First line\n\nSecond line'), grid: { x: 0, y: 8, w: 12, h: 2 } },
+        { id: 'bad', type: 'kpi', metric: 'ghost', title: L('Broken'), grid: { x: 6, y: 0, w: 3, h: 3 } },
+      ],
+    },
+    { id: 'p2', title: L('Second'), cards: [{ id: 'k3', type: 'kpi', metric: 'headcount', title: L('Other page'), grid: { x: 0, y: 0, w: 3, h: 3 } }] },
+  ],
+}
+const months = ['2024-01', '2024-02', '2025-01', '2025-02']
+const value = (id: string, p: string) => (id === 'headcount' ? (p.startsWith('2025') ? 62 : 60) : p.startsWith('2025') ? 3 : 1)
+const answer = (queries: Query[]): SessionResult => ({
+  months,
+  results: queries.map((q) => months.flatMap((p) => (q.dims.length === 0 ? [{ period: p, ...Object.fromEntries(q.metrics.map((id) => [`m_${id}`, value(id, p)])) }] : ['A', 'B'].map((s) => ({ period: p, d_sector: s, ...Object.fromEntries(q.metrics.map((id) => [`m_${id}`, value(id, p)])) }))))),
+})
+const view = (load: (q: Query[], l: 'vi' | 'en') => Promise<SessionResult>, cfg = dashboard) =>
+  render(<I18nProvider><DashboardScreen dashboard={cfg} semantic={semantic} load={load} /></I18nProvider>)
+
+describe('DashboardScreen', () => {
+  it('shows a skeleton while loading, then KPI values with their comparison and the window in the subtitle', async () => {
+    let release: (r: SessionResult) => void = () => undefined
+    view((q) => new Promise((res) => { release = () => res(answer(q)) }))
+    expect(screen.getByLabelText('Đang tính các chỉ số').getAttribute('aria-busy')).toBe('true')
+    release(answer([]))
+    expect(await screen.findByText('People')).toBeTruthy()
+    expect(screen.getByText('2025-01–2025-02 so với 2024-01–2024-02')).toBeTruthy()
+  })
+
+  it('KPI: value, change against the same period last year, tone by "higher is better" (not by sign)', async () => {
+    view((q) => Promise.resolve(answer(q)))
+    const people = (await screen.findByText('People')).closest('.kpi') as HTMLElement
+    expect(within(people).getByText('62')).toBeTruthy()
+    const cap = within(people).getByText(/\+2 so với 2024-01–2024-02/)
+    expect(cap.className).toContain('good')
+    // leavers rose from 2 to 6 over the window: up, but lower is better, so it is bad
+    const gone = screen.getByText('Gone').closest('.kpi') as HTMLElement
+    expect(within(gone).getByText(/\+4 so với/).className).toContain('bad')
+  })
+
+  it('a card that cannot be calculated shows its own error and the other cards still draw', async () => {
+    view((q) => Promise.resolve(answer(q.filter((x) => !x.metrics.includes('ghost')))))
+    expect(await screen.findByText(/Thẻ này không tính được/)).toBeTruthy()
+    expect(screen.getByText('People')).toBeTruthy()
+  })
+
+  it('chart cards get an option with the card width; table cards show categories; text cards show paragraphs', async () => {
+    built.length = 0
+    view((q) => Promise.resolve(answer(q)))
+    await screen.findByText('People')
+    await waitFor(() => expect(built.length).toBeGreaterThan(0))
+    const option = built[0] as { legend?: unknown; series: unknown[] }
+    expect(option.series).toHaveLength(2)
+    expect(option.legend).toBeDefined()
+    const table = screen.getByText('Table').closest('section') as HTMLElement
+    expect(within(table).getByText('A')).toBeTruthy()
+    expect(within(table).getByText('B')).toBeTruthy()
+    expect(screen.getByText('First line')).toBeTruthy()
+    expect(screen.getByText('Second line')).toBeTruthy()
+  })
+
+  it('places cards on the 12-column grid from their config', async () => {
+    view((q) => Promise.resolve(answer(q)))
+    const k2 = (await screen.findByText('Gone')).closest('.kpi') as HTMLElement
+    expect(k2.style.gridColumn).toBe('4 / span 3')
+    expect(k2.style.gridRow).toBe('1 / span 3')
+  })
+
+  it('page tabs switch the cards without a new query', async () => {
+    const load = vi.fn((q: Query[]) => Promise.resolve(answer(q)))
+    view(load)
+    await screen.findByText('People')
+    const calls = load.mock.calls.length
+    screen.getByRole('tab', { name: 'Second' }).click()
+    expect(await screen.findByText('Other page')).toBeTruthy()
+    expect(screen.queryByText('People')).toBeNull()
+    expect(load.mock.calls.length).toBe(calls)
+  })
+
+  it('nothing loaded: says so and links to the reports screen', async () => {
+    view(() => Promise.resolve({ months: [], results: [] }))
+    expect(await screen.findByText('Chưa có báo cáo năm nào được nạp')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Mở trang Báo cáo năm' }).getAttribute('href')).toBe('#reports')
+  })
+
+  it('a failed load is an alert with the message and a link to the metric configuration', async () => {
+    view(() => Promise.reject(new Error('Binder Error: boom')))
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain('boom')
+    expect(within(alert).getByRole('link').getAttribute('href')).toBe('#metrics')
+  })
+
+  it('a config without pages says so', async () => {
+    view((q) => Promise.resolve(answer(q)), {})
+    expect(await screen.findByText('Cấu hình chưa có trang nào.')).toBeTruthy()
+  })
+})

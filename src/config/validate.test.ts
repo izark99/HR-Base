@@ -95,6 +95,37 @@ describe('config bundle validation', () => {
     expect(msg).toMatch(/ghost_report/)
     expect(msg).toMatch(/ghost_ds/)
   })
+  describe('dashboard card rules', () => {
+    const withCard = (card: Record<string, unknown>) => {
+      const b = good()
+      set(b, 'dashboard.pages.0.cards', [{ id: 'x', grid: { x: 0, y: 0, w: 4, h: 4 }, ...card }])
+      return validateConfigBundle(b).join('\n')
+    }
+    it('accepts a combo with metrics and secondary, a donut with one metric and a dimension, a text card without a metric', () => {
+      expect(withCard({ type: 'chart', chart: 'combo', metrics: ['headcount'], secondary: ['turnover'] })).toBe('')
+      expect(withCard({ type: 'chart', chart: 'donut', metrics: ['headcount'], dimension: 'dept' })).toBe('')
+      expect(withCard({ type: 'text', text: L('Notes') })).toBe('')
+    })
+    it('a secondary metric must exist, and a combo needs metrics and secondary', () => {
+      expect(withCard({ type: 'chart', chart: 'combo', metrics: ['headcount'], secondary: ['ghost2'] })).toMatch(/ghost2/)
+      expect(withCard({ type: 'chart', chart: 'combo', metrics: ['headcount'] })).toMatch(/combo.*secondary/)
+      expect(withCard({ type: 'chart', chart: 'combo', secondary: ['turnover'] })).toMatch(/combo.*metrics|needs a metric/)
+    })
+    it('a donut needs exactly one metric and a dimension', () => {
+      expect(withCard({ type: 'chart', chart: 'donut', metrics: ['headcount', 'leavers'], dimension: 'dept' })).toMatch(/donut.*one metric/)
+      expect(withCard({ type: 'chart', chart: 'donut', metrics: ['headcount'] })).toMatch(/donut.*dimension/)
+    })
+    it('kpi, chart and table cards need a metric', () => {
+      for (const type of ['kpi', 'chart', 'table']) expect(withCard({ type })).toMatch(/needs a metric/)
+    })
+    it('a dimension and a series must belong to the dataset of the metrics', () => {
+      const b = good()
+      set(b, 'semantic.datasets', [{ id: 'hc', label: L('Headcount'), table: 'hc' }, { id: 'pay', label: L('Pay'), table: 'pay' }])
+      set(b, 'semantic.dimensions', [{ id: 'dept', label: L('Department'), dataset: 'hc', column: 'dept' }, { id: 'item', label: L('Item'), dataset: 'pay', column: 'item' }])
+      set(b, 'dashboard.pages.0.cards', [{ id: 'x', type: 'chart', chart: 'bar', grid: { x: 0, y: 0, w: 4, h: 4 }, metrics: ['headcount'], dimension: 'item' }])
+      expect(validateConfigBundle(b).join('\n')).toMatch(/dimension "item".*dataset "pay".*"hc"/)
+    })
+  })
   it('reports expression references to unknown metrics and dimensions', () => {
     const b = good()
     set(b, 'semantic.metrics.3.expression', '{{nope}} / {{ghost:prev}} / [[nodim]]')
@@ -118,5 +149,14 @@ describe('config bundle validation', () => {
     const { schema_version: _drop, ...rest } = good()
     void _drop
     expect(validateConfigBundle(rest).join('\n')).toMatch(/schema_version/)
+  })
+})
+
+describe('the default dashboard preset', () => {
+  it('is valid against the default semantic preset (schema, cross references, card rules)', async () => {
+    const { DEFAULT_DASHBOARD } = await import('./presets/dashboard')
+    const { DEFAULT_SEMANTIC, SEMANTIC_LOOKUP_IDS } = await import('./presets/semantic')
+    const semantic = { ...DEFAULT_SEMANTIC, lookups: SEMANTIC_LOOKUP_IDS.map((id) => ({ id, rows: [] })) }
+    expect(validateConfigBundle({ schema_version: 1, semantic, dashboard: DEFAULT_DASHBOARD })).toEqual([])
   })
 })

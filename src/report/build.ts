@@ -16,7 +16,12 @@ export class YearLoadError extends Error {}
 
 /** Loads the year's base tables, lookups and settings and creates the semantic views. Returns the dataset tables. */
 export async function loadYear(sql: SqlEngine, semantic: SemanticConfig, year: YearData): Promise<string[]> {
-  const base = toBaseTables([year])
+  return loadYears(sql, semantic, [year])
+}
+
+/** The same for several years at once: the dashboard computes over every loaded year (R28). */
+export async function loadYears(sql: SqlEngine, semantic: SemanticConfig, years: readonly YearData[]): Promise<string[]> {
+  const base = toBaseTables(years)
   for (const t of ['hc', 'pay_items', 'grade'] as const) {
     const rows = base[t]
     // A table without rows still needs its columns for the views

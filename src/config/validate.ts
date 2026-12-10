@@ -70,8 +70,33 @@ export function crossReferenceErrors(b: ConfigBundle): string[] {
       for (const m of c.metrics ?? []) need(metrics, m, 'metric', where)
       need(dims, c.dimension, 'dimension', where)
       need(dims, c.series, 'dimension', where)
+      for (const m of c.secondary ?? []) need(metrics, m, 'metric', where)
+      cardRules(c, where, b, errors)
     }
   return errors
+}
+
+/** Rules a card must meet to draw anything (DESIGN "Chart card", SPEC "Feature catalog"). */
+function cardRules(c: NonNullable<NonNullable<ConfigBundle['dashboard']>['pages']>[number]['cards'] extends (infer C)[] | undefined ? C : never, where: string, b: ConfigBundle, errors: string[]): void {
+  const primary = c.metrics && c.metrics.length > 0 ? c.metrics : c.metric ? [c.metric] : []
+  if (c.type !== 'text' && primary.length === 0) errors.push(`${where}: a ${c.type} card needs a metric`)
+  if (c.chart === 'combo') {
+    if ((c.secondary ?? []).length === 0) errors.push(`${where}: a combo chart needs secondary metrics for the right axis`)
+  }
+  if (c.chart === 'donut') {
+    if (primary.length !== 1) errors.push(`${where}: a donut chart needs exactly one metric`)
+    if (!c.dimension) errors.push(`${where}: a donut chart needs a dimension`)
+  }
+  // A dimension is a column of one dataset, so it can only split metrics that read that dataset
+  const datasetOf = (id: string) => b.semantic?.metrics?.find((m) => m.id === id)?.form?.dataset
+  for (const dimId of [c.dimension, c.series]) {
+    const dim = b.semantic?.dimensions?.find((d) => d.id === dimId)
+    if (!dim) continue
+    for (const m of [...primary, ...(c.secondary ?? [])]) {
+      const ds = datasetOf(m)
+      if (ds && ds !== dim.dataset) errors.push(`${where}: dimension "${dim.id}" belongs to dataset "${dim.dataset}" but metric "${m}" reads dataset "${ds}"`)
+    }
+  }
 }
 
 /** Schema check plus cross references. Returns a list of readable errors; empty means valid. */
