@@ -1,6 +1,6 @@
 # Progress
 
-STATUS: PHASE 4 IN PROGRESS (T4.9 done, PR next)
+STATUS: PHASE 4 DONE - PR open https://github.com/izark99/HR-Base/pull/7 (not merged; owner decides)
 
 ## Phase 0: Foundation and spike (gate G0)
 
