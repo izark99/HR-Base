@@ -17,6 +17,7 @@ import { ReportScreen } from './screens/report/ReportScreen'
 import type { YearData } from './report/contract'
 import { runMonthlyUpdate, withLookups } from './report/monthly-run'
 import { createDataClient, type DataClient } from './workers/data-client'
+import { BuilderScreen } from './screens/builder/BuilderScreen'
 import { createReportClient, type ReportClient } from './workers/report-client'
 
 const emptyLookups = (): Lookups => Object.fromEntries([...new Set<string>([...DEFAULT_LOOKUP_IDS, ...SEMANTIC_LOOKUP_IDS])].map((id) => [id, []]))
@@ -28,9 +29,9 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
   const [lookups, setLookups] = useState<Lookups>(emptyLookups)
   const [semantic, setSemantic] = useState<SemanticConfig>(DEFAULT_SEMANTIC)
   const [report, setReport] = useState<ReportConfig>(DEFAULT_REPORT)
-  const [dashboard] = useState<DashboardConfig>(DEFAULT_DASHBOARD)
+  const [dashboard, setDashboard] = useState<DashboardConfig>(DEFAULT_DASHBOARD)
   const limit = dashboard.report_limit ?? DEFAULT_REPORT_LIMIT
-  const routeOf = () => (window.location.hash === '#dashboard' ? 'dashboard' : window.location.hash === '#reports' ? 'reports' : window.location.hash === '#metrics' ? 'metrics' : window.location.hash === '#report' ? 'report' : window.location.hash === '#data' ? 'data' : 'pipeline')
+  const routeOf = () => (window.location.hash === '#dashboard' ? 'dashboard' : window.location.hash === '#reports' ? 'reports' : window.location.hash === '#metrics' ? 'metrics' : window.location.hash === '#report' ? 'report' : window.location.hash === '#builder' ? 'builder' : window.location.hash === '#data' ? 'data' : 'pipeline')
   const [route, setRoute] = useState(routeOf)
   useEffect(() => {
     const on = () => setRoute(routeOf())
@@ -175,6 +176,9 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
           <a href="#report" className={route === 'report' ? 'on' : ''} aria-current={route === 'report' ? 'page' : undefined}>
             {t('nav.report')}
           </a>
+          <a href="#builder" className={route === 'builder' ? 'on' : ''} aria-current={route === 'builder' ? 'page' : undefined}>
+            {t('nav.builder')}
+          </a>
         </nav>
       </aside>
       <main className="main">
@@ -191,6 +195,8 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
           <DataScreen pipeline={pipeline} lookups={lookups} onLookups={setLookups} onInspect={inspect} onRun={runUpdate} />
         ) : route === 'metrics' ? (
           <MetricsScreen value={semantic} onChange={setSemantic} hasData={false} onRunTest={runTest} onCheck={check} />
+        ) : route === 'builder' ? (
+          <BuilderScreen value={dashboard} onChange={setDashboard} semantic={semantic} />
         ) : route === 'report' ? (
           <ReportScreen value={report} onChange={setReport} semantic={semantic} onPreview={previewReport} />
         ) : (
