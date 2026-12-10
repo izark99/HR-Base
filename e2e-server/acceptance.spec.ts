@@ -97,6 +97,8 @@ async function monthlyRun(page: Page, previous: string | null, files: string[], 
     await expect(page.getByRole('button', { name: 'Replace file' })).toBeVisible()
   } else if (await page.getByRole('button', { name: 'Start over' }).isEnabled()) await page.getByRole('button', { name: 'Start over' }).click()
   await page.getByLabel('Choose raw files').setInputFiles(files)
+  // a whole year of files is read before the run can start
+  await expect(page.getByRole('button', { name: 'Run update' })).toBeEnabled({ timeout: 120_000 })
   await page.getByRole('button', { name: 'Run update' }).click()
   await expect(page.getByRole('status').filter({ hasText: covers })).toBeVisible({ timeout: 180_000 })
   return downloadAs(page, () => page.getByRole('button', { name: /^Download report_/ }).first().click(), name)
