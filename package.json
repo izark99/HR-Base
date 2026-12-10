@@ -22,7 +22,7 @@
     "gate:g2": "node scripts/gate-g2.mjs",
     "gate:g3": "node scripts/gate-g3.mjs",
     "e2e:server": "playwright test -c playwright.server.config.ts --trace off",
-    "acceptance": "playwright test -c playwright.acceptance.config.ts --trace off"
+    "acceptance": "node scripts/acceptance.mjs"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",
