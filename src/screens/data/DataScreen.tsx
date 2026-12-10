@@ -12,7 +12,7 @@ import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import type { Lookups } from '../pipeline/PipelineScreen'
 
-export const MAX_FILES = 50
+export const MAX_FILES = 100
 export const MAX_BYTES = 30 * 1024 * 1024
 
 export interface DataScreenProps {
