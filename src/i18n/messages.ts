@@ -383,6 +383,18 @@ export const MESSAGES = {
   'dash.cardError': { vi: 'Thẻ này không tính được', en: 'This card could not be calculated' },
   'dash.others': { vi: 'Khác', en: 'Others' },
   'dash.window': { vi: 'đến', en: 'as of' },
+  'dash.asOf': { vi: 'Đến tháng', en: 'As of' },
+  'dash.view': { vi: 'Khoảng thời gian', en: 'View' },
+  'dash.compare': { vi: 'So sánh với', en: 'Compare to' },
+  'dash.reset': { vi: 'Đặt lại', en: 'Reset' },
+  'dash.view.month': { vi: 'Tháng', en: 'Month' },
+  'dash.view.qtd': { vi: 'QTD', en: 'QTD' },
+  'dash.view.ytd': { vi: 'YTD', en: 'YTD' },
+  'dash.view.12m': { vi: '12T', en: '12M' },
+  'dash.view.year': { vi: 'Năm', en: 'Year' },
+  'dash.cmp.sply': { vi: 'Cùng kỳ năm trước', en: 'Same period last year' },
+  'dash.cmp.previous': { vi: 'Kỳ trước', en: 'Previous period' },
+  'dash.cmp.none': { vi: 'Không so sánh', en: 'None' },
   'money.unit': { vi: 'Đơn vị tiền', en: 'Money unit' },
 } as const satisfies Record<string, Label>
 

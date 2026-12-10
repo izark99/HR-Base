@@ -10,7 +10,9 @@ import { cardQuery, computeCard, queryKey, type CardData, type Matrix, type Time
 import { EChart } from './EChart'
 import { usePalette } from './palette'
 import type { Query, SessionResult } from './session'
-import { addMonths, monthsOfWindow } from '../semantic/windows'
+import { compareWindow, monthsOfWindow, type Compare, type View } from '../semantic/windows'
+import { Dropdown } from '../ui/Dropdown'
+import { captionOf, defaultTime, windowWords } from './time'
 
 export interface DashboardScreenProps {
   dashboard: DashboardConfig
@@ -28,10 +30,9 @@ type State = { status: 'loading' } | Answer
 
 const NO_PAGES: NonNullable<DashboardConfig['pages']> = []
 const NO_MONTHS: string[] = []
-const span = (months: string[]) => (months.length === 0 ? '' : months.length === 1 ? months[0] ?? '' : `${months[0]}–${months.at(-1)}`)
 
 export function DashboardScreen({ dashboard, semantic, load, version = '' }: DashboardScreenProps) {
-  const { t, lang, label, unit } = useI18n()
+  const { t, lang, label } = useI18n()
   const pages = dashboard.pages ?? NO_PAGES
   const [pageId, setPageId] = useState(pages[0]?.id ?? '')
   const page = pages.find((p) => p.id === pageId) ?? pages[0]
@@ -61,21 +62,37 @@ export function DashboardScreen({ dashboard, semantic, load, version = '' }: Das
   const state: State = settled && settled.inputs === inputs ? settled : { status: 'loading' }
 
   const months = state.status === 'ready' ? state.result.months : NO_MONTHS
-  const time: TimeState | null = useMemo(() => {
-    const last = months.at(-1)
-    if (!last) return null
-    const w = dashboard.time_defaults?.window
-    return { asOf: last, view: w === undefined || w === 'as_of' ? (w === 'as_of' ? 'month' : 'ytd') : w, compare: dashboard.time_defaults?.compare ?? 'sply' }
-  }, [months, dashboard.time_defaults])
+  const [picked, setPicked] = useState<Partial<TimeState>>({})
+  const base = useMemo(() => defaultTime(months, dashboard.time_defaults), [months, dashboard.time_defaults])
+  const time: TimeState | null = base ? { ...base, ...picked } : null
 
   const subtitle = (() => {
     if (!time) return ''
     const cur = monthsOfWindow(time.view, time.asOf)
-    const base = `${span(cur)}`
-    if (time.compare === 'none') return base
-    const prior = time.compare === 'sply' ? cur.map((p) => addMonths(p, -12)) : null
-    return prior ? `${base} ${t('dash.vs')} ${span(prior)}` : base
+    const prior = compareWindow(time.view, time.asOf, time.compare)
+    return prior ? `${windowWords(cur, lang)} ${t('dash.vs')} ${windowWords(prior, lang)}` : windowWords(cur, lang)
   })()
+  const VIEWS: View[] = ['month', 'qtd', 'ytd', '12m', 'year']
+  const COMPARES: Compare[] = ['sply', 'previous', 'none']
+  const controls = time ? (
+    <div className="row time-row">
+      <Dropdown label={t('dash.asOf')} value={time.asOf} options={[...months].reverse().map((p) => ({ value: p, label: windowWords([p], lang) }))} onChange={(v) => setPicked((x) => ({ ...x, asOf: v }))} />
+      <div className="field">
+        <span className="lbl" id="dash-view">{t('dash.view')}</span>
+        <div className="seg" role="radiogroup" aria-labelledby="dash-view">
+          {VIEWS.map((v) => (
+            <button key={v} type="button" role="radio" aria-checked={time.view === v} className={time.view === v ? 'on' : ''} onClick={() => setPicked((x) => ({ ...x, view: v }))}>
+              {t(`dash.view.${v}`)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <Dropdown label={t('dash.compare')} value={time.compare} options={COMPARES.map((c) => ({ value: c, label: t(`dash.cmp.${c}`) }))} onChange={(v) => setPicked((x) => ({ ...x, compare: v as Compare }))} />
+      <Button variant="ghost" disabled={Object.keys(picked).length === 0} onClick={() => setPicked({})}>
+        {t('dash.reset')}
+      </Button>
+    </div>
+  ) : null
 
   const body = () => {
     if (!page) return <p className="small muted">{t('dash.noPages')}</p>
@@ -110,7 +127,6 @@ export function DashboardScreen({ dashboard, semantic, load, version = '' }: Das
       </div>
     )
   }
-  void unit
   return (
     <div className="page">
       <div className="page-head">
@@ -119,6 +135,7 @@ export function DashboardScreen({ dashboard, semantic, load, version = '' }: Das
           <p className="small muted sub">{subtitle || (page ? label(page.title) : '')}</p>
         </div>
       </div>
+      {controls}
       {pages.length > 1 ? (
         <div className="dash-tabs" role="tablist" aria-label={t('dash.title')}>
           {pages.map((p) => (
@@ -168,9 +185,7 @@ function CardView({ card, semantic, result, queries, time }: { card: DashboardCa
   if (d.kind === 'kpi') {
     const c = d.comparison
     const tone = c?.change == null || c.change === 0 ? '' : (c.change > 0) === d.metric.higherIsBetter ? 'good' : 'bad'
-    const sign = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '')
-    const rate = d.metric.format.kind === 'percent'
-    const caption = c?.change == null ? '' : `${sign(c.change)}${formatValue(Math.abs(c.change), rate ? { ...d.metric.format, decimals: d.metric.format.decimals ?? 1 } : d.metric.format, fmt)}${rate ? ` ${lang === 'vi' ? 'điểm' : 'pt'}` : ''} ${t('dash.vs')} ${span(d.priorMonths ?? [])}`
+    const caption = c ? captionOf(c, d.metric.format, d.priorMonths ?? [], fmt) : ''
     return (
       <div className="kpi" style={style}>
         <span className="small muted">{title || d.metric.label}</span>

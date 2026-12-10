@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import type { DashboardConfig, SemanticConfig } from '../config/types'
 import { I18nProvider } from '../i18n/I18nProvider'
@@ -57,14 +57,14 @@ describe('DashboardScreen', () => {
     expect(screen.getByLabelText('Đang tính các chỉ số').getAttribute('aria-busy')).toBe('true')
     release(answer([]))
     expect(await screen.findByText('People')).toBeTruthy()
-    expect(screen.getByText('2025-01–2025-02 so với 2024-01–2024-02')).toBeTruthy()
+    expect(screen.getByText('T1–T2 2025 so với T1–T2 2024')).toBeTruthy()
   })
 
   it('KPI: value, change against the same period last year, tone by "higher is better" (not by sign)', async () => {
     view((q) => Promise.resolve(answer(q)))
     const people = (await screen.findByText('People')).closest('.kpi') as HTMLElement
     expect(within(people).getByText('62')).toBeTruthy()
-    const cap = within(people).getByText(/\+2 so với 2024-01–2024-02/)
+    const cap = within(people).getByText(/\+2 so với T1–T2 2024/)
     expect(cap.className).toContain('good')
     // leavers rose from 2 to 6 over the window: up, but lower is better, so it is bad
     const gone = screen.getByText('Gone').closest('.kpi') as HTMLElement
@@ -126,5 +126,47 @@ describe('DashboardScreen', () => {
   it('a config without pages says so', async () => {
     view((q) => Promise.resolve(answer(q)), {})
     expect(await screen.findByText('Cấu hình chưa có trang nào.')).toBeTruthy()
+  })
+
+  describe('time controls', () => {
+    const open = async () => {
+      const load = vi.fn((q: Query[]) => Promise.resolve(answer(q)))
+      view(load)
+      await screen.findByText('People')
+      return load
+    }
+    const pickOption = (dropdown: RegExp, option: string) => {
+      fireEvent.click(screen.getByRole('combobox', { name: dropdown }))
+      fireEvent.click(screen.getByRole('option', { name: option }))
+    }
+    it('defaults: as of the latest month, YTD, same period last year; Reset is disabled until something changes', async () => {
+      await open()
+      expect(screen.getByRole('radio', { name: 'YTD' }).getAttribute('aria-checked')).toBe('true')
+      expect((screen.getByRole('button', { name: 'Đặt lại' }) as HTMLButtonElement).disabled).toBe(true)
+      expect(screen.getByRole('combobox', { name: /So sánh với/ }).textContent).toContain('Cùng kỳ năm trước')
+    })
+    it('As of a earlier month recalculates every card and the sentence, without a new query', async () => {
+      const load = await open()
+      const calls = load.mock.calls.length
+      pickOption(/Đến tháng/, 'T1 2025')
+      expect(screen.getByText('T1 2025 so với T1 2024')).toBeTruthy()
+      expect(load.mock.calls.length).toBe(calls)
+    })
+    it('View changes the window: Month shows one month against the same month last year', async () => {
+      await open()
+      fireEvent.click(screen.getByRole('radio', { name: 'Tháng' }))
+      expect(screen.getByText('T2 2025 so với T2 2024')).toBeTruthy()
+      const gone = screen.getByText('Gone').closest('.kpi') as HTMLElement
+      expect(within(gone).getByText(/\+2 so với T2 2024/)).toBeTruthy()
+    })
+    it('Compare to None removes the comparison captions and the "vs" in the sentence; Reset brings the defaults back', async () => {
+      await open()
+      pickOption(/So sánh với/, 'Không so sánh')
+      expect(screen.getByText('T1–T2 2025')).toBeTruthy()
+      const people = screen.getByText('People').closest('.kpi') as HTMLElement
+      expect(within(people).queryByText(/so với/)).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: 'Đặt lại' }))
+      expect(screen.getByText('T1–T2 2025 so với T1–T2 2024')).toBeTruthy()
+    })
   })
 })
