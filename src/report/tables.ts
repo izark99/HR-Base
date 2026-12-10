@@ -184,12 +184,15 @@ export async function renderReport(sql: SqlEngine, semantic: SemanticConfig, rep
     if (!time) throw new ReportConfigError(`Block ${b.id}: a ${b.layout} table needs the time controls (dashboard export only)`)
     const headers = headersOf(b, lang)
     if (b.layout === 'compare') {
-      const prior = compareWindow(time.view, time.asOf, time.compare === 'none' ? 'sply' : time.compare) ?? []
+      // The block's own window and comparison win: the sheet is named after them (YTD vs same period last year)
+      const view = b.view ?? time.view
+      const mode = b.compare_to ?? time.compare
+      const prior = compareWindow(view, time.asOf, mode === 'none' ? 'sply' : mode) ?? []
       const rows: Cell[][] = []
       const formats: CellFormat[][] = []
       for (const i of b.items ?? []) {
         const m = metric(i.metric)
-        const cur = windowValue(m, all, byPeriod, monthsOfWindow(time.view, time.asOf))
+        const cur = windowValue(m, all, byPeriod, monthsOfWindow(view, time.asOf))
         const c = compareValues(cur, windowValue(m, all, byPeriod, prior), m)
         rows.push([label(i.label), c.current, c.prior, c.change, c.changePct])
         formats.push([TEXT, m.format, m.format, m.format, { kind: 'percent', decimals: 2 }])
@@ -201,7 +204,7 @@ export async function renderReport(sql: SqlEngine, semantic: SemanticConfig, rep
     const none = { vi: '', en: '' }
     const rows: Cell[][] = []
     const formats: CellFormat[][] = []
-    for (const w of trendWindows(time.view, time.asOf, years)) {
+    for (const w of trendWindows(b.view ?? time.view, time.asOf, years)) {
       const results = cols.map((c) => windowValue(metric(c.metric), all, byPeriod, w.periods))
       // The first column decides the months and whether the window is complete; a year without its data is not listed
       const lead = results[0]

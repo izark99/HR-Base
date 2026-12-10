@@ -78,6 +78,9 @@ export interface ReportBlock {
   layout?: 'monthly' | 'groups' | 'items' | 'compare' | 'trend'
   /** compare: headers of Current, Prior, Change, Change %; trend: headers of Months and Window. */
   labels?: Label[]
+  /** compare and trend: the window and the comparison this table always uses (the sheet's name says which); the screen supplies only the month. Without them the on-screen controls apply. */
+  view?: 'month' | 'qtd' | 'ytd' | '12m' | 'year'
+  compare_to?: 'sply' | 'previous' | 'none'
   /** trend: the words of the Window column. */
   window_labels?: { complete: Label; partial: Label }
   /** Months with a value for this metric are the rows (monthly); its last month is what `last` means. */

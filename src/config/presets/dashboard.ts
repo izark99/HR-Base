@@ -12,7 +12,7 @@ const TIME_BLOCKS: ReportBlock[] = [
   { id: 'time_title', type: 'title', text: L('Cửa sổ thời gian đến {as_of} so với cùng kỳ năm trước', 'Time window as of {as_of} vs same period last year') },
   { id: 'time_compare_title', type: 'title', text: L('So sánh', 'Ytd Compare') },
   {
-    id: 'time_compare', type: 'summary_table', table: 'tbl_ytd_compare', layout: 'compare', first_label: L('Chỉ số', 'Metric'),
+    id: 'time_compare', type: 'summary_table', table: 'tbl_ytd_compare', layout: 'compare', view: 'ytd', compare_to: 'sply', first_label: L('Chỉ số', 'Metric'),
     labels: [L('Hiện tại', 'Current'), L('Cùng kỳ năm trước', 'Same period last year'), L('Chênh lệch', 'Change'), L('Chênh lệch %', 'Change %')],
     items: [
       cmp('Nhân sự (cuối kỳ)', 'Headcount (end of period)', 'headcount'), cmp('Tuyển mới', 'Hires', 'hires'), cmp('Nghỉ việc', 'Leavers', 'leavers'),
@@ -22,7 +22,7 @@ const TIME_BLOCKS: ReportBlock[] = [
   },
   { id: 'time_trend_title', type: 'title', text: L('Xu hướng', 'Ytd Trend') },
   {
-    id: 'time_trend', type: 'summary_table', table: 'tbl_ytd_trend', layout: 'trend', first_label: L('Năm', 'Year'),
+    id: 'time_trend', type: 'summary_table', table: 'tbl_ytd_trend', layout: 'trend', view: 'ytd', first_label: L('Năm', 'Year'),
     labels: [L('Số tháng', 'Months'), L('Cửa sổ', 'Window')], window_labels: { complete: L('đủ', 'complete'), partial: L('thiếu', 'partial') },
     columns: [
       { label: L('Nhân sự (cuối kỳ)', 'Headcount (end of period)'), metric: 'headcount' }, { label: L('Tuyển mới', 'Hires'), metric: 'hires' }, { label: L('Nghỉ việc', 'Leavers'), metric: 'leavers' },

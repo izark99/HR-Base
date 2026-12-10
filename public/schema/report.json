@@ -185,6 +185,24 @@
                     }
                   },
                   "description": "trend: the words of the Window column"
+                },
+                "view": {
+                  "enum": [
+                    "month",
+                    "qtd",
+                    "ytd",
+                    "12m",
+                    "year"
+                  ],
+                  "description": "compare, trend: the window this table always uses; without it the dashboard's on-screen view applies"
+                },
+                "compare_to": {
+                  "enum": [
+                    "sply",
+                    "previous",
+                    "none"
+                  ],
+                  "description": "compare: the comparison this table always uses; without it the dashboard's on-screen comparison applies"
                 }
               }
             }

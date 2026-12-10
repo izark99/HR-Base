@@ -22,7 +22,7 @@ const YEARS: Record<string, string[]> = { A: ['2025'], B: ['2024', '2025'], C: [
 const GENERATED = '2026-12-10T08:00:00.000Z'
 const compare = (actual: string, expected: string) => spawnSync('python3', [join(TESTCASE_ROOT, 'compare_report.py'), actual, expected], { encoding: 'utf8' })
 
-async function exportFile(ds: string, semantic: SemanticConfig, name: string, dashboard: DashboardConfig = DEFAULT_DASHBOARD): Promise<{ file: string; bytes: Uint8Array }> {
+async function exportFile(ds: string, semantic: SemanticConfig, name: string, dashboard: DashboardConfig = DEFAULT_DASHBOARD, screen?: { view: 'month'; compare: 'previous' }): Promise<{ file: string; bytes: Uint8Array }> {
   const store = memoryStore()
   for (const y of YEARS[ds] ?? []) await addReport(store, { fileName: y, hash: `h${y}`, data: readYearlyReport(readSheets(expectedFile(ds, `report_${y}.xlsx`))) }, { limit: 5 })
   const sess = new DashboardSession(async () => ({ ...(await createNodeSql()), interrupt: () => undefined, close: () => Promise.resolve() }), store)
@@ -30,7 +30,7 @@ async function exportFile(ds: string, semantic: SemanticConfig, name: string, da
     const months = (await sess.run(semantic, [], 'en')).months
     const t = defaultTime(months, dashboard.time_defaults)
     if (!t) throw new Error('no months')
-    const model = await sess.exportModel(semantic, dashboard, { lang: 'en', time: { asOf: t.asOf, view: t.view, compare: t.compare }, generatedAt: GENERATED, configVersion: 3 })
+    const model = await sess.exportModel(semantic, dashboard, { lang: 'en', time: { asOf: t.asOf, view: screen?.view ?? t.view, compare: screen?.compare ?? t.compare }, generatedAt: GENERATED, configVersion: 3 })
     const bytes = await writeReport(model)
     mkdirSync(OUT, { recursive: true })
     const file = join(OUT, name)
@@ -73,6 +73,15 @@ describe('dataset A with the turnover denominator changed (acceptance step 9)', 
     process.stdout.write(`A alt: ${r.stdout}`)
     expect(r.stdout + r.stderr).toContain('REPORT OK')
     expect(r.status).toBe(0)
+  }, 300_000)
+})
+
+describe('the Time comparison sheet does not follow the on-screen window', () => {
+  it('with View = Month and Compare = Previous period on screen, tbl_ytd_compare and tbl_ytd_trend are still YTD vs the same period last year (REPORT OK)', async () => {
+    const { file } = await exportFile('C', datasetSemantic('C'), 'C_dashboard_month_previous.xlsx', DEFAULT_DASHBOARD, { view: 'month', compare: 'previous' })
+    const r = compare(file, expectedFile('C', 'dashboard_expected.xlsx'))
+    process.stdout.write(`C (month, previous on screen): ${r.stdout}`)
+    expect(r.stdout + r.stderr).toContain('REPORT OK')
   }, 300_000)
 })
 

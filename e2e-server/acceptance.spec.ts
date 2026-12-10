@@ -117,6 +117,9 @@ async function buildYear(page: Page, ds: Dataset, year: string, months: string[]
     const covers = `${first.slice(0, 4)}-${first.slice(4)}–${year}-${m.slice(4)}`
     report = await monthlyRun(page, report, files, covers, `${ds.id}_report_${year}_${m}.xlsx`)
     if (v2) {
+      // R12 shown per file: the revised file's rows say Replaced, the headcount file loaded twice says Unchanged
+      await expect(page.getByRole('row', { name: new RegExp(`${v2.replace('.', '\\.')}.*Replaced`) })).toBeVisible()
+      await expect(page.getByRole('row', { name: new RegExp(`NHANSU_${m}\\.xlsx.*Unchanged`) })).toBeVisible()
       // R12: within the run `_v2` replaced the first file. R28: the same month again on top of the report that already
       // holds it replaces that month and shows the notice; the report must not change
       report = await monthlyRun(page, report, files, covers, `${ds.id}_report_${year}_${m}_again.xlsx`)
@@ -152,6 +155,9 @@ test.describe.serial('acceptance', () => {
     const reports: string[] = []
     for (const y of ds.years) reports.push(await buildYear(page, ds, y.year, y.months))
     compare(reports[0] as string, 'A', 'report_2025.xlsx')
+    // 4 (second half) a one-run build of the year from every raw file gives the same file
+    const oneRun = await monthlyRun(page, null, raw('A', () => true), '2025-01–2025-12', 'A_report_2025_one_run.xlsx')
+    compare(oneRun, 'A', 'report_2025.xlsx')
 
     // 5 dashboard over the report equals dashboard_expected.xlsx (its Data quality table holds the seeded issues)
     await loadReports(page, reports)
