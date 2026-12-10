@@ -6,10 +6,11 @@ import { Banner } from '../ui/Banner'
 import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
 import { buildOption } from './chart-option'
-import { cardQuery, computeCard, queryKey, type CardData, type Matrix, type TimeState } from './compute'
+import { cardQuery, computeCard, queryKey, unfilteredBy, type CardData, type Matrix, type TimeState } from './compute'
 import { EChart } from './EChart'
 import { usePalette } from './palette'
-import type { Query, SessionResult } from './session'
+import type { FilterValue, Query, SessionResult } from './session'
+import { MultiSelect } from '../ui/MultiSelect'
 import { compareWindow, monthsOfWindow, type Compare, type View } from '../semantic/windows'
 import { Dropdown } from '../ui/Dropdown'
 import { captionOf, defaultTime, windowWords } from './time'
@@ -18,18 +19,19 @@ export interface DashboardScreenProps {
   dashboard: DashboardConfig
   semantic: SemanticConfig
   /** Runs the monthly queries of the cards over every loaded year. */
-  load: (queries: Query[], lang: 'vi' | 'en') => Promise<SessionResult>
+  load: (queries: Query[], lang: 'vi' | 'en', filters: FilterValue[], valueDims: string[]) => Promise<SessionResult>
   /** Changes with the library and the config; a new value loads again. */
   version?: string
 }
 
-type Inputs = { load: DashboardScreenProps['load']; queries: Query[]; lang: 'vi' | 'en'; version: string }
+type Inputs = { load: DashboardScreenProps['load']; queries: Query[]; lang: 'vi' | 'en'; version: string; filters: FilterValue[] }
 type Answer = { status: 'error'; message: string } | { status: 'ready'; result: SessionResult; queries: Query[] }
 type Settled = Answer & { inputs: Inputs }
 type State = { status: 'loading' } | Answer
 
 const NO_PAGES: NonNullable<DashboardConfig['pages']> = []
 const NO_MONTHS: string[] = []
+const NO_FILTERS: NonNullable<DashboardConfig['filters']> = []
 
 export function DashboardScreen({ dashboard, semantic, load, version = '' }: DashboardScreenProps) {
   const { t, lang, label } = useI18n()
@@ -47,19 +49,45 @@ export function DashboardScreen({ dashboard, semantic, load, version = '' }: Das
     }
     return [...seen.values()]
   }, [pages])
-  // The answer belongs to the inputs it was asked for; any other inputs (new config, language, library) read as loading
-  const inputs = useMemo<Inputs>(() => ({ load, queries, lang, version }), [load, queries, lang, version])
+  const filterDefs = dashboard.filters ?? NO_FILTERS
+  const valueDims = useMemo(() => [...new Set(filterDefs.map((f) => f.dimension))], [filterDefs])
+  const [chosen, setChosen] = useState<Record<string, string[]>>({})
+  // Options of every filter, from the last answer; they never change with the filters themselves
+  const [options, setOptions] = useState<Record<string, string[]>>({})
+  const filters = useMemo<FilterValue[]>(
+    () => {
+      const byDim = new Map<string, Set<string>>()
+      for (const f of filterDefs) {
+        const picked = chosen[f.id] ?? []
+        const all = options[f.dimension] ?? []
+        // Nothing picked, or every value picked, is no filter
+        if (picked.length === 0 || (all.length > 0 && all.every((o) => picked.includes(o)))) continue
+        byDim.set(f.dimension, new Set([...(byDim.get(f.dimension) ?? []), ...picked]))
+      }
+      return [...byDim.entries()].map(([dim, v]) => ({ dim, values: [...v] }))
+    },
+    [filterDefs, chosen, options],
+  )
+  // The answer belongs to the inputs it was asked for. New inputs keep the last answer on screen (dimmed) until theirs
+  // arrives, so a filter click never flashes a skeleton; with no answer yet it reads as loading.
+  const inputs = useMemo<Inputs>(() => ({ load, queries, lang, version, filters }), [load, queries, lang, version, filters])
   useEffect(() => {
     let live = true
-    load(queries, lang).then(
-      (result) => live && setSettled({ inputs, status: 'ready', result, queries }),
+    load(queries, lang, filters, valueDims).then(
+      (result) => {
+        if (!live) return
+        // Same content keeps the same object: a new identity would change the filters, the inputs and loop
+        setOptions((prev) => (JSON.stringify(prev) === JSON.stringify(result.values) ? prev : result.values))
+        setSettled({ inputs, status: 'ready', result, queries })
+      },
       (e: unknown) => live && setSettled({ inputs, status: 'error', message: e instanceof Error ? e.message : String(e) }),
     )
     return () => {
       live = false
     }
-  }, [inputs, load, queries, lang])
-  const state: State = settled && settled.inputs === inputs ? settled : { status: 'loading' }
+  }, [inputs, load, queries, lang, filters, valueDims])
+  const state: State = settled ?? { status: 'loading' }
+  const stale = settled !== null && settled.inputs !== inputs
 
   const months = state.status === 'ready' ? state.result.months : NO_MONTHS
   const [picked, setPicked] = useState<Partial<TimeState>>({})
@@ -88,7 +116,10 @@ export function DashboardScreen({ dashboard, semantic, load, version = '' }: Das
         </div>
       </div>
       <Dropdown label={t('dash.compare')} value={time.compare} options={COMPARES.map((c) => ({ value: c, label: t(`dash.cmp.${c}`) }))} onChange={(v) => setPicked((x) => ({ ...x, compare: v as Compare }))} />
-      <Button variant="ghost" disabled={Object.keys(picked).length === 0} onClick={() => setPicked({})}>
+      {filterDefs.map((f) => (
+        <MultiSelect key={f.id} label={label(f.label)} options={options[f.dimension] ?? NO_MONTHS} value={chosen[f.id] ?? NO_MONTHS} onChange={(v) => setChosen((c) => ({ ...c, [f.id]: v }))} />
+      ))}
+      <Button variant="ghost" disabled={Object.keys(picked).length === 0 && Object.values(chosen).every((v) => v.length === 0)} onClick={() => { setPicked({}); setChosen({}) }}>
         {t('dash.reset')}
       </Button>
     </div>
@@ -120,9 +151,9 @@ export function DashboardScreen({ dashboard, semantic, load, version = '' }: Das
         </Banner>
       )
     return (
-      <div className="dash">
+      <div className={`dash${stale ? ' stale' : ''}`} aria-busy={stale}>
         {(page.cards ?? []).map((c) => (
-          <CardView key={c.id} card={c} semantic={semantic} result={state.result} queries={state.queries} time={time} />
+          <CardView key={c.id} card={c} semantic={semantic} result={state.result} queries={state.queries} time={time} active={filters} />
         ))}
       </div>
     )
@@ -152,7 +183,7 @@ export function DashboardScreen({ dashboard, semantic, load, version = '' }: Das
 
 const gridOf = (c: DashboardCard) => ({ gridColumn: `${c.grid.x + 1} / span ${c.grid.w}`, gridRow: `${c.grid.y + 1} / span ${c.grid.h}` })
 
-function CardView({ card, semantic, result, queries, time }: { card: DashboardCard; semantic: SemanticConfig; result: SessionResult; queries: Query[]; time: TimeState }) {
+function CardView({ card, semantic, result, queries, time, active }: { card: DashboardCard; semantic: SemanticConfig; result: SessionResult; queries: Query[]; time: TimeState; active: FilterValue[] }) {
   const { t, lang, label, unit } = useI18n()
   const data = useMemo<{ ok: true; d: CardData } | { ok: false; message: string }>(() => {
     try {
@@ -166,6 +197,9 @@ function CardView({ card, semantic, result, queries, time }: { card: DashboardCa
   const fmt = { lang, unit }
   const style = gridOf(card)
   const title = card.title ? label(card.title) : ''
+  // Dimensions that are filtered but do not reach this card's datasets (say so rather than imply a filtered number)
+  const skipped = unfilteredBy(card, semantic, active)
+  const note = skipped.length > 0 ? <p className="caption muted">{t('dash.notFiltered')} {skipped.map((id) => label(semantic.dimensions?.find((x) => x.id === id)?.label ?? { vi: id, en: id })).join(', ')}</p> : null
 
   if (!data.ok)
     return (
@@ -192,6 +226,7 @@ function CardView({ card, semantic, result, queries, time }: { card: DashboardCa
         <span className="val">{formatValue(d.value, d.metric.format, fmt)}</span>
         <span className={`cap ${tone}`}>{caption || (d.value === null ? t('dash.noData') : '')}</span>
         {d.spark.some((v) => v !== null) ? <Spark values={d.spark} /> : null}
+        {note}
       </div>
     )
   }
@@ -205,6 +240,7 @@ function CardView({ card, semantic, result, queries, time }: { card: DashboardCa
       </div>
       {d.kind === 'chart' && d.chart !== 'heatmap' ? <ChartBody chart={d.chart} matrix={m} title={title} /> : <TableBody matrix={m} heat={d.kind === 'chart'} />}
       {m.complete.includes(false) && m.categoryKind === 'year' ? <p className="caption muted">{t('dash.partial')}</p> : null}
+      {note}
     </section>
   )
 }

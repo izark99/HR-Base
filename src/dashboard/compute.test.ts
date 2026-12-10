@@ -7,10 +7,10 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import type { DashboardCard, SemanticConfig } from '../config/types'
 import { TESTCASE_ROOT } from '../pipeline/testkit'
 import { readYearlyReport } from '../report/read'
-import { expectedFile, prepareSemantic, readSheets } from '../report/testkit'
+import { datasetSemantic as datasetSemanticLazy, expectedFile, prepareSemantic, readSheets } from '../report/testkit'
 import { toBaseTables } from '../report/year-data'
 import { metricColumn, runMonthly } from '../semantic/metrics'
-import { computeCard, computeMatrix, cardQuery, type CardData, type TimeState } from './compute'
+import { computeCard, computeMatrix, cardQuery, metricDatasets, unfilteredBy, type CardData, type TimeState } from './compute'
 import type { SqlEngine } from '../pipeline/sql'
 
 const ROOT = join(import.meta.dirname, '../..')
@@ -174,5 +174,22 @@ describe('dataset A', () => {
 
   it('a metric that is not in the config is an error naming it', () => {
     expect(() => computeMatrix({ card: card({ type: 'chart', metrics: ['nope'] }), semantic: ctx.semantic, rows: [], time: full, lang: 'en', loadedMonths: ctx.months })).toThrow(/nope/)
+  })
+})
+
+describe('which cards a filter reaches', () => {
+  const sem = datasetSemanticLazy('A')
+  it('metric datasets are followed through ratios and expressions', () => {
+    expect([...metricDatasets(sem, 'turnover')]).toEqual(['people'])
+    expect([...metricDatasets(sem, 'headcount_begin')]).toEqual(['people'])
+    expect([...metricDatasets(sem, 'comp3_per_head')].sort()).toEqual(['pay'])
+  })
+  it('a filter on a people dimension does not reach a pay card, and says so', () => {
+    const pay = card({ type: 'kpi', metric: 'comp3_per_head' })
+    const people = card({ type: 'kpi', metric: 'headcount' })
+    expect(unfilteredBy(pay, sem, [{ dim: 'sector' }])).toEqual(['sector'])
+    expect(unfilteredBy(people, sem, [{ dim: 'sector' }])).toEqual([])
+    expect(unfilteredBy(card({ type: 'text' }), sem, [{ dim: 'sector' }])).toEqual([])
+    expect(unfilteredBy(card({ type: 'chart', metrics: ['headcount'], secondary: ['comp3_per_head'] }), sem, [{ dim: 'sector' }])).toEqual([])
   })
 })

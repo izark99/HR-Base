@@ -7,7 +7,7 @@ import type { LibraryStore } from '../library/core'
 import { listLibrary, loadYears as loadLibraryYears } from '../library/core'
 import type { SqlEngine } from '../pipeline/sql'
 import { loadYears } from '../report/build'
-import { runMonthly } from '../semantic/metrics'
+import { dimensionValues, runMonthly } from '../semantic/metrics'
 import { stoppable } from '../semantic/dryrun'
 
 export interface SessionEngine extends SqlEngine {
@@ -18,7 +18,13 @@ export interface Query {
   metrics: string[]
   dims: string[]
 }
+export interface FilterValue {
+  dim: string
+  values: string[]
+}
 export interface SessionResult {
+  /** Values each requested dimension offers a filter, in the dimension's order (empty without data). */
+  values: Record<string, string[]>
   /** Months with headcount or pay rows, sorted. Empty when no report is loaded. */
   months: string[]
   /** One row set per query, in order (period, `d_<dim>` and `m_<metric>` columns). */
@@ -30,6 +36,7 @@ export class DashboardSession {
   private engine: SessionEngine | null = null
   private guard: ReturnType<typeof stoppable> | null = null
   private months: string[] = []
+  private valueCache = new Map<string, string[]>()
   /** How many times the engine was built (tests check that a filter or a time change does not rebuild). */
   builds = 0
 
@@ -61,22 +68,28 @@ export class DashboardSession {
     return guard.engine
   }
 
-  async run(semantic: SemanticConfig, queries: Query[], lang: Lang): Promise<SessionResult> {
+  async run(semantic: SemanticConfig, queries: Query[], lang: Lang, filters: FilterValue[] = [], valueDims: string[] = []): Promise<SessionResult> {
     // Nothing loaded: there are no tables to build views on, and the answer to every query is no rows
     if ((await listLibrary(this.store)).length === 0) {
       await this.close()
-      return { months: [], results: queries.map(() => []) }
+      return { months: [], results: queries.map(() => []), values: Object.fromEntries(valueDims.map((d) => [d, []])) }
     }
     const sql = await this.ensure(semantic)
     const results: Record<string, unknown>[][] = []
     try {
-      for (const q of queries) results.push((await runMonthly(sql, semantic, { metrics: q.metrics, dims: q.dims, lang })).rows)
+      for (const q of queries) results.push((await runMonthly(sql, semantic, { metrics: q.metrics, dims: q.dims, lang, ...(filters.length > 0 ? { filters } : {}) })).rows)
     } catch (e) {
       // A query that timed out ended the engine: the next call builds a fresh one
       if (this.guard?.stopped()) await this.close()
       throw e
     }
-    return { months: this.months, results }
+    const values: Record<string, string[]> = {}
+    for (const d of valueDims) {
+      const k = `${this.key}|${lang}|${d}`
+      values[d] = this.valueCache.get(k) ?? (await dimensionValues(sql, semantic, d, lang))
+      this.valueCache.set(k, values[d])
+    }
+    return { months: this.months, results, values }
   }
 
   async close(): Promise<void> {
@@ -84,6 +97,7 @@ export class DashboardSession {
     this.engine = null
     this.guard = null
     this.key = ''
+    this.valueCache.clear()
     if (e) await e.close().catch(() => undefined)
   }
 }

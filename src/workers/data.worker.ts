@@ -15,7 +15,7 @@ import { runMetricTest, type TestResult, type TestTable } from '../semantic/test
 import type { SqlEngine } from '../pipeline/sql'
 import { addReportFile, clearLibrary, listLibrary, loadYears, removeYear, type AddFileResult, type AddOptions, type LibraryEntry } from '../library/core'
 import { opfsStore } from '../library/opfs-store'
-import { DashboardSession, type Query, type SessionResult } from '../dashboard/session'
+import { DashboardSession, type FilterValue, type Query, type SessionResult } from '../dashboard/session'
 import { Engine, type Row } from './engine'
 
 let engine: Engine | null = null
@@ -111,7 +111,7 @@ const api = {
   libraryClear: (): Promise<void> => clearLibrary(opfsStore()),
   /** The data of every loaded year, oldest first (the dashboard computes over all of them, R28). */
   libraryYears: (): Promise<YearData[]> => loadYears(opfsStore()),
-  dashboardRun: (semantic: SemanticConfig, queries: Query[], lang: Lang): Promise<SessionResult> => dashboard.run(semantic, queries, lang),
+  dashboardRun: (semantic: SemanticConfig, queries: Query[], lang: Lang, filters: FilterValue[] = [], valueDims: string[] = []): Promise<SessionResult> => dashboard.run(semantic, queries, lang, filters, valueDims),
   engineExec: (sql: string): Promise<void> => need().exec(sql),
   engineQuery: (sql: string): Promise<Row[]> => need().query(sql),
   engineLoadCsv: (table: string, csv: string): Promise<void> => need().loadCsv(table, csv),

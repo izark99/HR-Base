@@ -63,3 +63,23 @@ describe('DashboardSession', () => {
     void DEFAULT_SEMANTIC
   }, 120_000)
 })
+
+describe('DashboardSession filters', () => {
+  it('a filter changes the answer without rebuilding, and the offered values come with it', async () => {
+    const { store, sess } = await setup()
+    await addReport(store, { fileName: 'a', hash: 'h24', data: year('B', 'report_2024.xlsx') }, { limit: 5 })
+    const sem = datasetSemantic('B')
+    const base = await sess.run(sem, q, 'en', [], ['sector'])
+    const sectors = base.values['sector'] ?? []
+    expect(sectors.length).toBeGreaterThan(1)
+    const one = await sess.run(sem, q, 'en', [{ dim: 'sector', values: [sectors[0] ?? ''] }], ['sector'])
+    const last = (r: typeof base) => Number(r.results[0]?.filter((x) => x['period'] === '2024-12')[0]?.['m_headcount'])
+    expect(last(one)).toBeLessThan(last(base))
+    expect(one.values['sector']).toEqual(sectors)
+    expect(sess.builds).toBe(1)
+  }, 120_000)
+  it('with nothing loaded the offered values are empty lists', async () => {
+    const { sess } = await setup()
+    expect((await sess.run(datasetSemantic('B'), q, 'en', [], ['sector'])).values).toEqual({ sector: [] })
+  })
+})

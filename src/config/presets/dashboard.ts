@@ -10,6 +10,7 @@ const kpi = (id: string, metric: string, x: number, sparkline = false): Dashboar
 export const DEFAULT_DASHBOARD: DashboardConfig = {
   report_limit: DEFAULT_REPORT_LIMIT,
   time_defaults: { window: 'ytd', compare: 'sply' },
+  filters: [{ id: 'sector', dimension: 'sector', label: L('Khối', 'Sector') }],
   pages: [
     {
       id: 'overview',

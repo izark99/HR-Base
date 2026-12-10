@@ -45,9 +45,10 @@ const months = ['2024-01', '2024-02', '2025-01', '2025-02']
 const value = (id: string, p: string) => (id === 'headcount' ? (p.startsWith('2025') ? 62 : 60) : p.startsWith('2025') ? 3 : 1)
 const answer = (queries: Query[]): SessionResult => ({
   months,
+  values: { sector: ['A', 'B'] },
   results: queries.map((q) => months.flatMap((p) => (q.dims.length === 0 ? [{ period: p, ...Object.fromEntries(q.metrics.map((id) => [`m_${id}`, value(id, p)])) }] : ['A', 'B'].map((s) => ({ period: p, d_sector: s, ...Object.fromEntries(q.metrics.map((id) => [`m_${id}`, value(id, p)])) }))))),
 })
-const view = (load: (q: Query[], l: 'vi' | 'en') => Promise<SessionResult>, cfg = dashboard) =>
+const view = (load: (q: Query[], l: 'vi' | 'en', f: { dim: string; values: string[] }[], v: string[]) => Promise<SessionResult>, cfg = dashboard) =>
   render(<I18nProvider><DashboardScreen dashboard={cfg} semantic={semantic} load={load} /></I18nProvider>)
 
 describe('DashboardScreen', () => {
@@ -111,7 +112,7 @@ describe('DashboardScreen', () => {
   })
 
   it('nothing loaded: says so and links to the reports screen', async () => {
-    view(() => Promise.resolve({ months: [], results: [] }))
+    view(() => Promise.resolve({ months: [], results: [], values: {} }))
     expect(await screen.findByText('Chưa có báo cáo năm nào được nạp')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Mở trang Báo cáo năm' }).getAttribute('href')).toBe('#reports')
   })
@@ -167,6 +168,59 @@ describe('DashboardScreen', () => {
       expect(within(people).queryByText(/so với/)).toBeNull()
       fireEvent.click(screen.getByRole('button', { name: 'Đặt lại' }))
       expect(screen.getByText('T1–T2 2025 so với T1–T2 2024')).toBeTruthy()
+    })
+  })
+
+  describe('global filters', () => {
+    const withFilter: DashboardConfig = { ...dashboard, filters: [{ id: 'sector', dimension: 'sector', label: L('Sector') }] }
+
+    it('offers the values from the answer; picking one reloads with that filter, Reset clears it', async () => {
+      const load = vi.fn<Parameters<typeof view>[0]>((q) => Promise.resolve(answer(q)))
+      view(load, withFilter)
+      await screen.findByText('People')
+      expect(load.mock.calls[0]?.[3]).toEqual(['sector'])
+      expect(load.mock.calls[0]?.[2]).toEqual([])
+      fireEvent.click(screen.getByRole('combobox', { name: /Sector/ }))
+      fireEvent.click(await screen.findByRole('option', { name: /^A$/ }))
+      await waitFor(() => expect(load.mock.calls.at(-1)?.[2]).toEqual([{ dim: 'sector', values: ['A'] }]))
+      fireEvent.click(screen.getByRole('button', { name: 'Đặt lại' }))
+      await waitFor(() => expect(load.mock.calls.at(-1)?.[2]).toEqual([]))
+    })
+
+    it('picking every value is the same as no filter', async () => {
+      const load = vi.fn<Parameters<typeof view>[0]>((q) => Promise.resolve(answer(q)))
+      view(load, withFilter)
+      await screen.findByText('People')
+      fireEvent.click(screen.getByRole('combobox', { name: /Sector/ }))
+      fireEvent.click(await screen.findByRole('option', { name: /^A$/ }))
+      fireEvent.click(await screen.findByRole('option', { name: /^B$/ }))
+      await waitFor(() => expect(load.mock.calls.at(-1)?.[2]).toEqual([]))
+    })
+
+    it('keeps the cards on screen (busy) while the filtered answer is in flight', async () => {
+      let release: (r: SessionResult) => void = () => undefined
+      let n = 0
+      const load = (q: Query[]) => (++n === 1 ? Promise.resolve(answer(q)) : new Promise<SessionResult>((res) => { release = () => res(answer(q)) }))
+      view(load, withFilter)
+      await screen.findByText('People')
+      fireEvent.click(screen.getByRole('combobox', { name: /Sector/ }))
+      fireEvent.click(await screen.findByRole('option', { name: /^A$/ }))
+      await waitFor(() => expect(document.querySelector('.dash')?.getAttribute('aria-busy')).toBe('true'))
+      expect(screen.getByText('People')).toBeTruthy()
+      release(answer([]))
+      await waitFor(() => expect(document.querySelector('.dash')?.getAttribute('aria-busy')).toBe('false'))
+    })
+
+    it('says when a card is not reached by an active filter', async () => {
+      const other: SemanticConfig = { ...semantic, datasets: [...(semantic.datasets ?? []), { id: 'e', label: L('e'), table: 'x' }], metrics: [...(semantic.metrics ?? []), { ...m('other', true), form: { dataset: 'e', aggregation: 'count' as const } }] }
+      const cfg: DashboardConfig = { ...withFilter, pages: [{ id: 'p1', title: L('Overview'), cards: [{ id: 'o', type: 'kpi', metric: 'other', title: L('Elsewhere'), grid: { x: 0, y: 0, w: 3, h: 3 } }] }] }
+      const load = (q: Query[]) => Promise.resolve(answer(q))
+      render(<I18nProvider><DashboardScreen dashboard={cfg} semantic={other} load={load} /></I18nProvider>)
+      await screen.findByText('Elsewhere')
+      expect(screen.queryByText(/Không lọc theo/)).toBeNull()
+      fireEvent.click(screen.getByRole('combobox', { name: /Sector/ }))
+      fireEvent.click(await screen.findByRole('option', { name: /^A$/ }))
+      expect(await screen.findByText('Không lọc theo Sector')).toBeTruthy()
     })
   })
 })

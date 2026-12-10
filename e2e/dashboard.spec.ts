@@ -121,3 +121,23 @@ test('layout: same title position as other screens, no overflow, 32/40 buttons, 
     }
   }
 })
+
+test('global filter: one sector narrows the headcount, Esc closes the list, Reset brings the total back', async ({ page }) => {
+  test.setTimeout(240_000)
+  await load(page)
+  const val = kpi(page, 'Nhân sự cuối kỳ').locator('.val')
+  await expect(page.locator('.sub')).toHaveText('T1–T9 2025 so với T1–T9 2024', { timeout: 120_000 })
+  const total = Number((await val.innerText()).replace(/\D/g, ''))
+  expect(total).toBeGreaterThan(0)
+  const box = page.getByRole('combobox', { name: /Khối/ })
+  await expect(box).toContainText('Tất cả')
+  await box.click()
+  await page.getByRole('option').first().click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('listbox')).toHaveCount(0)
+  await expect(box).toBeFocused()
+  await expect.poll(async () => Number((await val.innerText()).replace(/\D/g, '')), { timeout: 60_000 }).toBeLessThan(total)
+  await page.getByRole('button', { name: 'Đặt lại' }).click()
+  await expect(val).toHaveText(new Intl.NumberFormat('vi-VN').format(total))
+  await expect(box).toContainText('Tất cả')
+})

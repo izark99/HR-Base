@@ -3,6 +3,7 @@
 import type { DashboardCard, Metric, SemanticConfig } from '../config/types'
 import type { Lang } from '../i18n/i18n'
 import { dimColumn } from '../semantic/metrics'
+import { metricRefs } from '../semantic/rules'
 import {
   addMonths, compareValues, compareWindow, groupSeries, monthsOfWindow, trendWindows, windowValue,
   type ByPeriod, type Compare, type Comparison, type View, type WindowValue,
@@ -36,7 +37,8 @@ export type CardData =
   | { kind: 'text' }
 
 const OTHERS = { vi: 'Khác', en: 'Others' }
-const UNKNOWN = '—'
+import { UNKNOWN_LABEL } from './../semantic/metrics'
+const UNKNOWN = UNKNOWN_LABEL
 
 export const cardMetrics = (c: DashboardCard): string[] => (c.metrics && c.metrics.length > 0 ? c.metrics : c.metric ? [c.metric] : [])
 export const cardDims = (c: DashboardCard): string[] => [c.dimension, c.series].filter((x): x is string => x !== undefined)
@@ -218,4 +220,23 @@ export function computeCard(input: ComputeInput): CardData {
   const comparison = priorMonths ? compareValues(current, windowValue(metric, all, byPeriod, priorMonths), metric) : null
   const spark = card.sparkline ? Array.from({ length: 12 }, (_, i) => addMonths(time.asOf, i - 11)).map((p) => windowValue(metric, all, byPeriod, [p]).value) : []
   return { kind: 'kpi', metric: info(metric, input.lang), value: current.value, comparison, window: current, priorMonths, spark }
+}
+
+/** Datasets a metric reads, through the metrics it is built from. */
+export function metricDatasets(semantic: SemanticConfig, id: string, seen = new Set<string>()): Set<string> {
+  const out = new Set<string>()
+  const m = semantic.metrics?.find((x) => x.id === id)
+  if (!m || seen.has(id)) return out
+  seen.add(id)
+  if (m.form?.dataset) out.add(m.form.dataset)
+  for (const r of metricRefs(m)) for (const d of metricDatasets(semantic, r.metric, seen)) out.add(d)
+  return out
+}
+
+/** Active filters that do not reach a card: none of its metrics reads the filter dimension's dataset. */
+export function unfilteredBy(card: DashboardCard, semantic: SemanticConfig, active: readonly { dim: string }[]): string[] {
+  if (card.type === 'text') return []
+  const ids = [...cardMetrics(card), ...(card.secondary ?? [])]
+  const datasets = new Set(ids.flatMap((id) => [...metricDatasets(semantic, id)]))
+  return active.filter((f) => !datasets.has(semantic.dimensions?.find((d) => d.id === f.dim)?.dataset ?? '')).map((f) => f.dim)
 }

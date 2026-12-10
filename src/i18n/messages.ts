@@ -395,6 +395,14 @@ export const MESSAGES = {
   'dash.cmp.sply': { vi: 'Cùng kỳ năm trước', en: 'Same period last year' },
   'dash.cmp.previous': { vi: 'Kỳ trước', en: 'Previous period' },
   'dash.cmp.none': { vi: 'Không so sánh', en: 'None' },
+  'multi.all': { vi: 'Tất cả', en: 'All' },
+  'multi.selected': { vi: 'đã chọn', en: 'selected' },
+  'multi.search': { vi: 'Tìm', en: 'Search' },
+  'multi.selectAll': { vi: 'Chọn tất cả', en: 'Select all' },
+  'multi.clear': { vi: 'Bỏ chọn', en: 'Clear' },
+  'multi.clearSearch': { vi: 'Xoá ô tìm', en: 'Clear search' },
+  'multi.none': { vi: 'Không có kết quả', en: 'No matches' },
+  'dash.notFiltered': { vi: 'Không lọc theo', en: 'Not filtered by' },
   'money.unit': { vi: 'Đơn vị tiền', en: 'Money unit' },
 } as const satisfies Record<string, Label>
 

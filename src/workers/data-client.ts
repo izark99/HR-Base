@@ -9,7 +9,7 @@ import type { DryRunError } from '../semantic/dryrun'
 import type { TestResult, TestTable } from '../semantic/test-run'
 import type { PreviewResult } from '../pipeline/preview'
 import type { ReadOptions, ReadResult } from './data-core'
-import type { Query, SessionResult } from '../dashboard/session'
+import type { FilterValue, Query, SessionResult } from '../dashboard/session'
 import type { AddFileResult, AddOptions, LibraryEntry } from '../library/core'
 import type { DataWorkerApi } from './data.worker'
 
@@ -26,7 +26,7 @@ export interface DataClient {
   libraryRemove: (year: number) => Promise<boolean>
   libraryClear: () => Promise<void>
   libraryYears: () => Promise<YearData[]>
-  dashboardRun: (semantic: SemanticConfig, queries: Query[], lang: Lang) => Promise<SessionResult>
+  dashboardRun: (semantic: SemanticConfig, queries: Query[], lang: Lang, filters?: FilterValue[], valueDims?: string[]) => Promise<SessionResult>
   /** Direct access to the worker API (engine open/exec/query/checkpoint/close). */
   api: Comlink.Remote<DataWorkerApi>
   terminate: () => void
@@ -59,7 +59,7 @@ export function createDataClient(): DataClient {
     libraryRemove: (year) => api.libraryRemove(year),
     libraryClear: () => api.libraryClear(),
     libraryYears: () => api.libraryYears(),
-    dashboardRun: (semantic, queries, lang) => api.dashboardRun(semantic, queries, lang),
+    dashboardRun: (semantic, queries, lang, filters, valueDims) => api.dashboardRun(semantic, queries, lang, filters, valueDims),
     terminate: () => worker.terminate(),
   }
 }

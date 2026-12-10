@@ -8,7 +8,7 @@ import { useI18n } from './i18n/context'
 import type { Lang } from './i18n/i18n'
 import type { AddFileResult, LibraryEntry } from './library/core'
 import { DashboardScreen } from './dashboard/DashboardScreen'
-import type { Query } from './dashboard/session'
+import type { FilterValue, Query } from './dashboard/session'
 import { ReportsScreen } from './screens/reports/ReportsScreen'
 import { DataScreen } from './screens/data/DataScreen'
 import { MetricsScreen } from './screens/metrics/MetricsScreen'
@@ -132,9 +132,9 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
     }
   }
   const loadDashboard = useMemo(
-    () => (queries: Query[], l: Lang) => {
+    () => (queries: Query[], l: Lang, filters: FilterValue[], valueDims: string[]) => {
       client.current ??= makeClient()
-      return client.current.dashboardRun(withLookups(semantic, lookups), queries, l)
+      return client.current.dashboardRun(withLookups(semantic, lookups), queries, l, filters, valueDims)
     },
     [semantic, lookups, makeClient],
   )
