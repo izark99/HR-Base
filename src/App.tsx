@@ -4,11 +4,13 @@ import { DEFAULT_REPORT } from './config/presets/report'
 import { DEFAULT_SEMANTIC, SEMANTIC_LOOKUP_IDS } from './config/presets/semantic'
 import type { PipelineConfig, ReportConfig, SemanticConfig } from './config/types'
 import { useI18n } from './i18n/context'
+import type { Lang } from './i18n/i18n'
 import { DataScreen } from './screens/data/DataScreen'
 import { MetricsScreen } from './screens/metrics/MetricsScreen'
 import { PipelineScreen, type Lookups } from './screens/pipeline/PipelineScreen'
 import { ReportScreen } from './screens/report/ReportScreen'
-import { runMonthlyUpdate } from './report/monthly-run'
+import type { YearData } from './report/contract'
+import { runMonthlyUpdate, withLookups } from './report/monthly-run'
 import { createDataClient, type DataClient } from './workers/data-client'
 import { createReportClient, type ReportClient } from './workers/report-client'
 
@@ -45,6 +47,8 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
     [semantic, makeClient],
   )
   const reportClient = useRef<ReportClient | null>(null)
+  // The years of the last successful monthly update: what the report screen's Preview runs on
+  const [loaded, setLoaded] = useState<YearData[]>([])
   const inspect = useMemo(
     () => async (file: File) => {
       client.current ??= makeClient()
@@ -61,9 +65,21 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
       const blob = async (f: File) => ({ name: f.name, data: await f.arrayBuffer() })
       const deps = { monthlyRun: data.monthlyRun, reportModel: data.reportModel, write: writer.write }
       const ctx = { pipeline, lookups, semantic, report, lang, configVersion: null }
-      return runMonthlyUpdate(deps, ctx, { previous: input.previous ? await blob(input.previous) : null, files: await Promise.all(input.files.map(blob)) }, progress)
+      const out = await runMonthlyUpdate(deps, ctx, { previous: input.previous ? await blob(input.previous) : null, files: await Promise.all(input.files.map(blob)) }, progress)
+      if (out.reports.length > 0) setLoaded(out.years)
+      return out
     },
     [pipeline, lookups, semantic, report, lang, makeClient, makeReportClient],
+  )
+  const previewReport = useMemo(
+    () => async (rep: ReportConfig, previewLang: Lang) => {
+      const latest = loaded.at(-1)
+      if (!latest) return null
+      client.current ??= makeClient()
+      const model = await client.current.reportModel({ semantic: withLookups(semantic, lookups), report: rep, year: latest, lang: previewLang, configVersion: null, generatedAt: new Date().toISOString() })
+      return model.sheets
+    },
+    [loaded, semantic, lookups, makeClient],
   )
   const preview = useMemo(
     () => async (file: File, sourceId: string) => {
@@ -106,8 +122,7 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
         ) : route === 'metrics' ? (
           <MetricsScreen value={semantic} onChange={setSemantic} hasData={false} onRunTest={runTest} onCheck={check} />
         ) : route === 'report' ? (
-          // The preview needs a loaded year; the monthly update screen (T3.5) provides one
-          <ReportScreen value={report} onChange={setReport} semantic={semantic} onPreview={() => Promise.resolve(null)} />
+          <ReportScreen value={report} onChange={setReport} semantic={semantic} onPreview={previewReport} />
         ) : (
           <PipelineScreen value={pipeline} onChange={setPipeline} lookups={lookups} onLookups={setLookups} onPreview={preview} />
         )}
