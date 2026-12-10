@@ -9,6 +9,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 const ROOT = join(import.meta.dirname, '..', 'testcase')
 const ADMIN = { user: 'admin', temp: 'Temp-Admin-Pass-1', pass: 'Admin-Final-Pass-2' }
+const NOTICE = 'Months already in the report were replaced'
 const tmp = mkdtempSync(join(tmpdir(), 'hrbase-acceptance-'))
 const LOOKUPS = (payMap: string): Record<string, string> => ({ status_map: 'status_map.csv', gender_map: 'gender_map.csv', recruit_reason_map: 'recruit_reason_map.csv', resign_reason_map: 'resign_reason_map.csv', pay_item_map: payMap, job_map: 'job_map.csv' })
 
@@ -106,18 +107,20 @@ async function buildYear(page: Page, ds: Dataset, year: string, months: string[]
   let report: string | null = null
   const first = months[0] as string
   for (const m of months) {
-    const base = raw(ds.id, (n) => n.includes(`_${m}`) && !n.includes('_v2'))
+    const v2 = ds.v2[m]
+    // the month's files; in the revised month also the revised file (R12: loaded after the first, it replaces it) and
+    // the headcount file a second time (same rows, nothing summed twice)
+    const base = raw(ds.id, (n) => n.includes(`_${m}`) && (v2 !== undefined || !n.includes('_v2')))
     const odd = ds.odd[m]
-    const files = [...base, ...(odd ? raw(ds.id, (n) => n === odd) : [])]
+    const again = v2 ? raw(ds.id, (n) => n.startsWith('NHANSU') && n.includes(`_${m}`)) : []
+    const files = [...base, ...again, ...(odd ? raw(ds.id, (n) => n === odd) : [])]
     const covers = `${first.slice(0, 4)}-${first.slice(4)}–${year}-${m.slice(4)}`
     report = await monthlyRun(page, report, files, covers, `${ds.id}_report_${year}_${m}.xlsx`)
-    const v2 = ds.v2[m]
     if (v2) {
-      // the revised file replaces the pay rows of its source for that month, with a notice
-      report = await monthlyRun(page, report, raw(ds.id, (n) => n === v2), covers, `${ds.id}_report_${year}_${m}_v2.xlsx`)
-      await expect(page.getByText(/Replaced months|replaced/i).first()).toBeVisible()
-      // the same headcount file again changes nothing (same rows, nothing summed twice)
-      report = await monthlyRun(page, report, raw(ds.id, (n) => n.startsWith('NHANSU') && n.includes(`_${m}`)), covers, `${ds.id}_report_${year}_${m}_again.xlsx`)
+      // R12: within the run `_v2` replaced the first file. R28: the same month again on top of the report that already
+      // holds it replaces that month and shows the notice; the report must not change
+      report = await monthlyRun(page, report, files, covers, `${ds.id}_report_${year}_${m}_again.xlsx`)
+      await expect(page.getByText(NOTICE)).toBeVisible()
     }
   }
   return report as string
