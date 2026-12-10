@@ -53,6 +53,23 @@ describe('BuilderScreen', () => {
     expect(latest.pages?.[0]?.cards?.[0]?.title?.en).toBe('Staff')
   })
 
+  it('a title in one language only names the missing one; clearing both removes the title', () => {
+    view()
+    fireEvent.focus(card(/People/))
+    fireEvent.change(screen.getByRole('textbox', { name: 'Tên (EN)' }), { target: { value: '' } })
+    expect(screen.getByText('Điền cả hai ngôn ngữ hoặc xoá cả hai')).toBeTruthy()
+    fireEvent.change(screen.getByRole('textbox', { name: 'Tên (VI)' }), { target: { value: '' } })
+    expect(latest.pages?.[0]?.cards?.[0]).not.toHaveProperty('title')
+    expect(screen.queryByText('Điền cả hai ngôn ngữ hoặc xoá cả hai')).toBeNull()
+  })
+
+  it('a new note card starts with text in both languages (the schema refuses an empty one)', () => {
+    view()
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm thẻ' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Ghi chú' }))
+    expect(latest.pages?.[0]?.cards?.at(-1)?.text).toEqual({ vi: 'Ghi chú', en: 'Note' })
+  })
+
   it('keyboard: arrows move the card one cell, Shift + arrows resize it', () => {
     view()
     const k = card(/People/)

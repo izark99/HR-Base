@@ -551,6 +551,10 @@ export const MESSAGES = {
   'save.saved': { vi: 'Đã lưu bản nháp', en: 'Draft saved' },
   'save.conflict': { vi: 'Bản nháp bị đổi ở nơi khác', en: 'Draft changed elsewhere' },
   'save.failed': { vi: 'Chưa lưu được bản nháp', en: 'Draft not saved' },
+  'builder.newText': { vi: 'Ghi chú', en: 'Note' },
+  'builder.bothLanguages': { vi: 'Điền cả hai ngôn ngữ hoặc xoá cả hai', en: 'Fill both languages or clear both' },
+  'builder.required': { vi: 'Bắt buộc', en: 'Required' },
+  'users.manage':{ vi: 'Quản lý', en: 'Manage' },
   'dash.notFiltered': { vi: 'Không lọc theo', en: 'Not filtered by' },
   'money.unit': { vi: 'Đơn vị tiền', en: 'Money unit' },
 } as const satisfies Record<string, Label>

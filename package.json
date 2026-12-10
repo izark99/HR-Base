@@ -20,7 +20,8 @@
     "pages:dev": "npm run build && wrangler d1 migrations apply hr-base-db --local && wrangler pages dev dist",
     "gate:g1": "node scripts/gate-g1.mjs",
     "gate:g2": "node scripts/gate-g2.mjs",
-    "gate:g3": "node scripts/gate-g3.mjs"
+    "gate:g3": "node scripts/gate-g3.mjs",
+    "e2e:server": "playwright test -c playwright.server.config.ts --trace off"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",

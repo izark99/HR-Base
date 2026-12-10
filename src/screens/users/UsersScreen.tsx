@@ -14,7 +14,7 @@ export interface UsersScreenProps {
   /** Signed-in username, so the table can mark the own account. */
   self: string
 }
-type Ask = { kind: 'create' } | { kind: 'reset'; user: UserRow } | { kind: 'delete'; user: UserRow } | null
+type Ask = { kind: 'create' } | { kind: 'manage'; user: UserRow } | { kind: 'delete'; user: UserRow } | null
 
 export function UsersScreen({ api, self }: UsersScreenProps) {
   const { t, lang } = useI18n()
@@ -83,7 +83,7 @@ export function UsersScreen({ api, self }: UsersScreenProps) {
         </div>
       </div>
       {error ? <Banner tone="err">{error}</Banner> : null}
-      <Card title={t('users.title')}>
+      <Card title="">
         {users === null ? (
           <div className="stack" aria-busy="true">{[0, 1, 2].map((i) => <span className="bone" key={i} style={{ height: 'var(--control-md)' }} />)}</div>
         ) : (
@@ -100,9 +100,7 @@ export function UsersScreen({ api, self }: UsersScreenProps) {
                     <td>{status(u)}</td>
                     <td>{when(u.last_login)}</td>
                     <td className="r">
-                      <Button size="sm" variant="ghost" aria-label={`${t('users.reset')} ${u.username}`} onClick={() => setAsk({ kind: 'reset', user: u })}>{t('users.reset')}</Button>
-                      <Button size="sm" variant="ghost" aria-label={`${u.status === 'locked' ? t('users.unlock') : t('users.lock')} ${u.username}`} disabled={busy} onClick={() => void act(() => api.updateUser(u.id, { status: u.status === 'locked' ? 'active' : 'locked' }), false)}>{u.status === 'locked' ? t('users.unlock') : t('users.lock')}</Button>
-                      <Button size="sm" variant="ghost" aria-label={`${u.role === 'admin' ? t('users.makeUser') : t('users.makeAdmin')} ${u.username}`} disabled={busy} onClick={() => void act(() => api.updateUser(u.id, { role: u.role === 'admin' ? 'user' : 'admin' }), false)}>{u.role === 'admin' ? t('users.makeUser') : t('users.makeAdmin')}</Button>
+                      <Button size="sm" aria-label={`${t('users.manage')} ${u.username}`} onClick={() => setAsk({ kind: 'manage', user: u })}>{t('users.manage')}</Button>
                       <Button size="sm" variant="ghost" aria-label={`${t('users.delete')} ${u.username}`} onClick={() => setAsk({ kind: 'delete', user: u })}>{t('users.delete')}</Button>
                     </td>
                   </tr>
@@ -142,10 +140,19 @@ export function UsersScreen({ api, self }: UsersScreenProps) {
           </div>
         </Dialog>
       ) : null}
-      {ask?.kind === 'reset' ? (
-        <Dialog title={`${t('users.reset')}: ${ask.user.username}`} onClose={close}>
+      {ask?.kind === 'manage' ? (
+        <Dialog title={`${t('users.manage')}: ${ask.user.username}`} onClose={close}>
           <div className="stack">
-            <TextField label={t('users.temp')} value={pw} onChange={setPw} secret="new" autoFocus />
+            <Dropdown
+              label={t('users.role')}
+              value={ask.user.role}
+              options={[{ value: 'user', label: t('users.user') }, { value: 'admin', label: t('users.admin') }]}
+              onChange={(v) => v !== ask.user.role && void act(() => api.updateUser(ask.user.id, { role: v === 'admin' ? 'admin' : 'user' }), true)}
+            />
+            <div className="row">
+              <Button disabled={busy} onClick={() => void act(() => api.updateUser(ask.user.id, { status: ask.user.status === 'locked' ? 'active' : 'locked' }), true)}>{ask.user.status === 'locked' ? t('users.unlock') : t('users.lock')}</Button>
+            </div>
+            <TextField label={t('users.reset')} value={pw} onChange={setPw} secret="new" />
             <p className="caption muted">{t('users.resetHint')}</p>
             {dialogError ? <Banner tone="err">{dialogError}</Banner> : null}
             <div className="row">

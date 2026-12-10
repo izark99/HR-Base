@@ -56,16 +56,27 @@ describe('UsersScreen', () => {
     expect(await within(d).findByText('Username already exists')).toBeTruthy()
   })
 
-  it('reset password, lock and unlock go through updateUser', async () => {
+  it('Manage: reset password, lock and unlock, and role go through updateUser', async () => {
     const api = view()
-    fireEvent.click(await screen.findByRole('button', { name: 'Đặt lại mật khẩu analyst' }))
-    fireEvent.change(within(screen.getByRole('dialog')).getByLabelText('Mật khẩu tạm thời'), { target: { value: 'brand-new-pass' } })
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Đặt lại mật khẩu' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Quản lý analyst' }))
+    let d = screen.getByRole('dialog')
+    fireEvent.change(within(d).getByLabelText('Đặt lại mật khẩu'), { target: { value: 'brand-new-pass' } })
+    fireEvent.click(within(d).getByRole('button', { name: 'Đặt lại mật khẩu' }))
     await waitFor(() => expect(api.updateUser).toHaveBeenCalledWith(2, { password: 'brand-new-pass' }))
-    fireEvent.click(await screen.findByRole('button', { name: 'Khoá analyst' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    fireEvent.click(screen.getByRole('button', { name: 'Quản lý analyst' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Khoá' }))
     await waitFor(() => expect(api.updateUser).toHaveBeenCalledWith(2, { status: 'locked' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Mở khoá old' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    fireEvent.click(screen.getByRole('button', { name: 'Quản lý old' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Mở khoá' }))
     await waitFor(() => expect(api.updateUser).toHaveBeenCalledWith(4, { status: 'active' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    fireEvent.click(screen.getByRole('button', { name: 'Quản lý analyst' }))
+    d = screen.getByRole('dialog')
+    fireEvent.click(within(d).getByRole('combobox', { name: /Vai trò/ }))
+    fireEvent.click(screen.getByRole('option', { name: 'Quản trị viên' }))
+    await waitFor(() => expect(api.updateUser).toHaveBeenCalledWith(2, { role: 'admin' }))
   })
 
   it('delete asks first; the last-admin refusal comes from the server and is shown, not re-implemented', async () => {
@@ -77,9 +88,12 @@ describe('UsersScreen', () => {
     expect(api.deleteUser).toHaveBeenCalledWith(1)
   })
 
-  it('a role change from the table shows the refusal in the page banner', async () => {
+  it("a role change the server refuses shows the server's message inside the dialog", async () => {
     view({ updateUser: vi.fn().mockRejectedValue(new ApiError(400, 'Cannot remove the last active admin or lock yourself')) })
-    fireEvent.click(await screen.findByRole('button', { name: 'Hạ xuống người dùng boss' }))
-    expect(await screen.findByText('Cannot remove the last active admin or lock yourself')).toBeTruthy()
+    fireEvent.click(await screen.findByRole('button', { name: 'Quản lý boss' }))
+    const d = screen.getByRole('dialog')
+    fireEvent.click(within(d).getByRole('combobox', { name: /Vai trò/ }))
+    fireEvent.click(screen.getByRole('option', { name: 'Người dùng' }))
+    expect(await within(d).findByText('Cannot remove the last active admin or lock yourself')).toBeTruthy()
   })
 })

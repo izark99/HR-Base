@@ -3,6 +3,7 @@
 // Only values the business rules themselves name appear here (Active, Inactive, BASE..EXCL, New, Replacement,
 // Voluntary, Fail probation, Unknown, No HC record); no item names, job codes, IDs or amounts.
 import type { Label, Metric, MetricFilter, SemanticConfig } from '../types'
+import { DEFAULT_PIPELINE } from './pipeline'
 
 const L = (vi: string, en: string): Label => ({ vi, en })
 
@@ -191,8 +192,21 @@ const LOOKUP_COLUMNS: Record<(typeof SEMANTIC_LOOKUP_IDS)[number], string[]> = {
   job_map: ['dept', 'position_code', 'grade', 'job_code', 'job_title', 'market_p50_comp1'],
 }
 
+/**
+ * Every lookup table the config reads must be declared here (the cross-reference check refuses a lookup step whose table
+ * is unknown). The pipeline's tables get the columns its own steps use: the match column (default `raw`) and the outputs.
+ */
+function declaredLookups(): NonNullable<SemanticConfig['lookups']> {
+  const out = new Map<string, string[]>()
+  for (const id of SEMANTIC_LOOKUP_IDS) out.set(id, LOOKUP_COLUMNS[id])
+  for (const source of DEFAULT_PIPELINE.sources ?? [])
+    for (const step of source.steps ?? [])
+      if (step.type === 'lookup' && !out.has(step.table)) out.set(step.table, [...new Set([step.match ?? 'raw', ...step.outputs.map((o) => o.from)])])
+  return [...out].map(([id, columns]) => ({ id, columns, rows: [] }))
+}
+
 export const DEFAULT_SEMANTIC: SemanticConfig = {
-  lookups: SEMANTIC_LOOKUP_IDS.map((id) => ({ id, columns: LOOKUP_COLUMNS[id], rows: [] })),
+  lookups: declaredLookups(),
   datasets: [
     { id: 'people', label: L('Nhân sự theo tháng', 'People by month'), sql: PEOPLE_SQL },
     { id: 'pay', label: L('Thu nhập theo khoản', 'Pay items with bucket'), sql: PAY_SQL },

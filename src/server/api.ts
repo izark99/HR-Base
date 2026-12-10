@@ -22,7 +22,7 @@ export function createApi(fetchImpl: Fetch = (i, init) => fetch(i, init)) {
   async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
     let res: Response
     try {
-      res = await fetchImpl(`/api${path}`, { method, headers: method === 'GET' ? {} : JSON_HEADERS, ...(body === undefined ? {} : { body: JSON.stringify(body) }), credentials: 'same-origin' })
+      res = await fetchImpl(`/api${path}`, { method, headers: method === 'GET' ? {} : JSON_HEADERS, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
     } catch {
       throw new ApiError(0, 'unreachable')
     }

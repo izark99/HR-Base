@@ -246,7 +246,7 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
       </aside>
       <main className="main">
         <header className="topbar">
-          {session && admin ? <span className="small muted grow" role="status">{sync.save === 'saving' ? t('save.saving') : sync.save === 'saved' ? t('save.saved') : sync.save === 'conflict' ? t('save.conflict') : sync.save === 'invalid' || sync.save === 'failed' ? t('save.failed') : ''}</span> : null}
+          {session && admin ? <span className="small muted grow" role="status" title={sync.saveErrors[0] ?? ''}>{sync.save === 'saving' ? t('save.saving') : sync.save === 'saved' ? t('save.saved') : sync.save === 'conflict' ? t('save.conflict') : sync.save === 'invalid' || sync.save === 'failed' ? t('save.failed') : ''}</span> : null}
           {session ? <span className="small muted">{session.me.username}</span> : null}
           {session ? <Button size="sm" variant="ghost" onClick={() => void session.signOut()}>{t('auth.signOut')}</Button> : null}
           <button type="button" className="btn sm" aria-label={t('lang.switch')} onClick={() => setLang(lang === 'vi' ? 'en' : 'vi')}>

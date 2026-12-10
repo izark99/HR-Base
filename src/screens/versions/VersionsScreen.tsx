@@ -42,6 +42,7 @@ export function VersionsScreen({ draft, published, save, saveErrors, loadVersion
   const [problems, setProblems] = useState<string[]>([])
   const [done, setDone] = useState('')
   const version = published?.version ?? 0
+  const draftSchema = draft.schema_version
   const list = versions ?? NO_VERSIONS
 
   // The list follows the published version: publishing or restoring changes it
@@ -59,17 +60,18 @@ export function VersionsScreen({ draft, published, save, saveErrors, loadVersion
   useEffect(() => {
     let live = true
     if (target === 'published') {
-      Promise.resolve(published?.bundle ?? null).then((b) => live && setTargetBundle(b))
+      // Before the first publish everything in the draft is new: compare with an empty bundle
+      Promise.resolve(published?.bundle ?? { schema_version: draftSchema }).then((b) => live && setTargetBundle(b))
     } else {
       loadVersion(target).then((b) => live && setTargetBundle(b), () => live && setTargetBundle(null))
     }
     return () => {
       live = false
     }
-  }, [target, published, loadVersion])
+  }, [target, published, draftSchema, loadVersion])
 
   const changes = useMemo<Change[]>(() => (targetBundle ? diffBundles(targetBundle, draft) : []), [targetBundle, draft])
-  const unpublished = useMemo(() => (published?.bundle ? diffBundles(published.bundle, draft).length : 0), [published, draft])
+  const unpublished = useMemo(() => diffBundles(published?.bundle ?? { schema_version: draftSchema }, draft).length, [published, draft, draftSchema])
   const blocked = save === 'conflict' || save === 'invalid' || save === 'failed'
   const when = (ms: number) => new Date(ms).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' })
   const close = () => {

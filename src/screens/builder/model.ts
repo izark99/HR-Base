@@ -53,7 +53,8 @@ export function slugFor(text: string, taken: readonly string[]): string {
   return id
 }
 
-type Defaults = { metric: string; dimension: string }
+/** `text` is what a new note card says: the schema refuses an empty one, so a new card must start valid. */
+type Defaults = { metric: string; dimension: string; text: Label }
 /** Fields a type needs to be valid, taken from a card that may have had another type. */
 function shape(type: CardType, from: DashboardCard | null, d: Defaults): Partial<DashboardCard> {
   const metric = from?.metric ?? from?.metrics?.[0] ?? d.metric
@@ -61,7 +62,7 @@ function shape(type: CardType, from: DashboardCard | null, d: Defaults): Partial
   if (type === 'kpi') return { metric, comparison: from?.comparison ?? 'sply', sparkline: from?.sparkline ?? true }
   if (type === 'chart') return { chart: from?.chart ?? 'bar', metrics: from?.metrics ?? [metric], ...(dimension ? { dimension } : {}) }
   if (type === 'table') return { metrics: from?.metrics ?? [metric], ...(dimension ? { dimension } : {}) }
-  return { text: from?.text ?? { vi: '', en: '' } }
+  return { text: from?.text && (from.text.vi || from.text.en) ? from.text : d.text }
 }
 
 export function newCard(type: CardType, existing: readonly DashboardCard[], d: Defaults): DashboardCard {

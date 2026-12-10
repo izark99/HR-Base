@@ -3,6 +3,7 @@ import type { DashboardCard } from '../../config/types'
 import { addPage, cellAt, newCard, placeCard, removeCard, removePage, setType, slugFor } from './model'
 
 const card = (id: string, x: number, y: number, w: number, h: number): DashboardCard => ({ id, type: 'kpi', metric: 'm', grid: { x, y, w, h } })
+const T = { vi: 'Ghi chú', en: 'Note' }
 const at = (cards: DashboardCard[], id: string) => cards.find((c) => c.id === id)?.grid
 
 describe('placeCard', () => {
@@ -56,25 +57,25 @@ describe('cellAt', () => {
 describe('newCard', () => {
   it('gives the card a free id, a default size per type and a place below everything', () => {
     const existing = [card('card-1', 0, 0, 3, 3), card('card-2', 3, 0, 9, 6)]
-    const k = newCard('kpi', existing, { metric: 'headcount', dimension: 'sector' })
+    const k = newCard('kpi', existing, { metric: 'headcount', dimension: 'sector', text: T })
     expect(k.id).toBe('card-3')
     expect(k.grid).toEqual({ x: 0, y: 6, w: 3, h: 3 })
     expect(k.metric).toBe('headcount')
-    const c = newCard('chart', existing, { metric: 'headcount', dimension: 'sector' })
+    const c = newCard('chart', existing, { metric: 'headcount', dimension: 'sector', text: T })
     expect(c).toMatchObject({ type: 'chart', chart: 'bar', metrics: ['headcount'], dimension: 'sector' })
     expect(c.grid).toMatchObject({ w: 6, h: 5 })
-    expect(newCard('text', [], { metric: '', dimension: '' })).toMatchObject({ type: 'text', grid: { w: 12, h: 2 } })
-    expect(newCard('table', [], { metric: 'm', dimension: 'd' })).toMatchObject({ type: 'table', metrics: ['m'], dimension: 'd' })
+    expect(newCard('text', [], { metric: '', dimension: '', text: T })).toMatchObject({ type: 'text', text: T, grid: { w: 12, h: 2 } })
+    expect(newCard('table', [], { metric: 'm', dimension: 'd', text: T })).toMatchObject({ type: 'table', metrics: ['m'], dimension: 'd' })
   })
 })
 
 describe('setType', () => {
   it('keeps position, title and metric when the type changes, and fills what the new type needs', () => {
     const k: DashboardCard = { id: 'a', type: 'kpi', metric: 'headcount', title: { vi: 'x', en: 'x' }, grid: { x: 2, y: 1, w: 3, h: 3 } }
-    const c = setType(k, 'chart', { metric: 'headcount', dimension: 'sector' })
+    const c = setType(k, 'chart', { metric: 'headcount', dimension: 'sector', text: T })
     expect(c).toMatchObject({ id: 'a', type: 'chart', chart: 'bar', metrics: ['headcount'], title: { vi: 'x', en: 'x' }, grid: { x: 2, y: 1, w: 3, h: 3 } })
     expect(c.metric).toBeUndefined()
-    const back = setType(c, 'kpi', { metric: 'zz', dimension: '' })
+    const back = setType(c, 'kpi', { metric: 'zz', dimension: '', text: T })
     expect(back).toMatchObject({ type: 'kpi', metric: 'headcount' })
     expect(back.chart).toBeUndefined()
   })

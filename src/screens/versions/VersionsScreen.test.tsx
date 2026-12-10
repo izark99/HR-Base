@@ -40,6 +40,15 @@ describe('VersionsScreen', () => {
     expect(screen.getByText('"avg" → "end"')).toBeTruthy()
   })
 
+  it('before the first publish everything in the draft counts as new, so v1 can be published', async () => {
+    const p = view({ published: { version: 0, bundle: null }, loadVersions: vi.fn().mockResolvedValue([]) })
+    expect((await screen.findByRole('button', { name: 'Phát hành v1' }) as HTMLButtonElement).disabled).toBe(false)
+    expect(screen.getByText('semantic')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Phát hành v1' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Phát hành v1' }))
+    await waitFor(() => expect(p.onPublish).toHaveBeenCalled())
+  })
+
   it('Compare against an older version changes the diff', async () => {
     view()
     fireEvent.click(await screen.findByRole('button', { name: 'So sánh v1' }))

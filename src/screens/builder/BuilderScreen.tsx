@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboa
 import { crossReferenceErrors } from '../../config/validate'
 import type { ConfigBundle, DashboardCard, DashboardConfig, SemanticConfig } from '../../config/types'
 import { useI18n } from '../../i18n/context'
+import { translate } from '../../i18n/i18n'
 import { Banner } from '../../ui/Banner'
 import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
@@ -25,6 +26,8 @@ const NO_CARDS: DashboardCard[] = []
 const NO_PAGES: Page[] = []
 const gridOf = (g: Grid) => ({ gridColumn: `${g.x + 1} / span ${g.w}`, gridRow: `${g.y + 1} / span ${g.h}` })
 const px = (v: string) => Number.parseFloat(v) || 0
+/** A label in both languages from one message key (config labels are always {vi, en}). */
+const both = (key: string) => ({ vi: translate(key, 'vi'), en: translate(key, 'en') })
 const whole = (v: string) => (/^\d+$/.test(v.trim()) ? Number(v) : null)
 
 export function BuilderScreen({ value, onChange, semantic }: BuilderScreenProps) {
@@ -42,7 +45,7 @@ export function BuilderScreen({ value, onChange, semantic }: BuilderScreenProps)
   const cards = page?.cards ?? NO_CARDS
   const metrics = useMemo(() => semantic.metrics ?? [], [semantic.metrics])
   const dimensions = useMemo(() => semantic.dimensions ?? [], [semantic.dimensions])
-  const defaults = { metric: metrics[0]?.id ?? '', dimension: '' }
+  const defaults = { metric: metrics[0]?.id ?? '', dimension: '', text: both('builder.newText') }
   const shown = drag ? placeCard(cards, drag.id, drag.to) : cards
   const card = cards.find((c) => c.id === selected)
   const problems = useMemo(() => crossReferenceErrors({ schema_version: 1, semantic, dashboard: value } as ConfigBundle).filter((e) => e.startsWith('dashboard.')), [semantic, value])
@@ -123,7 +126,8 @@ export function BuilderScreen({ value, onChange, semantic }: BuilderScreenProps)
     setRemoving(false)
   }
   const addNewPage = () => {
-    const next = addPage(pages, { vi: `${t('builder.newPage')} ${pages.length + 1}`, en: `Page ${pages.length + 1}` })
+    const n = pages.length + 1
+    const next = addPage(pages, { vi: `${both('builder.newPage').vi} ${n}`, en: `${both('builder.newPage').en} ${n}` })
     setPages(next)
     setPageId(next.at(-1)?.id ?? '')
     setSelected(null)
@@ -199,8 +203,15 @@ export function BuilderScreen({ value, onChange, semantic }: BuilderScreenProps)
           ) : page ? (
             <Card title={t('builder.page')} subtitle={t('builder.pageHint')}>
               <div className="stack">
-                <TextField label={`${t('builder.name')} (VI)`} value={page.title.vi} onChange={(v) => setPages(pages.map((p) => (p.id === page.id ? { ...p, title: { ...p.title, vi: v } } : p)))} />
-                <TextField label={`${t('builder.name')} (EN)`} value={page.title.en} onChange={(v) => setPages(pages.map((p) => (p.id === page.id ? { ...p, title: { ...p.title, en: v } } : p)))} />
+                {(['vi', 'en'] as const).map((l) => (
+                  <TextField
+                    key={l}
+                    label={`${t('builder.name')} (${l.toUpperCase()})`}
+                    value={page.title[l]}
+                    error={page.title[l] === '' ? t('builder.required') : undefined}
+                    onChange={(v) => setPages(pages.map((p) => (p.id === page.id ? { ...p, title: { ...p.title, [l]: v } } : p)))}
+                  />
+                ))}
                 <Button variant="danger" disabled={pages.length <= 1} onClick={() => setRemoving(true)}>{t('builder.removePage')}</Button>
                 {pages.length <= 1 ? <p className="caption muted">{t('builder.lastPage')}</p> : null}
               </div>
@@ -233,7 +244,7 @@ export function BuilderScreen({ value, onChange, semantic }: BuilderScreenProps)
   )
 }
 
-function CardPanel({ card, defaults, metrics, dims, onPatch, onPlace, onReplace, onRemove }: { card: DashboardCard; defaults: { metric: string; dimension: string }; metrics: Option[]; dims: Option[]; onPatch: (p: Partial<DashboardCard>, clear?: (keyof DashboardCard)[]) => void; onPlace: (to: Partial<Grid>) => void; onReplace: (c: DashboardCard) => void; onRemove: () => void }) {
+function CardPanel({ card, defaults, metrics, dims, onPatch, onPlace, onReplace, onRemove }: { card: DashboardCard; defaults: { metric: string; dimension: string; text: { vi: string; en: string } }; metrics: Option[]; dims: Option[]; onPatch: (p: Partial<DashboardCard>, clear?: (keyof DashboardCard)[]) => void; onPlace: (to: Partial<Grid>) => void; onReplace: (c: DashboardCard) => void; onRemove: () => void }) {
   const { t } = useI18n()
   const ids = card.metrics ?? (card.metric ? [card.metric] : [])
   const nameOf = (id: string) => metrics.find((m) => m.value === id)?.label ?? id
@@ -244,8 +255,24 @@ function CardPanel({ card, defaults, metrics, dims, onPatch, onPlace, onReplace,
   return (
     <Card title={t('builder.card')} subtitle={t(`builder.type.${card.type}`)} actions={<Button size="sm" variant="ghost" onClick={onRemove}>{t('builder.remove')}</Button>}>
       <div className="stack">
-        <TextField label={`${t('builder.name')} (VI)`} value={card.title?.vi ?? ''} onChange={(v) => onPatch({ title: { vi: v, en: card.title?.en ?? '' } })} />
-        <TextField label={`${t('builder.name')} (EN)`} value={card.title?.en ?? ''} onChange={(v) => onPatch({ title: { vi: card.title?.vi ?? '', en: v } })} />
+        {(['vi', 'en'] as const).map((l) => {
+          const cur = card.title ?? { vi: '', en: '' }
+          // One language filled and the other empty cannot be saved (labels are always both): say which one is missing
+          const half = (cur.vi === '') !== (cur.en === '') && cur[l] === ''
+          return (
+            <TextField
+              key={l}
+              label={`${t('builder.name')} (${l.toUpperCase()})`}
+              value={cur[l]}
+              error={half ? t('builder.bothLanguages') : undefined}
+              onChange={(v) => {
+                const next = { ...cur, [l]: v }
+                if (next.vi === '' && next.en === '') onPatch({}, ['title'])
+                else onPatch({ title: next })
+              }}
+            />
+          )
+        })}
         <Dropdown label={t('builder.cardType')} value={card.type} options={typeOptions} onChange={(v) => onReplace(setType(card, v as CardType, defaults))} />
         {card.type === 'kpi' ? (
           <>
