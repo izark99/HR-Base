@@ -1,6 +1,12 @@
 import * as Comlink from 'comlink'
 import { readWorkbook, type ReadOptions, type ReadResult } from './data-core'
-import type { PipelineConfig, PipelineSource, SemanticConfig } from '../config/types'
+import type { PipelineConfig, PipelineSource, ReportConfig, SemanticConfig } from '../config/types'
+import type { Lang } from '../i18n/i18n'
+import { buildReportModel } from '../report/build'
+import type { YearData } from '../report/contract'
+import type { ReportModel } from '../report/write'
+import { inspectReport, monthlyRun, type Inspected, type MonthlyRequest, type MonthlyResult, type RawBlob } from '../report/monthly-core'
+import type { FileProgress } from '../report/ytd'
 import { hashBytes } from '../pipeline/hash'
 import { toPreview, type PreviewResult } from '../pipeline/preview'
 import { runFile } from '../pipeline/run'
@@ -66,6 +72,25 @@ const api = {
     const guard = stoppable({ exec: (sql) => e.exec(sql), query: (sql) => e.query(sql), interrupt: () => e.interrupt() })
     try {
       return await dryRunBundle(guard.engine, req)
+    } finally {
+      if (!guard.stopped()) await e.close().catch(() => undefined)
+    }
+  },
+  /** Checks a file chosen as last month's yearly report. */
+  inspectReport(blob: RawBlob): Inspected {
+    return inspectReport(blob)
+  },
+  /** The YTD merge of a monthly update: previous report plus raw files through the pipeline. `onFile` reports progress per file. */
+  async monthlyRun(req: MonthlyRequest, onFile?: (e: FileProgress) => void): Promise<MonthlyResult> {
+    return monthlyRun(await scratchSql(), req, onFile)
+  },
+  /** Summary sheets of one year, computed from that year alone in a fresh locked engine that is closed afterwards (R26). */
+  async reportModel(req: { semantic: SemanticConfig; report: ReportConfig; year: YearData; lang: Lang; configVersion: number | null; generatedAt: string; notes?: string[] }): Promise<ReportModel> {
+    const e = await Engine.open(':memory:', { lock: true })
+    const guard = stoppable({ exec: (sql) => e.exec(sql), query: (sql) => e.query(sql), interrupt: () => e.interrupt() })
+    try {
+      const { semantic, report, year, ...opts } = req
+      return await buildReportModel(guard.engine, semantic, report, year, opts)
     } finally {
       if (!guard.stopped()) await e.close().catch(() => undefined)
     }

@@ -1,23 +1,30 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DEFAULT_LOOKUP_IDS, DEFAULT_PIPELINE } from './config/presets/pipeline'
-import { DEFAULT_SEMANTIC } from './config/presets/semantic'
-import type { PipelineConfig, SemanticConfig } from './config/types'
+import { DEFAULT_REPORT } from './config/presets/report'
+import { DEFAULT_SEMANTIC, SEMANTIC_LOOKUP_IDS } from './config/presets/semantic'
+import type { PipelineConfig, ReportConfig, SemanticConfig } from './config/types'
 import { useI18n } from './i18n/context'
+import { DataScreen } from './screens/data/DataScreen'
 import { MetricsScreen } from './screens/metrics/MetricsScreen'
 import { PipelineScreen, type Lookups } from './screens/pipeline/PipelineScreen'
+import { ReportScreen } from './screens/report/ReportScreen'
+import { runMonthlyUpdate } from './report/monthly-run'
 import { createDataClient, type DataClient } from './workers/data-client'
+import { createReportClient, type ReportClient } from './workers/report-client'
 
-const emptyLookups = (): Lookups => Object.fromEntries(DEFAULT_LOOKUP_IDS.map((id) => [id, []]))
+const emptyLookups = (): Lookups => Object.fromEntries([...new Set<string>([...DEFAULT_LOOKUP_IDS, ...SEMANTIC_LOOKUP_IDS])].map((id) => [id, []]))
 
 /** Application shell. Pipeline and metrics screens exist so far; the others arrive in later phases. */
-export function App({ makeClient = createDataClient }: { makeClient?: () => DataClient } = {}) {
+export function App({ makeClient = createDataClient, makeReportClient = createReportClient }: { makeClient?: () => DataClient; makeReportClient?: () => ReportClient } = {}) {
   const { t, lang, setLang } = useI18n()
   const [pipeline, setPipeline] = useState<PipelineConfig>(DEFAULT_PIPELINE)
   const [lookups, setLookups] = useState<Lookups>(emptyLookups)
   const [semantic, setSemantic] = useState<SemanticConfig>(DEFAULT_SEMANTIC)
-  const [route, setRoute] = useState(() => (window.location.hash === '#metrics' ? 'metrics' : 'pipeline'))
+  const [report, setReport] = useState<ReportConfig>(DEFAULT_REPORT)
+  const routeOf = () => (window.location.hash === '#metrics' ? 'metrics' : window.location.hash === '#report' ? 'report' : window.location.hash === '#data' ? 'data' : 'pipeline')
+  const [route, setRoute] = useState(routeOf)
   useEffect(() => {
-    const on = () => setRoute(window.location.hash === '#metrics' ? 'metrics' : 'pipeline')
+    const on = () => setRoute(routeOf())
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
@@ -37,6 +44,27 @@ export function App({ makeClient = createDataClient }: { makeClient?: () => Data
     },
     [semantic, makeClient],
   )
+  const reportClient = useRef<ReportClient | null>(null)
+  const inspect = useMemo(
+    () => async (file: File) => {
+      client.current ??= makeClient()
+      return client.current.inspectReport({ name: file.name, data: await file.arrayBuffer() })
+    },
+    [makeClient],
+  )
+  const runUpdate = useMemo(
+    () => async (input: { previous: File | null; files: File[] }, progress: Parameters<typeof runMonthlyUpdate>[3]) => {
+      client.current ??= makeClient()
+      reportClient.current ??= makeReportClient()
+      const data = client.current
+      const writer = reportClient.current
+      const blob = async (f: File) => ({ name: f.name, data: await f.arrayBuffer() })
+      const deps = { monthlyRun: data.monthlyRun, reportModel: data.reportModel, write: writer.write }
+      const ctx = { pipeline, lookups, semantic, report, lang, configVersion: null }
+      return runMonthlyUpdate(deps, ctx, { previous: input.previous ? await blob(input.previous) : null, files: await Promise.all(input.files.map(blob)) }, progress)
+    },
+    [pipeline, lookups, semantic, report, lang, makeClient, makeReportClient],
+  )
   const preview = useMemo(
     () => async (file: File, sourceId: string) => {
       client.current ??= makeClient()
@@ -53,11 +81,17 @@ export function App({ makeClient = createDataClient }: { makeClient?: () => Data
         </div>
         <div className="nav-group">{t('nav.configure')}</div>
         <nav className="nav" aria-label={t('nav.configure')}>
+          <a href="#data" className={route === 'data' ? 'on' : ''} aria-current={route === 'data' ? 'page' : undefined}>
+            {t('nav.data')}
+          </a>
           <a href="#pipeline" className={route === 'pipeline' ? 'on' : ''} aria-current={route === 'pipeline' ? 'page' : undefined}>
             {t('nav.pipeline')}
           </a>
           <a href="#metrics" className={route === 'metrics' ? 'on' : ''} aria-current={route === 'metrics' ? 'page' : undefined}>
             {t('nav.metrics')}
+          </a>
+          <a href="#report" className={route === 'report' ? 'on' : ''} aria-current={route === 'report' ? 'page' : undefined}>
+            {t('nav.report')}
           </a>
         </nav>
       </aside>
@@ -67,8 +101,13 @@ export function App({ makeClient = createDataClient }: { makeClient?: () => Data
             {lang === 'vi' ? t('lang.en') : t('lang.vi')}
           </button>
         </header>
-        {route === 'metrics' ? (
+        {route === 'data' ? (
+          <DataScreen pipeline={pipeline} lookups={lookups} onLookups={setLookups} onInspect={inspect} onRun={runUpdate} />
+        ) : route === 'metrics' ? (
           <MetricsScreen value={semantic} onChange={setSemantic} hasData={false} onRunTest={runTest} onCheck={check} />
+        ) : route === 'report' ? (
+          // The preview needs a loaded year; the monthly update screen (T3.5) provides one
+          <ReportScreen value={report} onChange={setReport} semantic={semantic} onPreview={() => Promise.resolve(null)} />
         ) : (
           <PipelineScreen value={pipeline} onChange={setPipeline} lookups={lookups} onLookups={setLookups} onPreview={preview} />
         )}
