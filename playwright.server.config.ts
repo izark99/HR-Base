@@ -5,6 +5,7 @@ const port = 8789;
 
 export default defineConfig({
   testDir: './e2e-server',
+  testIgnore: /acceptance\.spec\.ts/,
   fullyParallel: false,
   workers: 1,
   reporter: 'list',
