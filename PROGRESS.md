@@ -1,6 +1,6 @@
 # Progress
 
-STATUS: PHASE 3 PR OPEN - https://github.com/izark99/HR-Base/pull/5 (merge left to owner)
+STATUS: PHASE 3 DONE - merged https://github.com/izark99/HR-Base/pull/5
 
 ## Phase 0: Foundation and spike (gate G0)
 
