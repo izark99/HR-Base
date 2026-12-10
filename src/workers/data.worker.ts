@@ -1,10 +1,12 @@
 import * as Comlink from 'comlink'
 import { readWorkbook, type ReadOptions, type ReadResult } from './data-core'
-import type { PipelineConfig, PipelineSource, ReportConfig, SemanticConfig } from '../config/types'
+import type { DashboardConfig, PipelineConfig, PipelineSource, ReportConfig, SemanticConfig } from '../config/types'
 import type { Lang } from '../i18n/i18n'
 import { buildReportModel } from '../report/build'
 import type { YearData } from '../report/contract'
-import type { ReportModel } from '../report/write'
+import { sheetsToCsv } from '../report/csv'
+import { writeReport, type ReportModel } from '../report/write'
+import type { Compare, View } from '../semantic/windows'
 import { inspectReport, monthlyRun, type Inspected, type MonthlyRequest, type MonthlyResult, type RawBlob } from '../report/monthly-core'
 import type { FileProgress } from '../report/ytd'
 import { hashBytes } from '../pipeline/hash'
@@ -111,6 +113,12 @@ const api = {
   libraryClear: (): Promise<void> => clearLibrary(opfsStore()),
   /** The data of every loaded year, oldest first (the dashboard computes over all of them, R28). */
   libraryYears: (): Promise<YearData[]> => loadYears(opfsStore()),
+  /** The dashboard export as file bytes: .xlsx (report-shaped sheets) or one .csv of every table. */
+  async dashboardExport(req: { semantic: SemanticConfig; dashboard: DashboardConfig; lang: Lang; time: { asOf: string; view: View; compare: Compare }; format: 'xlsx' | 'csv'; generatedAt: string; configVersion: number | null }): Promise<Uint8Array> {
+    const { format, semantic, dashboard: config, ...rest } = req
+    const model = await dashboard.exportModel(semantic, config, rest)
+    return format === 'csv' ? new TextEncoder().encode(sheetsToCsv(model.sheets)) : writeReport(model)
+  },
   dashboardRun: (semantic: SemanticConfig, queries: Query[], lang: Lang, filters: FilterValue[] = [], valueDims: string[] = []): Promise<SessionResult> => dashboard.run(semantic, queries, lang, filters, valueDims),
   engineExec: (sql: string): Promise<void> => need().exec(sql),
   engineQuery: (sql: string): Promise<Row[]> => need().query(sql),

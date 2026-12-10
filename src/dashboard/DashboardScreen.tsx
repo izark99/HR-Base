@@ -20,6 +20,8 @@ export interface DashboardScreenProps {
   semantic: SemanticConfig
   /** Runs the monthly queries of the cards over every loaded year. */
   load: (queries: Query[], lang: 'vi' | 'en', filters: FilterValue[], valueDims: string[]) => Promise<SessionResult>
+  /** Builds and saves the export of the current time controls; absent when the host cannot export. */
+  onExport?: (format: 'xlsx' | 'csv', time: TimeState) => Promise<void>
   /** Changes with the library and the config; a new value loads again. */
   version?: string
 }
@@ -33,7 +35,7 @@ const NO_PAGES: NonNullable<DashboardConfig['pages']> = []
 const NO_MONTHS: string[] = []
 const NO_FILTERS: NonNullable<DashboardConfig['filters']> = []
 
-export function DashboardScreen({ dashboard, semantic, load, version = '' }: DashboardScreenProps) {
+export function DashboardScreen({ dashboard, semantic, load, onExport, version = '' }: DashboardScreenProps) {
   const { t, lang, label } = useI18n()
   const pages = dashboard.pages ?? NO_PAGES
   const [pageId, setPageId] = useState(pages[0]?.id ?? '')
@@ -100,6 +102,20 @@ export function DashboardScreen({ dashboard, semantic, load, version = '' }: Das
     const prior = compareWindow(time.view, time.asOf, time.compare)
     return prior ? `${windowWords(cur, lang)} ${t('dash.vs')} ${windowWords(prior, lang)}` : windowWords(cur, lang)
   })()
+  const [exporting, setExporting] = useState<'xlsx' | 'csv' | null>(null)
+  const [exportError, setExportError] = useState<string | null>(null)
+  const exportTo = async (format: 'xlsx' | 'csv') => {
+    if (!onExport || !time) return
+    setExporting(format)
+    setExportError(null)
+    try {
+      await onExport(format, time)
+    } catch (e) {
+      setExportError(e instanceof Error ? e.message : String(e))
+    } finally {
+      setExporting(null)
+    }
+  }
   const VIEWS: View[] = ['month', 'qtd', 'ytd', '12m', 'year']
   const COMPARES: Compare[] = ['sply', 'previous', 'none']
   const controls = time ? (
@@ -122,6 +138,16 @@ export function DashboardScreen({ dashboard, semantic, load, version = '' }: Das
       <Button variant="ghost" disabled={Object.keys(picked).length === 0 && Object.values(chosen).every((v) => v.length === 0)} onClick={() => { setPicked({}); setChosen({}) }}>
         {t('dash.reset')}
       </Button>
+      {onExport && (
+        <>
+          <Button disabled={exporting !== null} onClick={() => void exportTo('xlsx')}>
+            {t('dash.exportXlsx')}
+          </Button>
+          <Button disabled={exporting !== null} onClick={() => void exportTo('csv')}>
+            {t('dash.exportCsv')}
+          </Button>
+        </>
+      )}
     </div>
   ) : null
 
@@ -167,6 +193,12 @@ export function DashboardScreen({ dashboard, semantic, load, version = '' }: Das
         </div>
       </div>
       {controls}
+      {exportError && (
+        <Banner tone="err">
+          <b>{t('dash.exportError')}</b>: {exportError}
+        </Banner>
+      )}
+      {onExport && filters.length > 0 && <p className="small muted">{t('dash.exportNoFilter')}</p>}
       {pages.length > 1 ? (
         <div className="dash-tabs" role="tablist" aria-label={t('dash.title')}>
           {pages.map((p) => (

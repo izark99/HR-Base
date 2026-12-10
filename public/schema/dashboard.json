@@ -15,6 +15,15 @@
         "compare": { "enum": ["sply", "previous", "none"] }
       }
     },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The Excel/CSV export: report-shaped sheets computed over every loaded year at the time controls.",
+      "properties": {
+        "title": { "$ref": "common.json#/$defs/label" },
+        "sheets": { "$ref": "report.json#/properties/sheets" }
+      }
+    },
     "filters": {
       "type": "array",
       "items": {

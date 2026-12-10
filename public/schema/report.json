@@ -68,9 +68,11 @@
                   "enum": [
                     "monthly",
                     "groups",
-                    "items"
+                    "items",
+                    "compare",
+                    "trend"
                   ],
-                  "description": "monthly: one row per month; groups: one row per dimension group; items: one row per listed metric"
+                  "description": "monthly: one row per month; groups: one row per dimension group; items: one row per listed metric; compare: current vs the same period last year of listed metrics (dashboard export, time state); trend: one row per loaded year over the same window"
                 },
                 "period_metric": {
                   "$ref": "common.json#/$defs/id",
@@ -159,6 +161,30 @@
                       }
                     }
                   }
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.json#/$defs/label"
+                  },
+                  "description": "compare: headers of Current, Prior, Change, Change %; trend: headers of Months and Window"
+                },
+                "window_labels": {
+                  "type": "object",
+                  "required": [
+                    "complete",
+                    "partial"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "complete": {
+                      "$ref": "common.json#/$defs/label"
+                    },
+                    "partial": {
+                      "$ref": "common.json#/$defs/label"
+                    }
+                  },
+                  "description": "trend: the words of the Window column"
                 }
               }
             }

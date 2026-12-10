@@ -223,4 +223,34 @@ describe('DashboardScreen', () => {
       expect(await screen.findByText('Không lọc theo Sector')).toBeTruthy()
     })
   })
+
+  describe('export', () => {
+    const open = (onExport?: (f: 'xlsx' | 'csv', t: { asOf: string; view: string; compare: string }) => Promise<void>) =>
+      render(<I18nProvider><DashboardScreen dashboard={dashboard} semantic={semantic} load={(q) => Promise.resolve(answer(q))} onExport={onExport as never} /></I18nProvider>)
+
+    it('has no export buttons when the host cannot export', async () => {
+      open()
+      await screen.findByText('People')
+      expect(screen.queryByRole('button', { name: 'Xuất Excel' })).toBeNull()
+    })
+
+    it('exports Excel or CSV with the time controls on screen', async () => {
+      const onExport = vi.fn(() => Promise.resolve())
+      open(onExport)
+      await screen.findByText('People')
+      fireEvent.click(screen.getByRole('button', { name: 'Xuất CSV' }))
+      await waitFor(() => expect(onExport).toHaveBeenCalledWith('csv', { asOf: '2025-02', view: 'ytd', compare: 'sply' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Xuất Excel' }))
+      await waitFor(() => expect(onExport).toHaveBeenLastCalledWith('xlsx', { asOf: '2025-02', view: 'ytd', compare: 'sply' }))
+    })
+
+    it('shows the reason when the export fails and lets the user try again', async () => {
+      const onExport = vi.fn(() => Promise.reject(new Error('No yearly report is loaded')))
+      open(onExport)
+      await screen.findByText('People')
+      fireEvent.click(screen.getByRole('button', { name: 'Xuất Excel' }))
+      expect(await screen.findByText(/No yearly report is loaded/)).toBeTruthy()
+      await waitFor(() => expect((screen.getByRole('button', { name: 'Xuất Excel' }) as HTMLButtonElement).disabled).toBe(false))
+    })
+  })
 })

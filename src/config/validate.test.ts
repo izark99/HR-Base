@@ -159,4 +159,16 @@ describe('the default dashboard preset', () => {
     const semantic = { ...DEFAULT_SEMANTIC, lookups: SEMANTIC_LOOKUP_IDS.map((id) => ({ id, rows: [] })) }
     expect(validateConfigBundle({ schema_version: 1, semantic, dashboard: DEFAULT_DASHBOARD })).toEqual([])
   })
+
+  it('checks the metrics of the export sheets like those of the report', async () => {
+    const { DEFAULT_DASHBOARD } = await import('./presets/dashboard')
+    const { DEFAULT_SEMANTIC, SEMANTIC_LOOKUP_IDS } = await import('./presets/semantic')
+    const semantic = { ...DEFAULT_SEMANTIC, lookups: SEMANTIC_LOOKUP_IDS.map((id) => ({ id, rows: [] })) }
+    const sheets = (DEFAULT_DASHBOARD.export?.sheets ?? []).map((s) => ({
+      ...s,
+      blocks: (s.blocks ?? []).map((b) => (b.id === 'time_compare' ? { ...b, items: [{ label: { vi: 'x', en: 'x' }, metric: 'no_such_metric' }] } : b)),
+    }))
+    const errors = validateConfigBundle({ schema_version: 1, semantic, dashboard: { ...DEFAULT_DASHBOARD, export: { sheets } } })
+    expect(errors.join('\n')).toMatch(/dashboard\.export\.sheets\.time_comparison\.blocks\.time_compare: unknown metric "no_such_metric"/)
+  })
 })

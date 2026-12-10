@@ -5,7 +5,7 @@ import { resolveLabel, type Lang } from '../i18n/i18n'
 import type { SqlEngine } from '../pipeline/sql'
 import { dimColumn, metricColumn, runMonthly } from '../semantic/metrics'
 import { runDataQuality } from '../semantic/quality'
-import { groupSeries, windowValue, type ByPeriod } from '../semantic/windows'
+import { compareValues, compareWindow, groupSeries, monthsOfWindow, trendWindows, windowValue, type ByPeriod, type Compare, type View } from '../semantic/windows'
 
 export type Cell = string | number | null
 export type CellFormat = Metric['format'] | { kind: 'text' }
@@ -42,6 +42,8 @@ const looksLikeReference = (name: string): boolean => /^[a-z]{1,3}\d+$/i.test(na
 function headersOf(b: ReportBlock, lang: Lang): string[] {
   const text = (l: { vi: string; en: string } | undefined) => (l ? resolveLabel(l, lang).trim() : '')
   if (b.layout === 'items') return [text(b.first_label), text(b.value_label)]
+  if (b.layout === 'compare') return [text(b.first_label), ...[0, 1, 2, 3].map((i) => text(b.labels?.[i]))]
+  if (b.layout === 'trend') return [text(b.first_label), text(b.labels?.[0]), text(b.labels?.[1]), ...(b.columns ?? []).map((c) => text(c.label))]
   if (b.layout === 'groups') return [...(b.dimensions ?? []).map((d) => text(d.label)), ...(b.columns ?? []).map((c) => text(c.label))]
   return [text(b.first_label), ...(b.columns ?? []).map((c) => text(c.label))]
 }
@@ -83,7 +85,10 @@ export function reportProblems(report: ReportConfig, lang: Lang): string[] {
         if (!b.layout) out.push(`Block ${b.id}: a summary table needs a layout`)
         if (b.layout === 'monthly' && (!b.period_metric || !(b.columns?.length ?? 0))) out.push(`Block ${b.id}: a monthly table needs period_metric and columns`)
         if (b.layout === 'groups' && (!(b.dimensions?.length ?? 0) || !(b.columns?.length ?? 0))) out.push(`Block ${b.id}: a groups table needs dimensions and columns`)
-        if (b.layout === 'items' && !(b.items?.length ?? 0)) out.push(`Block ${b.id}: an items table needs items`)
+        if ((b.layout === 'items' || b.layout === 'compare') && !(b.items?.length ?? 0)) out.push(`Block ${b.id}: an ${b.layout} table needs items`)
+        if (b.layout === 'trend' && !(b.columns?.length ?? 0)) out.push(`Block ${b.id}: a trend table needs columns`)
+        if (b.layout === 'trend' && (!b.window_labels || (b.labels?.length ?? 0) < 2)) out.push(`Block ${b.id}: a trend table needs labels (Months, Window) and window_labels`)
+        if (b.layout === 'compare' && (b.labels?.length ?? 0) < 4) out.push(`Block ${b.id}: a compare table needs four labels`)
         out.push(...headerProblems(b, lang))
       }
     }
@@ -95,6 +100,8 @@ export interface RenderOptions {
   lang: Lang
   /** Base tables the data-quality rules may read (the datasets of the semantic layer). */
   tables: readonly string[]
+  /** The time controls of the dashboard export; compare and trend blocks need them. */
+  time?: { asOf: string; view: View; compare: Compare }
 }
 
 function metricIds(report: ReportConfig): string[] {
@@ -114,6 +121,9 @@ export async function renderReport(sql: SqlEngine, semantic: SemanticConfig, rep
   const { lang } = opts
   const problems = reportProblems(report, lang)
   if (problems.length > 0) throw new ReportConfigError(problems.join('\n'))
+  if (!opts.time)
+    for (const s of report.sheets ?? [])
+      for (const b of s.blocks ?? []) if (b.layout === 'compare' || b.layout === 'trend') throw new ReportConfigError(`Block ${b.id}: a ${b.layout} table needs the time controls (dashboard export only)`)
   const all = new Map((semantic.metrics ?? []).map((m) => [m.id, m]))
   const metric = (id: string): Metric => {
     const m = all.get(id)
@@ -144,7 +154,7 @@ export async function renderReport(sql: SqlEngine, semantic: SemanticConfig, rep
   return sheets
 
   async function renderBlock(b: ReportBlock): Promise<RenderedBlock | null> {
-    if (b.type === 'title') return { kind: 'title', text: b.text ? label(b.text) : '' }
+    if (b.type === 'title') return { kind: 'title', text: b.text ? label(b.text).replaceAll('{as_of}', opts.time?.asOf ?? '') : '' }
     if (b.type === 'notes') return { kind: 'notes', text: b.text ? label(b.text) : '' }
     if (b.type === 'kpi') {
       const items = (b.items ?? []).map((i) => ({ label: label(i.label), value: itemValue(i.metric, i.value ?? 'last'), format: fmt(i.metric) }))
@@ -155,6 +165,7 @@ export async function renderReport(sql: SqlEngine, semantic: SemanticConfig, rep
       const rows = dq.map((r): Cell[] => [r.id, r.status, r.count])
       return { kind: 'table', name: b.table ?? 'tbl_data_quality', headers: DQ_HEADERS[lang], rows, formats: rows.map(() => [TEXT, TEXT, { kind: 'number' }]) }
     }
+    if (b.layout === 'compare' || b.layout === 'trend') return timeTable(b)
     if (b.layout === 'items') {
       const rows = (b.items ?? []).map((i): Cell[] => [label(i.label), itemValue(i.metric, i.value ?? 'last')])
       const formats = (b.items ?? []).map((i): CellFormat[] => [TEXT, fmt(i.metric)])
@@ -166,6 +177,39 @@ export async function renderReport(sql: SqlEngine, semantic: SemanticConfig, rep
       return { kind: 'table', name: b.table ?? '', headers: [b.first_label ? label(b.first_label) : '', ...cols.map((c) => label(c.label))], rows, formats: rows.map(() => [TEXT, ...cols.map((c) => fmt(c.metric))]) }
     }
     return groups(b)
+  }
+
+  function timeTable(b: ReportBlock): RenderedTable {
+    const time = opts.time
+    if (!time) throw new ReportConfigError(`Block ${b.id}: a ${b.layout} table needs the time controls (dashboard export only)`)
+    const headers = headersOf(b, lang)
+    if (b.layout === 'compare') {
+      const prior = compareWindow(time.view, time.asOf, time.compare === 'none' ? 'sply' : time.compare) ?? []
+      const rows: Cell[][] = []
+      const formats: CellFormat[][] = []
+      for (const i of b.items ?? []) {
+        const m = metric(i.metric)
+        const cur = windowValue(m, all, byPeriod, monthsOfWindow(time.view, time.asOf))
+        const c = compareValues(cur, windowValue(m, all, byPeriod, prior), m)
+        rows.push([label(i.label), c.current, c.prior, c.change, c.changePct])
+        formats.push([TEXT, m.format, m.format, m.format, { kind: 'percent', decimals: 2 }])
+      }
+      return { kind: 'table', name: b.table ?? '', headers, rows, formats }
+    }
+    const cols = b.columns ?? []
+    const years = [...new Set(periods.map((p) => p.slice(0, 4)))]
+    const none = { vi: '', en: '' }
+    const rows: Cell[][] = []
+    const formats: CellFormat[][] = []
+    for (const w of trendWindows(time.view, time.asOf, years)) {
+      const results = cols.map((c) => windowValue(metric(c.metric), all, byPeriod, w.periods))
+      // The first column decides the months and whether the window is complete; a year without its data is not listed
+      const lead = results[0]
+      if (!lead || lead.months === 0) continue
+      rows.push([w.year, lead.months, label(lead.complete ? (b.window_labels?.complete ?? none) : (b.window_labels?.partial ?? none)), ...results.map((r) => r.value)])
+      formats.push([TEXT, { kind: 'number' }, TEXT, ...cols.map((c) => fmt(c.metric))])
+    }
+    return { kind: 'table', name: b.table ?? '', headers, rows, formats }
   }
 
   function itemValue(id: string, kind: 'last' | 'window'): Cell {

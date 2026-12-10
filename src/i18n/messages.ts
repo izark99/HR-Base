@@ -555,6 +555,10 @@ export const MESSAGES = {
   'builder.bothLanguages': { vi: 'Điền cả hai ngôn ngữ hoặc xoá cả hai', en: 'Fill both languages or clear both' },
   'builder.required': { vi: 'Bắt buộc', en: 'Required' },
   'users.manage':{ vi: 'Quản lý', en: 'Manage' },
+  'dash.exportXlsx': { vi: 'Xuất Excel', en: 'Export Excel' },
+  'dash.exportCsv': { vi: 'Xuất CSV', en: 'Export CSV' },
+  'dash.exportError': { vi: 'Không xuất được file', en: 'Could not export' },
+  'dash.exportNoFilter': { vi: 'File xuất luôn gồm toàn bộ dữ liệu, không áp dụng bộ lọc.', en: 'The export always covers all data; filters are not applied.' },
   'dash.notFiltered': { vi: 'Không lọc theo', en: 'Not filtered by' },
   'money.unit': { vi: 'Đơn vị tiền', en: 'Money unit' },
 } as const satisfies Record<string, Label>

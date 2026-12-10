@@ -75,7 +75,11 @@ export interface ReportBlock {
   /** Excel table name (summary_table, data_quality). */
   table?: string
   /** monthly: a row per month; groups: a row per dimension group; items: a row per listed metric. */
-  layout?: 'monthly' | 'groups' | 'items'
+  layout?: 'monthly' | 'groups' | 'items' | 'compare' | 'trend'
+  /** compare: headers of Current, Prior, Change, Change %; trend: headers of Months and Window. */
+  labels?: Label[]
+  /** trend: the words of the Window column. */
+  window_labels?: { complete: Label; partial: Label }
   /** Months with a value for this metric are the rows (monthly); its last month is what `last` means. */
   period_metric?: string
   first_label?: Label
@@ -117,6 +121,8 @@ export interface DashboardConfig {
   /** How many yearly reports the dashboard keeps loaded (default 5). */
   report_limit?: number
   time_defaults?: { window?: 'as_of' | 'month' | 'qtd' | 'ytd' | '12m' | 'year'; compare?: 'sply' | 'previous' | 'none' }
+  /** Excel/CSV export: report-shaped sheets over every loaded year at the time controls. */
+  export?: { title?: Label; sheets?: ReportConfig['sheets'] }
   filters?: { id: string; dimension: string; label: Label }[]
   pages?: { id: string; title: Label; cards?: DashboardCard[] }[]
 }

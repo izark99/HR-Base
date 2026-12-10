@@ -1,7 +1,7 @@
 // The dashboard's query session (T4.2): one engine that holds every loaded year, rebuilt only when the library or the
 // config changes, never per filter or time-control change (SPEC: refresh under 1 s). Runs in the data worker with a
 // locked in-memory DuckDB; tests give it a Node engine.
-import type { SemanticConfig } from '../config/types'
+import type { DashboardConfig, SemanticConfig } from '../config/types'
 import type { Lang } from '../i18n/i18n'
 import type { LibraryStore } from '../library/core'
 import { listLibrary, loadYears as loadLibraryYears } from '../library/core'
@@ -9,6 +9,8 @@ import type { SqlEngine } from '../pipeline/sql'
 import { loadYears } from '../report/build'
 import { dimensionValues, runMonthly } from '../semantic/metrics'
 import { stoppable } from '../semantic/dryrun'
+import { renderReport, ReportConfigError, type RenderOptions } from '../report/tables'
+import type { ReportModel } from '../report/write'
 
 export interface SessionEngine extends SqlEngine {
   interrupt: () => Promise<void> | void
@@ -36,6 +38,7 @@ export class DashboardSession {
   private engine: SessionEngine | null = null
   private guard: ReturnType<typeof stoppable> | null = null
   private months: string[] = []
+  private tables: string[] = []
   private valueCache = new Map<string, string[]>()
   /** How many times the engine was built (tests check that a filter or a time change does not rebuild). */
   builds = 0
@@ -54,7 +57,7 @@ export class DashboardSession {
     const engine = await this.open()
     const guard = stoppable(engine)
     try {
-      await loadYears(guard.engine, semantic, years)
+      this.tables = await loadYears(guard.engine, semantic, years)
       const rows = await guard.engine.query(`SELECT DISTINCT period FROM (SELECT period FROM hc UNION SELECT period FROM pay_items) ORDER BY period`)
       this.months = rows.map((r) => String(r['period']))
     } catch (e) {
@@ -90,6 +93,25 @@ export class DashboardSession {
       this.valueCache.set(k, values[d])
     }
     return { months: this.months, results, values }
+  }
+
+  /** The export workbook model: the dashboard's `export` sheets over every loaded year, at the given time controls. */
+  async exportModel(semantic: SemanticConfig, dashboard: DashboardConfig, req: { lang: Lang; time: NonNullable<RenderOptions['time']>; generatedAt: string; configVersion: number | null }): Promise<ReportModel> {
+    const sheets = dashboard.export?.sheets ?? []
+    if (sheets.length === 0) throw new ReportConfigError('The dashboard config has no export sheets')
+    if ((await listLibrary(this.store)).length === 0) throw new ReportConfigError('No yearly report is loaded')
+    const sql = await this.ensure(semantic)
+    const rendered = await renderReport(sql, semantic, { sheets }, { lang: req.lang, tables: this.tables, time: req.time })
+    const title = dashboard.export?.title
+    return {
+      lang: req.lang,
+      title: title ? title[req.lang] : req.lang === 'vi' ? 'Báo cáo dashboard HR-Base' : 'HR-Base dashboard export',
+      confidential: req.lang === 'vi' ? 'Bảo mật' : 'Confidential',
+      generatedAt: req.generatedAt,
+      configVersion: req.configVersion,
+      year: null,
+      sheets: rendered,
+    }
   }
 
   async close(): Promise<void> {

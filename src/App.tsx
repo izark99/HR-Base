@@ -8,6 +8,7 @@ import { useI18n } from './i18n/context'
 import type { Lang } from './i18n/i18n'
 import type { AddFileResult, LibraryEntry } from './library/core'
 import { DashboardScreen } from './dashboard/DashboardScreen'
+import type { TimeState } from './dashboard/compute'
 import type { FilterValue, Query } from './dashboard/session'
 import { ReportsScreen } from './screens/reports/ReportsScreen'
 import { DataScreen } from './screens/data/DataScreen'
@@ -23,6 +24,7 @@ import { useServerConfig } from './server/sync'
 import { VersionsScreen } from './screens/versions/VersionsScreen'
 import { UsersScreen } from './screens/users/UsersScreen'
 import { Badge } from './ui/Badge'
+import { downloadFile, XLSX_MIME } from './ui/download'
 import { Banner } from './ui/Banner'
 import { Button } from './ui/Button'
 import { BuilderScreen } from './screens/builder/BuilderScreen'
@@ -171,6 +173,16 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
     },
     [semantic, lookups, makeClient],
   )
+  const exportDashboard = useMemo(
+    () => async (format: 'xlsx' | 'csv', time: TimeState) => {
+      client.current ??= makeClient()
+      const bytes = await client.current.dashboardExport({
+        semantic: withLookups(semantic, lookups), dashboard, lang, time: { asOf: time.asOf, view: time.view, compare: time.compare }, format, generatedAt: new Date().toISOString(), configVersion,
+      })
+      downloadFile(`hr-base-dashboard-${time.asOf}.${format}`, bytes, format === 'csv' ? 'text/csv;charset=utf-8' : XLSX_MIME)
+    },
+    [semantic, lookups, dashboard, lang, configVersion, makeClient],
+  )
   const loadVersion = useMemo(() => async (n: number) => (await session?.api.version(n))?.bundle ?? toBundle(fromBundle(null, DEFAULT_PARTS)), [session])
   const preview = useMemo(
     () => async (file: File, sourceId: string) => {
@@ -254,7 +266,7 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
           </button>
         </header>
         {route === 'dashboard' ? (
-          <DashboardScreen dashboard={dashboard} semantic={semantic} load={loadDashboard} />
+          <DashboardScreen dashboard={dashboard} semantic={semantic} load={loadDashboard} onExport={exportDashboard} />
         ) : route === 'reports' ? (
           <ReportsScreen entries={library} limit={limit} loadError={libraryError} onAdd={addToLibrary} onRemove={removeFromLibrary} onClear={clearLibrary} />
         ) : route === 'data' ? (

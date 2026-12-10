@@ -52,16 +52,22 @@ export function crossReferenceErrors(b: ConfigBundle): string[] {
     for (const ref of refs.dims) need(dims, ref, 'dimension', where)
   }
   errors.push(...metricRuleErrors(sem.metrics))
-  for (const s of b.report?.sheets ?? [])
-    for (const blk of s.blocks ?? []) {
-      const where = `report.sheets.${s.id}.blocks.${blk.id}`
-      for (const m of blk.metrics ?? []) need(metrics, m, 'metric', where)
-      need(dims, blk.dimension, 'dimension', where)
-      need(metrics, blk.period_metric, 'metric', where)
-      for (const d of blk.dimensions ?? []) need(dims, d.id, 'dimension', where)
-      for (const c of blk.columns ?? []) need(metrics, c.metric, 'metric', where)
-      for (const i of blk.items ?? []) need(metrics, i.metric, 'metric', where)
-    }
+  const checkSheets = (sheets: NonNullable<ConfigBundle['report']>['sheets'], path: string) => {
+    for (const s of sheets ?? [])
+      for (const blk of s.blocks ?? []) {
+        const where = `${path}.${s.id}.blocks.${blk.id}`
+        for (const m of blk.metrics ?? []) need(metrics, m, 'metric', where)
+        need(dims, blk.dimension, 'dimension', where)
+        need(metrics, blk.period_metric, 'metric', where)
+        for (const d of blk.dimensions ?? []) need(dims, d.id, 'dimension', where)
+        for (const c of blk.columns ?? []) need(metrics, c.metric, 'metric', where)
+        for (const i of blk.items ?? []) need(metrics, i.metric, 'metric', where)
+      }
+  }
+  checkSheets(b.report?.sheets, 'report.sheets')
+  checkSheets(b.dashboard?.export?.sheets, 'dashboard.export.sheets')
+  dupIds(b.dashboard?.export?.sheets, 'dashboard.export.sheets', errors)
+  for (const s of b.dashboard?.export?.sheets ?? []) dupIds(s.blocks, `dashboard.export.sheets.${s.id}.blocks`, errors)
   for (const f of b.dashboard?.filters ?? []) need(dims, f.dimension, 'dimension', `dashboard.filters.${f.id}`)
   for (const p of b.dashboard?.pages ?? [])
     for (const c of p.cards ?? []) {

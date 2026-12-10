@@ -1,5 +1,6 @@
 import * as Comlink from 'comlink'
-import type { PipelineConfig, PipelineSource, ReportConfig, SemanticConfig } from '../config/types'
+import type { DashboardConfig, PipelineConfig, PipelineSource, ReportConfig, SemanticConfig } from '../config/types'
+import type { Compare, View } from '../semantic/windows'
 import type { Lang } from '../i18n/i18n'
 import type { YearData } from '../report/contract'
 import type { ReportModel } from '../report/write'
@@ -26,6 +27,7 @@ export interface DataClient {
   libraryRemove: (year: number) => Promise<boolean>
   libraryClear: () => Promise<void>
   libraryYears: () => Promise<YearData[]>
+  dashboardExport: (req: { semantic: SemanticConfig; dashboard: DashboardConfig; lang: Lang; time: { asOf: string; view: View; compare: Compare }; format: 'xlsx' | 'csv'; generatedAt: string; configVersion: number | null }) => Promise<Uint8Array>
   dashboardRun: (semantic: SemanticConfig, queries: Query[], lang: Lang, filters?: FilterValue[], valueDims?: string[]) => Promise<SessionResult>
   /** Direct access to the worker API (engine open/exec/query/checkpoint/close). */
   api: Comlink.Remote<DataWorkerApi>
@@ -59,6 +61,7 @@ export function createDataClient(): DataClient {
     libraryRemove: (year) => api.libraryRemove(year),
     libraryClear: () => api.libraryClear(),
     libraryYears: () => api.libraryYears(),
+    dashboardExport: (req) => api.dashboardExport(req),
     dashboardRun: (semantic, queries, lang, filters, valueDims) => api.dashboardRun(semantic, queries, lang, filters, valueDims),
     terminate: () => worker.terminate(),
   }
