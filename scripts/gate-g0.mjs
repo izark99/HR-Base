@@ -9,6 +9,8 @@ const steps = [
   ['fixtures reproducible', ['node', 'scripts/check-fixtures-reproducible.mjs']],
   ['testcase untouched', ['node', 'scripts/check-testcase-untouched.mjs']],
   ['end-to-end tests', ['npx', 'playwright', 'test', '--trace', 'off']],
+  // The real server stack: sign-in, draft, publish, users (wrangler pages dev with local D1 and R2)
+  ['server end-to-end tests', ['npm', 'run', 'e2e:server']],
 ]
 const results = []
 for (const [name, cmd] of steps) {

@@ -7,10 +7,13 @@ interface Common {
   error?: string | undefined
   placeholder?: string
   disabled?: boolean
+  /** Password field: masked, and the browser may offer to fill it. */
+  secret?: 'current' | 'new'
+  autoFocus?: boolean
 }
 
 /** Label above, error text below. Single line. */
-export function TextField({ label, value, onChange, error, placeholder, disabled, mono }: Common & { mono?: boolean }) {
+export function TextField({ label, value, onChange, error, placeholder, disabled, mono, secret, autoFocus }: Common & { mono?: boolean }) {
   const id = useId()
   return (
     <div className="field">
@@ -19,7 +22,9 @@ export function TextField({ label, value, onChange, error, placeholder, disabled
       </label>
       <input
         id={id}
-        type="text"
+        type={secret ? 'password' : 'text'}
+        autoComplete={secret ? (secret === 'new' ? 'new-password' : 'current-password') : undefined}
+        autoFocus={autoFocus}
         className={`control textin${error ? ' err' : ''}${mono ? ' mono' : ''}`}
         value={value}
         placeholder={placeholder}

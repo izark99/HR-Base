@@ -1,10 +1,12 @@
 import * as Comlink from 'comlink'
 import { readWorkbook, type ReadOptions, type ReadResult } from './data-core'
-import type { PipelineConfig, PipelineSource, ReportConfig, SemanticConfig } from '../config/types'
+import type { DashboardConfig, PipelineConfig, PipelineSource, ReportConfig, SemanticConfig } from '../config/types'
 import type { Lang } from '../i18n/i18n'
 import { buildReportModel } from '../report/build'
 import type { YearData } from '../report/contract'
-import type { ReportModel } from '../report/write'
+import { sheetsToCsv } from '../report/csv'
+import { writeReport, type ReportModel } from '../report/write'
+import type { Compare, View } from '../semantic/windows'
 import { inspectReport, monthlyRun, type Inspected, type MonthlyRequest, type MonthlyResult, type RawBlob } from '../report/monthly-core'
 import type { FileProgress } from '../report/ytd'
 import { hashBytes } from '../pipeline/hash'
@@ -13,6 +15,9 @@ import { runFile } from '../pipeline/run'
 import { dryRunBundle, stoppable, type DryRunError } from '../semantic/dryrun'
 import { runMetricTest, type TestResult, type TestTable } from '../semantic/test-run'
 import type { SqlEngine } from '../pipeline/sql'
+import { addReportFile, clearLibrary, listLibrary, loadYears, removeYear, type AddFileResult, type AddOptions, type LibraryEntry } from '../library/core'
+import { opfsStore } from '../library/opfs-store'
+import { DashboardSession, type FilterValue, type Query, type SessionResult } from '../dashboard/session'
 import { Engine, type Row } from './engine'
 
 let engine: Engine | null = null
@@ -35,6 +40,12 @@ const scratchSql = (): Promise<SqlEngine> => {
   }))
   return scratch
 }
+
+/** The dashboard's engine: every loaded year in one locked in-memory DuckDB, rebuilt only when the library or the config changes. */
+const dashboard = new DashboardSession(async () => {
+  const e = await Engine.open(':memory:', { lock: true })
+  return { exec: (sql) => e.exec(sql), query: (sql) => e.query(sql), interrupt: () => e.interrupt(), close: () => e.close() }
+}, opfsStore())
 
 const api = {
   ping: () => 'pong' as const,
@@ -95,6 +106,20 @@ const api = {
       if (!guard.stopped()) await e.close().catch(() => undefined)
     }
   },
+  /** Report library (T4.1): yearly reports kept in OPFS between visits. */
+  libraryList: (): Promise<LibraryEntry[]> => listLibrary(opfsStore()),
+  libraryAdd: (blob: RawBlob, opts: AddOptions): Promise<AddFileResult> => addReportFile(opfsStore(), blob, opts),
+  libraryRemove: (year: number): Promise<boolean> => removeYear(opfsStore(), year),
+  libraryClear: (): Promise<void> => clearLibrary(opfsStore()),
+  /** The data of every loaded year, oldest first (the dashboard computes over all of them, R28). */
+  libraryYears: (): Promise<YearData[]> => loadYears(opfsStore()),
+  /** The dashboard export as file bytes: .xlsx (report-shaped sheets) or one .csv of every table. */
+  async dashboardExport(req: { semantic: SemanticConfig; dashboard: DashboardConfig; lang: Lang; time: { asOf: string; view: View; compare: Compare }; format: 'xlsx' | 'csv'; generatedAt: string; configVersion: number | null }): Promise<Uint8Array> {
+    const { format, semantic, dashboard: config, ...rest } = req
+    const model = await dashboard.exportModel(semantic, config, rest)
+    return format === 'csv' ? new TextEncoder().encode(sheetsToCsv(model.sheets)) : writeReport(model)
+  },
+  dashboardRun: (semantic: SemanticConfig, queries: Query[], lang: Lang, filters: FilterValue[] = [], valueDims: string[] = []): Promise<SessionResult> => dashboard.run(semantic, queries, lang, filters, valueDims),
   engineExec: (sql: string): Promise<void> => need().exec(sql),
   engineQuery: (sql: string): Promise<Row[]> => need().query(sql),
   engineLoadCsv: (table: string, csv: string): Promise<void> => need().loadCsv(table, csv),

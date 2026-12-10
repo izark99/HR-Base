@@ -6,12 +6,23 @@
   "additionalProperties": false,
   "properties": {
     "note": { "type": "string", "maxLength": 500 },
+    "report_limit": { "type": "integer", "minimum": 1, "maximum": 10, "description": "How many yearly reports the dashboard keeps loaded (default 5)." },
     "time_defaults": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "window": { "enum": ["as_of", "month", "qtd", "ytd", "12m", "year"] },
         "compare": { "enum": ["sply", "previous", "none"] }
+      }
+    },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The Excel/CSV export: report-shaped sheets computed over every loaded year at the time controls.",
+      "properties": {
+        "title": { "$ref": "common.json#/$defs/label" },
+        "confidential_label": { "$ref": "common.json#/$defs/label" },
+        "sheets": { "$ref": "report.json#/properties/sheets" }
       }
     },
     "filters": {
@@ -65,6 +76,9 @@
                 "top_n": { "type": "integer", "minimum": 1, "maximum": 100 },
                 "comparison": { "enum": ["sply", "previous", "none"] },
                 "sparkline": { "type": "boolean" },
+                "secondary": { "$ref": "common.json#/$defs/idList", "description": "Metrics drawn on the right axis of a combo chart." },
+                "grain": { "enum": ["month", "quarter", "year"], "description": "Time step of a chart or table that has no category dimension (default month)." },
+                "sort": { "enum": ["dimension", "value_desc", "value_asc"], "description": "Order of the categories of a dimension chart or table." },
                 "text": { "$ref": "common.json#/$defs/label" }
               }
             }

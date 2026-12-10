@@ -152,3 +152,23 @@ describe('groups tables and headers (review of PR 5)', () => {
     for (const good of ['tbl_a1', 'Rate', 'Cols1', 'headcount_2025']) expect(reportProblems(one(monthly([col('headcount', 'month')], { table: good })), 'en'), good).toEqual([])
   })
 })
+
+describe('time tables (dashboard export)', () => {
+  const base: ReportBlock = { id: 'c', type: 'summary_table', table: 'tbl_c', layout: 'compare', first_label: { vi: 'M', en: 'M' } }
+  const L = (s: string) => ({ vi: s, en: s })
+  const sheet = (b: ReportBlock): ReportConfig => ({ sheets: [{ id: 's', title: L('S'), blocks: [b] }] })
+
+  it('a compare table needs items and four labels, a trend table needs columns, two labels and the window words', () => {
+    expect(reportProblems(sheet(base), 'en').join('\n')).toMatch(/needs items/)
+    expect(reportProblems(sheet({ ...base, items: [{ label: L('x'), metric: 'headcount' }], labels: [L('a')] }), 'en').join('\n')).toMatch(/four labels/)
+    const trend: ReportBlock = { id: 't', type: 'summary_table', table: 'tbl_t', layout: 'trend', first_label: L('Y') }
+    expect(reportProblems(sheet(trend), 'en').join('\n')).toMatch(/needs columns/)
+    expect(reportProblems(sheet({ ...trend, columns: [{ label: L('H'), metric: 'headcount' }] }), 'en').join('\n')).toMatch(/window_labels/)
+  })
+
+  it('without the time controls (a yearly report) a compare table is refused with the block id', async () => {
+    const block: ReportBlock = { ...base, labels: [L('a'), L('b'), L('c'), L('d')], items: [{ label: L('x'), metric: 'headcount' }] }
+    const sql = await createNodeSql()
+    await expect(renderReport(sql, datasetSemantic('A'), sheet(block), { lang: 'en', tables: [] })).rejects.toThrow(/Block c: .*time controls/)
+  })
+})

@@ -5,6 +5,7 @@
 // min, max, median are NULL); a month the dataset does not have gives no row, so NULL means "not loaded". Windows,
 // rates over a window and comparisons are built on this series by the time module (T2.4).
 import type { Metric, MetricFilter, SemanticConfig } from '../config/types'
+type Dimension = NonNullable<SemanticConfig['dimensions']>[number]
 import { checkExpression, SqlStepError, type SqlEngine } from '../pipeline/sql'
 import { dimensionSql, type Lang } from './datasets'
 import { expressionRefs, metricRefs, metricRuleErrors } from './rules'
@@ -20,9 +21,14 @@ export class MetricError extends Error {
   }
 }
 
+/** What a dimension shows for rows with no value (the dashboard's filters offer it as a value). */
+export const UNKNOWN_LABEL = '—'
+
 export interface MetricRequest {
   metrics: string[]
   dims?: string[]
+  /** Keep only rows whose dimension value (as shown, in `lang`) is one of `values`. Applies to metrics that read the dimension's dataset. */
+  filters?: { dim: string; values: string[] }[]
   lang?: Lang
 }
 export interface CompiledMetrics {
@@ -124,6 +130,12 @@ export async function compileMetrics(sql: SqlEngine, semantic: SemanticConfig, r
     if (!d) throw new MetricError(`Unknown dimension "${id}"`)
     return d
   })
+  const filterDims = new Map<string, Dimension>()
+  for (const f of req.filters ?? []) {
+    const d = (semantic.dimensions ?? []).find((x) => x.id === f.dim)
+    if (!d) throw new MetricError(`Unknown dimension "${f.dim}" in a filter`)
+    filterDims.set(f.dim, d)
+  }
   const datasets = new Map((semantic.datasets ?? []).map((d) => [d.id, d]))
   const keyCols = ['period', ...dims.map((d) => dimColumn(d.id))]
   const same = (a: string, b: string) => keyCols.map((k) => `${a}.${ident(k)} IS NOT DISTINCT FROM ${b}.${ident(k)}`).join(' AND ')
@@ -141,8 +153,16 @@ export async function compileMetrics(sql: SqlEngine, semantic: SemanticConfig, r
       if (d.dataset !== dsId) throw new MetricError(`Dimension "${d.id}" belongs to dataset "${d.dataset}", but metric "${m.id}" uses dataset "${dsId}"`, m.id)
     }
     const period = ds.period_column === null ? 'CAST(NULL AS VARCHAR)' : `CAST(${ident(ds.period_column ?? 'period')} AS VARCHAR)`
+    const where = (req.filters ?? [])
+      .filter((f) => f.values.length > 0 && filterDims.get(f.dim)?.dataset === dsId)
+      .map((f) => {
+        const expr = dimensionSql(filterDims.get(f.dim) as Dimension, lang).select
+        const list = f.values.filter((v) => v !== UNKNOWN_LABEL).map(q).join(', ')
+        const parts = [...(list ? [`CAST(${expr} AS VARCHAR) IN (${list})`] : []), ...(f.values.includes(UNKNOWN_LABEL) ? [`${expr} IS NULL`] : [])]
+        return `(${parts.join(' OR ')})`
+      })
     const select = [`${period} AS "period"`, ...dims.map((d) => `${dimensionSql(d, lang).select} AS ${ident(dimColumn(d.id))}`), `${aggregateSql(m)} AS "v"`]
-    ctes.push(`${ident(`l_${m.id}`)} AS (SELECT ${select.join(', ')} FROM ${ident(dsId)} GROUP BY ALL)`)
+    ctes.push(`${ident(`l_${m.id}`)} AS (SELECT ${select.join(', ')} FROM ${ident(dsId)}${where.length > 0 ? ` WHERE ${where.join(' AND ')}` : ''} GROUP BY ALL)`)
   }
   const keyList = keyCols.map(ident).join(', ')
   if (leaves.length === 0) throw new MetricError('The request has no metric that reads a dataset')
@@ -205,4 +225,14 @@ export async function compileMetrics(sql: SqlEngine, semantic: SemanticConfig, r
 export async function runMonthly(sql: SqlEngine, semantic: SemanticConfig, req: MetricRequest): Promise<SandboxResult> {
   const compiled = await compileMetrics(sql, semantic, req)
   return runSelect(sql, compiled.sql, { tables: compiled.datasets })
+}
+
+/** The values a filter on this dimension offers: every value in its dataset, in the dimension's order; no value is the unknown label. */
+export async function dimensionValues(sql: SqlEngine, semantic: SemanticConfig, dimId: string, lang: Lang): Promise<string[]> {
+  const d = (semantic.dimensions ?? []).find((x) => x.id === dimId)
+  if (!d) throw new MetricError(`Unknown dimension "${dimId}"`)
+  const { select, orderBy } = dimensionSql(d, lang)
+  const query = `SELECT DISTINCT CAST(${select} AS VARCHAR) AS "v" FROM ${ident(d.dataset)} ORDER BY ${orderBy('"v"').join(', ')}`
+  const out = await runSelect(sql, query, { tables: [d.dataset] })
+  return out.rows.map((r) => (r['v'] === null || r['v'] === undefined ? UNKNOWN_LABEL : String(r['v'])))
 }

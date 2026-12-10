@@ -1,4 +1,5 @@
 import { useRef, useState, type DragEvent } from 'react'
+import { downloadFile } from '../../ui/download'
 import type { PipelineConfig } from '../../config/types'
 import { useI18n } from '../../i18n/context'
 import { parseCsv } from '../../pipeline/csv'
@@ -11,7 +12,7 @@ import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import type { Lookups } from '../pipeline/PipelineScreen'
 
-export const MAX_FILES = 50
+export const MAX_FILES = 100
 export const MAX_BYTES = 30 * 1024 * 1024
 
 export interface DataScreenProps {
@@ -25,14 +26,7 @@ export interface DataScreenProps {
   download?: (name: string, bytes: Uint8Array) => void
 }
 
-const browserDownload = (name: string, bytes: Uint8Array) => {
-  const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = name
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 10_000)
-}
+const browserDownload = (name: string, bytes: Uint8Array) => downloadFile(name, bytes)
 
 type Previous = { file: File; info: Inspected } | null
 type Fileish = { state: 'queued' | 'reading' | 'done' | 'failed'; rows?: number }

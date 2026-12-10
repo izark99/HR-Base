@@ -56,10 +56,10 @@ describe('DataScreen', () => {
     expect(screen.getByText('b.xlsx')).toBeTruthy()
   })
 
-  it('refuses a batch over 50 files as a whole and skips files over 30 MB, saying so', () => {
+  it('refuses a batch over 100 files as a whole and skips files over 30 MB, saying so', () => {
     setup()
     pickRaw(Array.from({ length: MAX_FILES + 3 }, (_, i) => file(`f${i}.xlsx`)))
-    expect(screen.getByText('Tối đa 50 file mỗi lần chạy')).toBeTruthy()
+    expect(screen.getByText('Tối đa 100 file mỗi lần chạy')).toBeTruthy()
     expect(screen.queryByText('f0.xlsx')).toBeNull()
     expect((runBtn() as HTMLButtonElement).disabled).toBe(true)
     pickRaw(Array.from({ length: MAX_FILES }, (_, i) => file(`g${i}.xlsx`)))

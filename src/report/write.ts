@@ -15,7 +15,8 @@ export interface ReportModel {
   /** ISO timestamp. It goes to README only, never into Meta (tbl_meta is exactly the four fields of R27). */
   generatedAt: string
   configVersion: number | null
-  year: YearData
+  /** The year's data for the fixed data sheets; null for a dashboard export, which has summary sheets only. */
+  year: YearData | null
   sheets: RenderedSheet[]
   /** Extra README lines (notes of the report config, run notices). */
   notes?: string[]
@@ -94,14 +95,16 @@ function addReadme(wb: ExcelJS.Workbook, model: ReportModel) {
   const L = LABELS[model.lang]
   const ws = wb.addWorksheet('README')
   printHeader(ws, model.confidential)
-  const lines = [
-    model.title,
-    model.confidential,
-    `${L.generated}: ${model.generatedAt}`,
-    `${L.version}: ${model.configVersion ?? L.draft}`,
-    `${L.months}: ${monthsOf(model.year).join(', ')}`,
-    ...(model.notes ?? []),
-  ]
+  const lines = model.year
+    ? [
+        model.title,
+        model.confidential,
+        `${L.generated}: ${model.generatedAt}`,
+        `${L.version}: ${model.configVersion ?? L.draft}`,
+        `${L.months}: ${monthsOf(model.year).join(', ')}`,
+        ...(model.notes ?? []),
+      ]
+    : [model.title, model.confidential, `${L.generated}: ${model.generatedAt}`, ...(model.notes ?? [])]
   lines.forEach((t, i) => (ws.getCell(i + 1, 1).value = t))
   ws.getCell(1, 1).font = { bold: true, size: 14 }
   ws.getColumn(1).width = 100
@@ -110,6 +113,7 @@ function addReadme(wb: ExcelJS.Workbook, model: ReportModel) {
 function addDataSheets(wb: ExcelJS.Workbook, model: ReportModel) {
   const L = LABELS[model.lang]
   const { year } = model
+  if (!year) return
   const frozen = (ws: ExcelJS.Worksheet, title: string, widths: number[]) => {
     printHeader(ws, model.confidential)
     ws.getCell(2, 1).value = title

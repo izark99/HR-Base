@@ -75,7 +75,14 @@ export interface ReportBlock {
   /** Excel table name (summary_table, data_quality). */
   table?: string
   /** monthly: a row per month; groups: a row per dimension group; items: a row per listed metric. */
-  layout?: 'monthly' | 'groups' | 'items'
+  layout?: 'monthly' | 'groups' | 'items' | 'compare' | 'trend'
+  /** compare: headers of Current, Prior, Change, Change %; trend: headers of Months and Window. */
+  labels?: Label[]
+  /** compare and trend: the window and the comparison this table always uses (the sheet's name says which); the screen supplies only the month. Without them the on-screen controls apply. */
+  view?: 'month' | 'qtd' | 'ytd' | '12m' | 'year'
+  compare_to?: 'sply' | 'previous' | 'none'
+  /** trend: the words of the Window column. */
+  window_labels?: { complete: Label; partial: Label }
   /** Months with a value for this metric are the rows (monthly); its last month is what `last` means. */
   period_metric?: string
   first_label?: Label
@@ -105,11 +112,20 @@ export interface DashboardCard {
   top_n?: number
   comparison?: 'sply' | 'previous' | 'none'
   sparkline?: boolean
+  /** Metrics on the right axis of a combo chart. */
+  secondary?: string[]
+  /** Time step when there is no category dimension (default month). */
+  grain?: 'month' | 'quarter' | 'year'
+  sort?: 'dimension' | 'value_desc' | 'value_asc'
   text?: Label
 }
 export interface DashboardConfig {
   note?: string
+  /** How many yearly reports the dashboard keeps loaded (default 5). */
+  report_limit?: number
   time_defaults?: { window?: 'as_of' | 'month' | 'qtd' | 'ytd' | '12m' | 'year'; compare?: 'sply' | 'previous' | 'none' }
+  /** Excel/CSV export: report-shaped sheets over every loaded year at the time controls. */
+  export?: { title?: Label; confidential_label?: Label; sheets?: ReportConfig['sheets'] }
   filters?: { id: string; dimension: string; label: Label }[]
   pages?: { id: string; title: Label; cards?: DashboardCard[] }[]
 }

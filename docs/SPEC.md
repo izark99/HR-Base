@@ -21,7 +21,7 @@ edits without code.
 | Re-upload of the same source and period | Replace earlier rows and show a notice (no double counting) |
 | Users | Admin configures. User runs the Tool, loads reports, views dashboards, exports |
 | Privacy defaults | Names kept, small groups not hidden (owner's choice); both are config switches |
-| Scale target | 5,000 employees x 60 months (5 yearly reports); 30 MB per raw file, 50 files per upload |
+| Scale target | 5,000 employees x 60 months (5 yearly reports); 30 MB per raw file, 100 files per run (one run can hold a whole year of one dataset) |
 | Devices | Desktop only, 1280 px and wider, Chrome and Edge |
 | Languages | UI in Vietnamese (default) and English; money display unit switch (đồng, nghìn, triệu, tỷ) |
 | Stack | React + Vite + TypeScript, ECharts, ExcelJS, SheetJS (reading, pinned official build), DuckDB-WASM, Cloudflare Pages Functions + D1 + R2 |

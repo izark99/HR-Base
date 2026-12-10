@@ -14,7 +14,12 @@ if (process.env['HRBASE_PROBE'] === '1') {
 
 export default defineConfig({
   plugins: [react(), engineDevPlugin()],
-  define: { __DUCKDB_VERSION__: JSON.stringify(engineVersion()) },
+  // __HRBASE_LOCAL__: the app runs without a server (defaults, no sign-in). Only test builds and unit tests; a production
+  // build has it false, so it always asks the server who you are.
+  define: {
+    __DUCKDB_VERSION__: JSON.stringify(engineVersion()),
+    __HRBASE_LOCAL__: JSON.stringify(process.env['HRBASE_PROBE'] === '1' || process.env['VITEST'] === 'true'),
+  },
   build: { rollupOptions: { input } },
   worker: { format: 'es' },
   test: {
