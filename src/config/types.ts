@@ -125,7 +125,7 @@ export interface DashboardConfig {
   report_limit?: number
   time_defaults?: { window?: 'as_of' | 'month' | 'qtd' | 'ytd' | '12m' | 'year'; compare?: 'sply' | 'previous' | 'none' }
   /** Excel/CSV export: report-shaped sheets over every loaded year at the time controls. */
-  export?: { title?: Label; sheets?: ReportConfig['sheets'] }
+  export?: { title?: Label; confidential_label?: Label; sheets?: ReportConfig['sheets'] }
   filters?: { id: string; dimension: string; label: Label }[]
   pages?: { id: string; title: Label; cards?: DashboardCard[] }[]
 }

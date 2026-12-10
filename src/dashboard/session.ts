@@ -106,7 +106,7 @@ export class DashboardSession {
     return {
       lang: req.lang,
       title: title ? title[req.lang] : req.lang === 'vi' ? 'Báo cáo dashboard HR-Base' : 'HR-Base dashboard export',
-      confidential: req.lang === 'vi' ? 'Bảo mật' : 'Confidential',
+      confidential: dashboard.export?.confidential_label?.[req.lang] ?? 'Confidential',
       generatedAt: req.generatedAt,
       configVersion: req.configVersion,
       year: null,

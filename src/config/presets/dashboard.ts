@@ -40,7 +40,7 @@ const COMP = [1, 2, 3, 4, 5]
 export const DEFAULT_DASHBOARD: DashboardConfig = {
   report_limit: DEFAULT_REPORT_LIMIT,
   time_defaults: { window: 'ytd', compare: 'sply' },
-  export: { title: L('Báo cáo dashboard HR-Base', 'HR-Base dashboard export'), sheets: [...(DEFAULT_REPORT.sheets ?? []), { id: 'time_comparison', title: L('So sánh thời gian', 'Time comparison'), blocks: TIME_BLOCKS }] },
+  export: { title: L('Báo cáo dashboard HR-Base', 'HR-Base dashboard export'), confidential_label: L('Bảo mật', 'Confidential'), sheets: [...(DEFAULT_REPORT.sheets ?? []), { id: 'time_comparison', title: L('So sánh thời gian', 'Time comparison'), blocks: TIME_BLOCKS }] },
   filters: [{ id: 'sector', dimension: 'sector', label: L('Khối', 'Sector') }],
   pages: [
     {

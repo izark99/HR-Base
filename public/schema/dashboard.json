@@ -21,6 +21,7 @@
       "description": "The Excel/CSV export: report-shaped sheets computed over every loaded year at the time controls.",
       "properties": {
         "title": { "$ref": "common.json#/$defs/label" },
+        "confidential_label": { "$ref": "common.json#/$defs/label" },
         "sheets": { "$ref": "report.json#/properties/sheets" }
       }
     },
