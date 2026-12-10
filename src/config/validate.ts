@@ -65,6 +65,10 @@ export function crossReferenceErrors(b: ConfigBundle): string[] {
       }
   }
   checkSheets(b.report?.sheets, 'report.sheets')
+  // compare and trend need the dashboard's as-of month; a yearly report has none, so every Tool run would fail on them
+  for (const s of b.report?.sheets ?? [])
+    for (const blk of s.blocks ?? [])
+      if (blk.layout === 'compare' || blk.layout === 'trend') errors.push(`report.sheets.${s.id}.blocks.${blk.id}: a ${blk.layout} table is only for dashboard.export (the yearly report has no as-of month)`)
   checkSheets(b.dashboard?.export?.sheets, 'dashboard.export.sheets')
   dupIds(b.dashboard?.export?.sheets, 'dashboard.export.sheets', errors)
   for (const s of b.dashboard?.export?.sheets ?? []) dupIds(s.blocks, `dashboard.export.sheets.${s.id}.blocks`, errors)

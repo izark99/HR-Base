@@ -19,4 +19,9 @@ describe('sheetsToCsv', () => {
   it('skips blocks that are not tables', () => {
     expect(sheetsToCsv([{ id: 'x', name: 'X', blocks: [{ kind: 'notes', text: 'n' }] }])).toBe(BOM)
   })
+  it('makes text that starts like a formula plain text, and leaves negative numbers alone', () => {
+    const t: RenderedSheet = { id: 'x', name: 'X', blocks: [{ kind: 'table', name: 't', headers: ['k', 'v'], rows: [['=HYPERLINK("http://x")', -5], ['+1', 1], ['@a', 2], ['-b', 3], ['ok', 4]], formats: [] }] }
+    const lines = sheetsToCsv([t]).split('\r\n')
+    expect(lines.slice(2, 7)).toEqual(['"\'=HYPERLINK(""http://x"")",-5', "'+1,1", "'@a,2", "'-b,3", 'ok,4'])
+  })
 })

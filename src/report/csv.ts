@@ -4,9 +4,12 @@
 import type { Cell, RenderedSheet } from './tables'
 
 const BOM = String.fromCharCode(0xfeff)
+// A text cell that starts like a formula would run when the file is opened in Excel (CSV injection): a leading
+// apostrophe makes it text. Numbers are written as they are.
+const FORMULA_START = /^[=+\-@\t\r]/
 const field = (v: Cell): string => {
   if (v === null) return ''
-  const s = String(v)
+  const s = typeof v === 'string' && FORMULA_START.test(v) ? `'${v}` : String(v)
   return /[",\r\n]/.test(s) || s !== s.trim() ? `"${s.replaceAll('"', '""')}"` : s
 }
 const line = (cells: readonly Cell[]): string => cells.map(field).join(',')

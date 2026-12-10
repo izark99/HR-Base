@@ -171,4 +171,13 @@ describe('the default dashboard preset', () => {
     const errors = validateConfigBundle({ schema_version: 1, semantic, dashboard: { ...DEFAULT_DASHBOARD, export: { sheets } } })
     expect(errors.join('\n')).toMatch(/dashboard\.export\.sheets\.time_comparison\.blocks\.time_compare: unknown metric "no_such_metric"/)
   })
+
+  it('refuses compare and trend tables in the yearly report (only the dashboard export has an as-of month)', async () => {
+    const { DEFAULT_DASHBOARD } = await import('./presets/dashboard')
+    const { DEFAULT_SEMANTIC, SEMANTIC_LOOKUP_IDS } = await import('./presets/semantic')
+    const semantic = { ...DEFAULT_SEMANTIC, lookups: SEMANTIC_LOOKUP_IDS.map((id) => ({ id, rows: [] })) }
+    const time = (DEFAULT_DASHBOARD.export?.sheets ?? []).find((x) => x.id === 'time_comparison')
+    const errors = validateConfigBundle({ schema_version: 1, semantic, report: { sheets: time ? [time] : [] } })
+    expect(errors.join('\n')).toMatch(/report\.sheets\.time_comparison\.blocks\.time_compare: a compare table is only for dashboard\.export/)
+  })
 })
