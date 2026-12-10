@@ -101,3 +101,15 @@ test('a file that is not a report is refused with a reason before the run', asyn
   await page.getByLabel('Chọn file dữ liệu thô').setInputFiles(rawFiles('A', (n) => n.includes('_202501')))
   await expect(page.getByRole('button', { name: 'Chạy cập nhật' })).toBeDisabled()
 })
+
+test('the report screen previews the year the monthly update just built (no reload between the screens)', async ({ page }) => {
+  test.setTimeout(180_000)
+  await page.goto('/#data')
+  await page.getByRole('button', { name: 'Ngôn ngữ' }).click()
+  await importLookups(page, 'pay_item_map.csv')
+  await monthlyRun(page, null, rawFiles('A', (n) => n.includes('_202501')), '2025-01–2025-01')
+  await page.getByRole('link', { name: 'Report layout' }).click()
+  await page.getByRole('button', { name: 'Preview' }).click()
+  await expect(page.getByRole('table', { name: 'tbl_overview' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByText(/No yearly report is loaded/)).toHaveCount(0)
+})

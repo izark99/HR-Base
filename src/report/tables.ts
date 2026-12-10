@@ -35,6 +35,32 @@ const TEXT: CellFormat = { kind: 'text' }
 const asCell = (v: unknown): Cell => (typeof v === 'number' || typeof v === 'string' ? v : null)
 const DQ_HEADERS: Record<Lang, string[]> = { en: ['Check', 'Status', 'Count'], vi: ['Kiểm tra', 'Trạng thái', 'Số lượng'] }
 
+// Excel refuses a table named like a cell (A1, XFD1048576) or an R1C1 reference (R, C, R1C1, RC, R12)
+const looksLikeReference = (name: string): boolean => /^[a-z]{1,3}\d+$/i.test(name) || /^[rc]$/i.test(name) || /^r\d*c\d*$/i.test(name) || /^[rc]\d+$/i.test(name)
+
+/** The header row of a summary table in a language: what the sheet will carry as column names. */
+function headersOf(b: ReportBlock, lang: Lang): string[] {
+  const text = (l: { vi: string; en: string } | undefined) => (l ? resolveLabel(l, lang).trim() : '')
+  if (b.layout === 'items') return [text(b.first_label), text(b.value_label)]
+  if (b.layout === 'groups') return [...(b.dimensions ?? []).map((d) => text(d.label)), ...(b.columns ?? []).map((c) => text(c.label))]
+  return [text(b.first_label), ...(b.columns ?? []).map((c) => text(c.label))]
+}
+
+/** An Excel table needs a name in every header cell and no two names equal when case is ignored. */
+function headerProblems(b: ReportBlock, lang: Lang): string[] {
+  if (!b.layout) return []
+  const headers = headersOf(b, lang)
+  const out: string[] = []
+  headers.forEach((h, i) => h === '' && out.push(`Block ${b.id}: header ${i + 1} is empty in the report language "${lang}"`))
+  const seen = new Set<string>()
+  for (const h of headers) {
+    if (h === '') continue
+    if (seen.has(h.toLowerCase())) out.push(`Block ${b.id}: the header "${h}" appears twice (Excel ignores case)`)
+    seen.add(h.toLowerCase())
+  }
+  return out
+}
+
 /** Problems of the report config that need the semantic config (the sheet name rules of Excel, missing parts). */
 export function reportProblems(report: ReportConfig, lang: Lang): string[] {
   const out: string[] = []
@@ -50,6 +76,7 @@ export function reportProblems(report: ReportConfig, lang: Lang): string[] {
       if (b.type === 'summary_table' || b.type === 'data_quality') {
         if (!b.table) out.push(`Block ${b.id}: a table needs a table name`)
         else if (tables.has(b.table.toLowerCase()) || /^tbl_(data_hc|data_pay|meta)$/i.test(b.table)) out.push(`Block ${b.id}: table name "${b.table}" is used twice or reserved`)
+        else if (looksLikeReference(b.table)) out.push(`Block ${b.id}: table name "${b.table}" reads as a cell reference in Excel; use a name like tbl_${b.table.toLowerCase()}`)
         else tables.add(b.table.toLowerCase())
       }
       if (b.type === 'summary_table') {
@@ -57,6 +84,7 @@ export function reportProblems(report: ReportConfig, lang: Lang): string[] {
         if (b.layout === 'monthly' && (!b.period_metric || !(b.columns?.length ?? 0))) out.push(`Block ${b.id}: a monthly table needs period_metric and columns`)
         if (b.layout === 'groups' && (!(b.dimensions?.length ?? 0) || !(b.columns?.length ?? 0))) out.push(`Block ${b.id}: a groups table needs dimensions and columns`)
         if (b.layout === 'items' && !(b.items?.length ?? 0)) out.push(`Block ${b.id}: an items table needs items`)
+        out.push(...headerProblems(b, lang))
       }
     }
   }
@@ -150,9 +178,31 @@ export async function renderReport(sql: SqlEngine, semantic: SemanticConfig, rep
     const out = await runMonthly(sql, semantic, { metrics: cols.map((c) => c.metric), dims: dims.map((d) => d.id), lang })
     const atLast = cols.some((c) => c.value === 'last')
     if (atLast && cols.some((c) => c.value !== 'last')) throw new ReportConfigError(`Block ${b.id}: columns of one groups table must all be "last" or all "window"`)
-    const lastPeriod = last(b.period_metric ?? cols[0]?.metric ?? '')
-    const rows = out.rows.filter((r) => !atLast || r['period'] === lastPeriod)
-    const dimCells = (r: Record<string, unknown>) => dims.map((d) => asCell(r[dimColumn(d.id)]))
+    const dimCols = dims.map((d) => dimColumn(d.id))
+    const dimCells = (r: Record<string, unknown>) => dimCols.map((c) => asCell(r[c]))
+    const dated = out.rows.filter((r) => typeof r['period'] === 'string')
+    const has = (r: Record<string, unknown>, id: string) => r[metricColumn(id)] !== null && r[metricColumn(id)] !== undefined
+    let rows: Record<string, unknown>[]
+    if (atLast) {
+      // The last month of the period metric among this block's own rows, so the block needs no other block's series
+      const pm = b.period_metric ?? cols[0]?.metric ?? ''
+      const lastPeriod = dated.filter((r) => has(r, pm)).map((r) => String(r['period'])).sort().at(-1)
+      rows = lastPeriod === undefined ? out.rows : out.rows.filter((r) => r['period'] === lastPeriod)
+    } else {
+      // Window: a metric that has months is windowed per group; a timeless metric (annual) has one row per group already
+      const months = [...new Set(dated.map((r) => String(r['period'])))].sort()
+      const timeless = new Map(out.rows.filter((r) => typeof r['period'] !== 'string').map((r) => [JSON.stringify(dimCols.map((c) => r[c] ?? null)), r]))
+      rows = groupSeries(out.rows, dimCols).map((g) => {
+        const row: Record<string, unknown> = { ...g.key }
+        const flat = timeless.get(JSON.stringify(dimCols.map((c) => g.key[c] ?? null)))
+        for (const c of cols) {
+          const m = metric(c.metric)
+          const dateds = dated.some((r) => has(r, c.metric))
+          row[metricColumn(c.metric)] = dateds ? windowValue(m, all, g.byPeriod, months).value : (flat?.[metricColumn(c.metric)] ?? null)
+        }
+        return row
+      })
+    }
     const valCells = (r: Record<string, unknown> | undefined, zero: boolean) => cols.map((c) => (r ? asCell(r[metricColumn(c.metric)]) : zero ? 0 : null))
     let table: Cell[][]
     if (b.all_bins) {

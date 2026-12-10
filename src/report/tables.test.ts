@@ -77,3 +77,78 @@ describe('report config problems', () => {
     await expect(renderReport(null as never, {}, base([{ id: 'x', type: 'summary_table', table: 'tbl_a' }]), { lang: 'en', tables: [] })).rejects.toBeInstanceOf(ReportConfigError)
   })
 })
+
+// Follow-up to the T3.1-T3.4 review: groups tables, empty and duplicate headers, Excel table names
+describe('groups tables and headers (review of PR 5)', () => {
+  const L = (vi: string, en = vi) => ({ vi, en })
+  const one = (b: ReportBlock): ReportConfig => ({ sheets: [{ id: 's', title: L('S'), blocks: [b] }] })
+  const col = (metric: string, value: 'month' | 'last' | 'window', label = 'V') => ({ label: L(label), metric, value })
+  const groupsBlock = (columns: ReturnType<typeof col>[], extra: Partial<ReportBlock> = {}): ReportBlock => ({
+    id: 'g', type: 'summary_table', table: 'tbl_g', layout: 'groups', dimensions: [{ id: 'sector', label: L('Sector') }], columns, ...extra,
+  })
+  let sql: Awaited<ReturnType<typeof createNodeSql>>
+  let names: string[]
+  const semantic = datasetSemantic('B')
+  beforeAll(async () => {
+    // B 2025: six months, so a window over several months differs from the last month
+    sql = await createNodeSql()
+    names = await loadYear(sql, semantic, readYearlyReport(readSheets(expectedFile('B', 'report_2025.xlsx'))))
+  }, 300_000)
+  const table = async (b: ReportBlock) => {
+    const sheets = await renderReport(sql, semantic, one(b), { lang: 'en', tables: names })
+    const t = sheets[0]?.blocks[0]
+    if (t?.kind !== 'table') throw new Error('no table')
+    return t
+  }
+
+  it('a groups table with "last" columns does not depend on another block using its metric', async () => {
+    const alone = await table(groupsBlock([col('headcount', 'last')], { period_metric: 'headcount' }))
+    const full = await renderReport(sql, semantic, DEFAULT_REPORT, { lang: 'en', tables: names })
+    const sector = full.flatMap((s) => s.blocks).find((b) => b.kind === 'table' && b.name === 'tbl_headcount_sector')
+    expect(sector?.kind === 'table' ? sector.rows.length : 0).toBeGreaterThan(1)
+    // the default table skips empty groups, this one does not: every default row is in it
+    for (const r of sector?.kind === 'table' ? sector.rows : []) expect(alone.rows).toContainEqual(r)
+  })
+  it('a groups table whose period metric is not a column still uses the last month of that metric', async () => {
+    const t = await table(groupsBlock([col('hires', 'last')], { period_metric: 'headcount' }))
+    expect(t.rows.length).toBeGreaterThan(0)
+  })
+  it('a "window" column on a monthly metric gives one row per group, summed over the months', async () => {
+    const t = await table(groupsBlock([col('hires', 'window')]))
+    const keys = t.rows.map((r) => String(r[0]))
+    expect(new Set(keys).size).toBe(keys.length)
+    const total = await renderReport(sql, semantic, one({ id: 'i', type: 'summary_table', table: 'tbl_i', layout: 'items', first_label: L('A'), value_label: L('B'), items: [{ label: L('Hires'), metric: 'hires', value: 'window' }] }), { lang: 'en', tables: names })
+    const whole = total[0]?.blocks[0]
+    const expected = whole?.kind === 'table' ? Number(whole.rows[0]?.[1]) : NaN
+    expect(expected).toBeGreaterThan(0)
+    expect(t.rows.reduce((s, r) => s + Number(r[1] ?? 0), 0)).toBe(expected)
+  })
+
+  const monthly = (columns: ReturnType<typeof col>[], extra: Partial<ReportBlock> = {}): ReportBlock => ({ id: 'm', type: 'summary_table', table: 'tbl_m', layout: 'monthly', period_metric: 'headcount', first_label: L('Period'), columns, ...extra })
+  it('every header of a table must be filled in the report language', () => {
+    const noFirst: ReportBlock = monthly([col('headcount', 'month')])
+    delete noFirst.first_label
+    expect(reportProblems(one(noFirst), 'en').join()).toMatch(/Block m.*header/)
+    expect(reportProblems(one(monthly([col('headcount', 'month', '')])), 'en').join()).toMatch(/Block m.*header/)
+    expect(reportProblems(one({ ...noFirst, layout: 'items', items: [{ label: L('x'), metric: 'headcount' }], first_label: L('A') }), 'en').join()).toMatch(/Block m.*header/)
+    expect(reportProblems(one(groupsBlock([col('headcount', 'last')], { dimensions: [{ id: 'sector', label: L('') }] })), 'en').join()).toMatch(/Block g.*header/)
+    // a label filled in one language only falls back to the other one (resolveLabel), so it is not a problem
+    const oneLang = monthly([{ label: { vi: 'Cột', en: '' }, metric: 'headcount', value: 'month' }])
+    expect(reportProblems(one(oneLang), 'en')).toEqual([])
+    expect(reportProblems(one(monthly([{ label: { vi: '', en: '' }, metric: 'headcount', value: 'month' }])), 'vi').join()).toMatch(/header/)
+  })
+  it('headers of one table must differ, ignoring case', () => {
+    expect(reportProblems(one(monthly([col('headcount', 'month', 'Same'), col('hires', 'month', 'same')])), 'en').join()).toMatch(/Block m.*twice/)
+    expect(reportProblems(one(monthly([col('headcount', 'month', 'Period')])), 'en').join()).toMatch(/Block m.*twice/)
+    expect(reportProblems(one(monthly([col('headcount', 'month', 'A'), col('hires', 'month', 'B')])), 'en')).toEqual([])
+  })
+  it('a run with an empty header stops with the report config error, not an ExcelJS error', async () => {
+    await expect(renderReport(sql, semantic, one(monthly([col('headcount', 'month', '')])), { lang: 'en', tables: names })).rejects.toBeInstanceOf(ReportConfigError)
+  })
+  it('a table name that Excel reads as a cell or R1C1 reference is refused', () => {
+    for (const bad of ['R', 'C', 'r', 'A1', 'XFD1048576', 'R1C1', 'RC', 'R12']) {
+      expect(reportProblems(one(monthly([col('headcount', 'month')], { table: bad })), 'en').join(), bad).toMatch(/table name/)
+    }
+    for (const good of ['tbl_a1', 'Rate', 'Cols1', 'headcount_2025']) expect(reportProblems(one(monthly([col('headcount', 'month')], { table: good })), 'en'), good).toEqual([])
+  })
+})
