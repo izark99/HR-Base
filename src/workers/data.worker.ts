@@ -13,6 +13,8 @@ import { runFile } from '../pipeline/run'
 import { dryRunBundle, stoppable, type DryRunError } from '../semantic/dryrun'
 import { runMetricTest, type TestResult, type TestTable } from '../semantic/test-run'
 import type { SqlEngine } from '../pipeline/sql'
+import { addReportFile, clearLibrary, listLibrary, loadYears, removeYear, type AddFileResult, type AddOptions, type LibraryEntry } from '../library/core'
+import { opfsStore } from '../library/opfs-store'
 import { Engine, type Row } from './engine'
 
 let engine: Engine | null = null
@@ -95,6 +97,13 @@ const api = {
       if (!guard.stopped()) await e.close().catch(() => undefined)
     }
   },
+  /** Report library (T4.1): yearly reports kept in OPFS between visits. */
+  libraryList: (): Promise<LibraryEntry[]> => listLibrary(opfsStore()),
+  libraryAdd: (blob: RawBlob, opts: AddOptions): Promise<AddFileResult> => addReportFile(opfsStore(), blob, opts),
+  libraryRemove: (year: number): Promise<boolean> => removeYear(opfsStore(), year),
+  libraryClear: (): Promise<void> => clearLibrary(opfsStore()),
+  /** The data of every loaded year, oldest first (the dashboard computes over all of them, R28). */
+  libraryYears: (): Promise<YearData[]> => loadYears(opfsStore()),
   engineExec: (sql: string): Promise<void> => need().exec(sql),
   engineQuery: (sql: string): Promise<Row[]> => need().query(sql),
   engineLoadCsv: (table: string, csv: string): Promise<void> => need().loadCsv(table, csv),

@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DEFAULT_LOOKUP_IDS, DEFAULT_PIPELINE } from './config/presets/pipeline'
+import { DEFAULT_DASHBOARD, DEFAULT_REPORT_LIMIT } from './config/presets/dashboard'
 import { DEFAULT_REPORT } from './config/presets/report'
 import { DEFAULT_SEMANTIC, SEMANTIC_LOOKUP_IDS } from './config/presets/semantic'
-import type { PipelineConfig, ReportConfig, SemanticConfig } from './config/types'
+import type { DashboardConfig, PipelineConfig, ReportConfig, SemanticConfig } from './config/types'
 import { useI18n } from './i18n/context'
 import type { Lang } from './i18n/i18n'
+import type { AddFileResult, LibraryEntry } from './library/core'
+import { ReportsScreen } from './screens/reports/ReportsScreen'
 import { DataScreen } from './screens/data/DataScreen'
 import { MetricsScreen } from './screens/metrics/MetricsScreen'
 import { PipelineScreen, type Lookups } from './screens/pipeline/PipelineScreen'
@@ -23,7 +26,9 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
   const [lookups, setLookups] = useState<Lookups>(emptyLookups)
   const [semantic, setSemantic] = useState<SemanticConfig>(DEFAULT_SEMANTIC)
   const [report, setReport] = useState<ReportConfig>(DEFAULT_REPORT)
-  const routeOf = () => (window.location.hash === '#metrics' ? 'metrics' : window.location.hash === '#report' ? 'report' : window.location.hash === '#data' ? 'data' : 'pipeline')
+  const [dashboard] = useState<DashboardConfig>(DEFAULT_DASHBOARD)
+  const limit = dashboard.report_limit ?? DEFAULT_REPORT_LIMIT
+  const routeOf = () => (window.location.hash === '#reports' ? 'reports' : window.location.hash === '#metrics' ? 'metrics' : window.location.hash === '#report' ? 'report' : window.location.hash === '#data' ? 'data' : 'pipeline')
   const [route, setRoute] = useState(routeOf)
   useEffect(() => {
     const on = () => setRoute(routeOf())
@@ -81,6 +86,49 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
     },
     [loaded, semantic, lookups, makeClient],
   )
+  // Report library (T4.1): read when the screen is first opened, then kept in step with every add and remove
+  const [library, setLibrary] = useState<LibraryEntry[] | null>(null)
+  const [libraryError, setLibraryError] = useState<string | null>(null)
+  const refreshLibrary = useMemo(
+    () => async () => {
+      client.current ??= makeClient()
+      try {
+        setLibrary(await client.current.libraryList())
+        setLibraryError(null)
+      } catch (e) {
+        setLibrary([])
+        setLibraryError(e instanceof Error ? e.message : String(e))
+      }
+    },
+    [makeClient],
+  )
+  useEffect(() => {
+    if (route === 'reports' && library === null) void refreshLibrary()
+  }, [route, library, refreshLibrary])
+  const addToLibrary = async (file: File, drop?: number): Promise<AddFileResult> => {
+    client.current ??= makeClient()
+    try {
+      return await client.current.libraryAdd(file, { limit, ...(drop === undefined ? {} : { drop }), configVersion: null })
+    } finally {
+      await refreshLibrary()
+    }
+  }
+  const removeFromLibrary = async (year: number) => {
+    client.current ??= makeClient()
+    try {
+      await client.current.libraryRemove(year)
+    } finally {
+      await refreshLibrary()
+    }
+  }
+  const clearLibrary = async () => {
+    client.current ??= makeClient()
+    try {
+      await client.current.libraryClear()
+    } finally {
+      await refreshLibrary()
+    }
+  }
   const preview = useMemo(
     () => async (file: File, sourceId: string) => {
       client.current ??= makeClient()
@@ -95,6 +143,12 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
           <i>HR</i>
           <span>{t('app.title')}</span>
         </div>
+        <div className="nav-group">{t('nav.dashboardGroup')}</div>
+        <nav className="nav" aria-label={t('nav.dashboardGroup')}>
+          <a href="#reports" className={route === 'reports' ? 'on' : ''} aria-current={route === 'reports' ? 'page' : undefined}>
+            {t('nav.reports')}
+          </a>
+        </nav>
         <div className="nav-group">{t('nav.configure')}</div>
         <nav className="nav" aria-label={t('nav.configure')}>
           <a href="#data" className={route === 'data' ? 'on' : ''} aria-current={route === 'data' ? 'page' : undefined}>
@@ -117,7 +171,9 @@ export function App({ makeClient = createDataClient, makeReportClient = createRe
             {lang === 'vi' ? t('lang.en') : t('lang.vi')}
           </button>
         </header>
-        {route === 'data' ? (
+        {route === 'reports' ? (
+          <ReportsScreen entries={library} limit={limit} loadError={libraryError} onAdd={addToLibrary} onRemove={removeFromLibrary} onClear={clearLibrary} />
+        ) : route === 'data' ? (
           <DataScreen pipeline={pipeline} lookups={lookups} onLookups={setLookups} onInspect={inspect} onRun={runUpdate} />
         ) : route === 'metrics' ? (
           <MetricsScreen value={semantic} onChange={setSemantic} hasData={false} onRunTest={runTest} onCheck={check} />

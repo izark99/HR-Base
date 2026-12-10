@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
-/** Modal dialog: focus moves in, Tab stays inside, Esc closes. Never window.confirm. */
+/** Modal dialog: focus moves in, Tab stays inside, Esc closes. Never the browser-native confirm. */
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {

@@ -9,6 +9,7 @@ import type { DryRunError } from '../semantic/dryrun'
 import type { TestResult, TestTable } from '../semantic/test-run'
 import type { PreviewResult } from '../pipeline/preview'
 import type { ReadOptions, ReadResult } from './data-core'
+import type { AddFileResult, AddOptions, LibraryEntry } from '../library/core'
 import type { DataWorkerApi } from './data.worker'
 
 export interface DataClient {
@@ -19,6 +20,11 @@ export interface DataClient {
   reportModel: (req: { semantic: SemanticConfig; report: ReportConfig; year: YearData; lang: Lang; configVersion: number | null; generatedAt: string; notes?: string[] }) => Promise<ReportModel>
   inspectReport: (blob: RawBlob) => Promise<Inspected>
   monthlyRun: (req: MonthlyRequest, onFile?: (e: FileProgress) => void) => Promise<MonthlyResult>
+  libraryList: () => Promise<LibraryEntry[]>
+  libraryAdd: (file: File, opts: AddOptions) => Promise<AddFileResult>
+  libraryRemove: (year: number) => Promise<boolean>
+  libraryClear: () => Promise<void>
+  libraryYears: () => Promise<YearData[]>
   /** Direct access to the worker API (engine open/exec/query/checkpoint/close). */
   api: Comlink.Remote<DataWorkerApi>
   terminate: () => void
@@ -43,6 +49,14 @@ export function createDataClient(): DataClient {
     reportModel: (req) => api.reportModel(req),
     inspectReport: (blob) => api.inspectReport(blob),
     monthlyRun: (req, onFile) => api.monthlyRun(req, onFile ? Comlink.proxy(onFile) : undefined),
+    libraryList: () => api.libraryList(),
+    async libraryAdd(file, opts) {
+      const data = await file.arrayBuffer()
+      return api.libraryAdd(Comlink.transfer({ name: file.name, data }, [data]), opts)
+    },
+    libraryRemove: (year) => api.libraryRemove(year),
+    libraryClear: () => api.libraryClear(),
+    libraryYears: () => api.libraryYears(),
     terminate: () => worker.terminate(),
   }
 }

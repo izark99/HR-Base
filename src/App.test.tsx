@@ -61,4 +61,36 @@ describe('App', () => {
     expect(reportModel).toHaveBeenCalledTimes(2) // once for the report file of the run, once for the preview
     expect(reportModel.mock.calls.at(-1)?.[0]).toMatchObject({ year, lang: 'vi' })
   })
+
+  it('the yearly reports screen reads the library when opened, adds a file through the data client and lists the year', async () => {
+    const entry = { year: 2025, months: ['2025-01', '2025-12'], fileName: 'report_2025.xlsx', hash: 'h', configVersion: null, loadedAt: 'x', hcRows: 1, employees: 61 }
+    const libraryList = vi.fn(() => Promise.resolve([]))
+    const libraryAdd = vi.fn(() => Promise.resolve({ ok: true as const, outcome: { kind: 'added' as const, entry } }))
+    const data = { libraryList, libraryAdd, terminate: vi.fn() } as unknown as DataClient
+    // after the add the screen asks the library again: it now holds the year
+    libraryList.mockResolvedValueOnce([]).mockResolvedValue([entry] as never)
+    render(
+      <I18nProvider>
+        <App makeClient={() => data} />
+      </I18nProvider>,
+    )
+    go('#reports')
+    expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('Báo cáo năm')
+    await screen.findByText(/Chưa có báo cáo nào/)
+    fireEvent.change(screen.getByLabelText('Chọn file báo cáo năm'), { target: { files: [new File([new Uint8Array(4)], 'report_2025.xlsx')] } })
+    await waitFor(() => expect(libraryAdd).toHaveBeenCalledWith(expect.objectContaining({ name: 'report_2025.xlsx' }), expect.objectContaining({ limit: 5 })))
+    await screen.findByText(/1 trên 5 năm đã nạp/)
+    expect(screen.getAllByRole('row')).toHaveLength(2)
+  })
+
+  it('a library that cannot be read is shown as an error, not as an empty list', async () => {
+    const data = { libraryList: vi.fn(() => Promise.reject(new Error('opfs down'))), terminate: vi.fn() } as unknown as DataClient
+    render(
+      <I18nProvider>
+        <App makeClient={() => data} />
+      </I18nProvider>,
+    )
+    go('#reports')
+    expect((await screen.findByRole('alert')).textContent).toContain('opfs down')
+  })
 })

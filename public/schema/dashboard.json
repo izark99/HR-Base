@@ -6,6 +6,7 @@
   "additionalProperties": false,
   "properties": {
     "note": { "type": "string", "maxLength": 500 },
+    "report_limit": { "type": "integer", "minimum": 1, "maximum": 10, "description": "How many yearly reports the dashboard keeps loaded (default 5)." },
     "time_defaults": {
       "type": "object",
       "additionalProperties": false,

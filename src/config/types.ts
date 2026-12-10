@@ -109,6 +109,8 @@ export interface DashboardCard {
 }
 export interface DashboardConfig {
   note?: string
+  /** How many yearly reports the dashboard keeps loaded (default 5). */
+  report_limit?: number
   time_defaults?: { window?: 'as_of' | 'month' | 'qtd' | 'ytd' | '12m' | 'year'; compare?: 'sply' | 'previous' | 'none' }
   filters?: { id: string; dimension: string; label: Label }[]
   pages?: { id: string; title: Label; cards?: DashboardCard[] }[]
