@@ -157,10 +157,6 @@ test.describe.serial('acceptance', () => {
     const reports: string[] = []
     for (const y of ds.years) reports.push(await buildYear(page, ds, y.year, y.months))
     compare(reports[0] as string, 'A', 'report_2025.xlsx')
-    // 4 (second half) a one-run build of the year from every raw file gives the same file
-    const oneRun = await monthlyRun(page, null, raw('A', () => true), '2025-01–2025-12', 'A_report_2025_one_run.xlsx')
-    compare(oneRun, 'A', 'report_2025.xlsx')
-
     // 5 dashboard over the report equals dashboard_expected.xlsx (its Data quality table holds the seeded issues)
     await loadReports(page, reports)
     compare(await exportDashboard(page, 'A_dashboard.xlsx'), 'A', 'dashboard_expected.xlsx')
@@ -196,6 +192,11 @@ test.describe.serial('acceptance', () => {
     for (const y of ds.years) {
       const file = await buildYear(page, ds, y.year, y.months)
       compare(file, 'B', `report_${y.year}.xlsx`)
+      // 4 (second half) the same year built in one run from all its files gives the same file. The upload limit is 50
+      // files (SPEC), so this is done for the two half-years of B; dataset A (73 files) is covered by G3's chain test
+      const all = raw('B', (n) => y.months.some((m) => n.includes(`_${m}`) || ds.odd[m] === n))
+      expect(all.length).toBeLessThanOrEqual(50)
+      compare(await monthlyRun(page, null, all, `${y.months[0]?.slice(0, 4)}-${y.months[0]?.slice(4)}–${y.year}-${y.months.at(-1)?.slice(4)}`, `B_report_${y.year}_one_run.xlsx`), 'B', `report_${y.year}.xlsx`)
       reports.push(file)
     }
     await loadReports(page, reports)
